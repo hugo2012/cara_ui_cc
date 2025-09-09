@@ -1,0 +1,233 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.processMaster.View" xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:f="sap.f" xmlns:m="sap.m" xmlns:fo="sap.ui.layout.form"
+	xmlns:unified="sap.ui.unified" xmlns="sap.ui.table" xmlns:svm="sap.ui.comp.smartvariants" xmlns:fb="sap.ui.comp.filterbar" height="100%">
+	<m:Page class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader" showHeader="false">
+		<m:content>
+		<m:VBox backgroundDesign="Solid" fitContainer="true">
+		<m:VBox  class="sapUiSmallMargin">
+		<m:Title text="{i18n>businessProMasterViewTitle}" level="H5" titleStyle="H5"></m:Title>
+		<m:HBox  alignItems="Center">
+		<core:Icon
+			src="sap-icon://filter"
+			color="#1C4C98"  >
+	
+		</core:Icon>
+		<m:Label  class="sapUiTinyMarginBegin" design="Bold" showColon="true" text="Filter by">
+			
+		</m:Label>
+		<m:Label class="sapUiSmallMarginBegin" showColon="true" text="Rollout Program">
+	
+		</m:Label>
+		
+				<m:ComboBox id="BmsComboBox" class="sapUiTinyMarginBegin" width="100%" name="Bms"
+			 items="{BusinessProcessMaster>/ztemplateSet}" 
+									selectionChange="onBmsChage" >
+									<core:Item key="{BusinessProcessMaster>Template}" text="{BusinessProcessMaster>Template}"/>
+										<m:layoutData>
+				<m:FlexItemData growFactor="1"/>
+			</m:layoutData>
+								</m:ComboBox>
+								
+									<m:Label showColon="true" class="sapUiMediumMarginBegin" text="Process Table"/>
+					
+								<m:MultiComboBox id="BmsprocessComboBox" class="sapUiTinyMarginBegin" width="100%" name="Bmsprocess" items="{BusinessProcessMaster>/zprorespSet}"
+									enabled="false">
+									<core:Item key="{BusinessProcessMaster>Proresp}" text="{BusinessProcessMaster>Proresp}"/>
+																	<m:layoutData>
+				<m:FlexItemData growFactor="1" />
+			</m:layoutData>
+								</m:MultiComboBox >
+
+<m:Button id="idBtnFilter" class="sapUiMediumMarginBegin" type="Emphasized" text="Filter" press="onFilter"/>
+</m:HBox>
+		  </m:VBox>
+		    <core:HTML content="&lt;hr&gt;"></core:HTML>
+			<Table class="sapUiSizeCompact" id="businessTable" width="auto" rows="{BusinessProcessMaster>/ZprocessSet}" 
+				selectionMode="Single"
+				selectionBehavior="RowOnly"
+				rowHeight="50" ariaLabelledBy="title" cellClick="onTableItemPressed($event)"
+				visibleRowCountMode="Auto" enableColumnFreeze="true" fixedColumnCount="2">
+				<extension>
+					<m:OverflowToolbar style="Clear">
+						<m:VBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" width="100%" displayInline="false" direction="Row"
+							fitContainer="false" renderType="Div" justifyContent="Start" alignItems="Stretch" class="rolloutTable">
+							<tooltip/>
+							<dependents/>
+							<items>
+								<m:HBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" height="" width="100%" displayInline="false" direction="Row"
+									fitContainer="false" renderType="Div" justifyContent="SpaceBetween" alignItems="Start">
+									<tooltip/>
+									<dependents/>
+									<items>
+										<m:FlexBox alignItems="Start" justifyContent="Center">
+										<m:SearchField id="searchField" width="250px" liveChange=".onFilter" tooltip="Search The Parameters From Dashboard"/>
+											<m:Button text="-" type="Transparent" press="onZoomOut" tooltip="Zoom Out"/>
+											<m:Slider value="100" progress="false" liveChange="onLiveZoom" tooltip="Zoom In/Out" min="50" max="150" id="idImgSlider"/>
+											<m:Button text="+" type="Transparent" press="onZoomIn" tooltip="Zoom In"/>
+										</m:FlexBox>
+										<m:VBox alignItems="End">
+											<Label visible="{= ${displayModel>/jobInfo} === null || ['Finished', 'Aborted'].includes(${displayModel>/jobInfo/Jobstatus})}" text="Lastest sync: { path: 'displayModel>/jobInfo/Enddate', type:'sap.ui.model.type.Date', formatOptions: { 'pattern': 'dd/MM/yyyy' }} { path: 'displayModel>/jobInfo/Endtime', formatter: '.formatter.localeTimeString'}"/>
+											<Label visible="{= ${displayModel>/jobInfo} !== null &amp;&amp; !['Finished', 'Aborted'].includes(${displayModel>/jobInfo/Jobstatus})}" text="Sync start at: { path: 'displayModel>/jobInfo/Strtdate', type:'sap.ui.model.type.Date', formatOptions: { 'pattern': 'dd/MM/yyyy' }} { path: 'displayModel>/jobInfo/Strttime', formatter: '.formatter.localeTimeString'}"/>
+											<m:FlexBox alignItems="End" justifyContent="End">
+											<m:Button icon="sap-icon://save" text="Save {displayModel>/countPendingChange} changes" type="Accept" visible="{= ${displayModel>/countPendingChange} > 0}" press="onSave"/>
+											<m:Button icon="sap-icon://decline" class="sapUiSmallMarginBegin" text="Cancel" type="Reject" visible="{= ${displayModel>/countPendingChange} > 0}" press="onCancel"/>
+											<m:Button icon="sap-icon://clear-filter" class="sapUiSmallMarginBegin" tooltip="Clear all filter" type="Transparent" press=".tableSortFilter.onClear($event)"/>
+											<m:Button icon="sap-icon://excel-attachment" class="sapUiSmallMarginBegin" tooltip="Download to Excel" type="Transparent" press="onExcelExportBtnPress"/>
+											<m:Button visible="{= ${displayModel>/jobInfo} === null || ['Finished', 'Aborted'].includes(${displayModel>/jobInfo/Jobstatus}) }" icon="sap-icon://arrow-bottom" class="sapUiSmallMarginBegin" text="{i18n>updateFromSolmanBtnTxt}" tooltip="{i18n>updateFromSolmanBtnTxt}" type="Emphasized" press="onSyncBtnPress"/>
+											<m:MenuButton visible="{= ${displayModel>/jobInfo} !== null &amp;&amp; !['Finished', 'Aborted'].includes(${displayModel>/jobInfo/Jobstatus})}" icon="sap-icon://synchronize" type="Attention" text="{i18n>updateFromSolmanBtnTxt}" class="rotateAnimation sapUiSmallMarginBegin">
+													<m:menu>
+														<m:Menu>
+															<m:MenuItem text="{displayModel>/jobInfo/Jobname}"></m:MenuItem>
+														</m:Menu>
+													</m:menu>
+											</m:MenuButton>
+										</m:FlexBox>
+										</m:VBox>
+										
+									</items>
+								</m:HBox>
+							</items>
+						</m:VBox>
+					</m:OverflowToolbar>
+				</extension>
+				<rowSettingsTemplate>
+				<!-- Define row setting configurations -->
+					<RowSettings highlight="{= ${BusinessProcessMaster>Flag} === 'X' ? 'Success' : 'None' }"
+						highlightText="{= ${BusinessProcessMaster>Flag} === 'X' ? 'Questions are maintained for this process' : '' }"/>
+				</rowSettingsTemplate>
+				<columns>
+					<!-- Sorting/Filtering for all the columns -->
+					<Column sortProperty="Bmsprocess" filterProperty="Bmsprocess" columnMenuOpen=".tableSortFilter.openPopup($event, 'Bmsprocess')" width="5rem">
+						<m:Label text="{i18n>processTableLbl}" tooltip="{i18n>processTableLbl}" design="Bold" wrapping="true"/>
+						<template>
+<!-- 							<m:Text text="{BusinessProcess>Bmsprocess}" tooltip="{BusinessProcess>Bmsprocess}"/> -->
+							<m:Text text="{path: 'BusinessProcessMaster>Bmsprocess', formatter: '.trimBms'}" 
+								wrapping="false" tooltip="{path: 'BusinessProcessMaster>Bmsprocess', formatter: '.detBms'}"/>
+						</template>
+					</Column>
+					<Column sortProperty="Scenario_id" filterProperty="Scenario_id" columnMenuOpen=".tableSortFilter.openPopup($event, 'Scenario_id')"
+						width="8rem">
+						<m:Label text="L1" tooltip="L1" design="Bold"/>
+						<template>
+							<m:VBox>
+								<m:Label text="{BusinessProcessMaster>Scenario_id}" tooltip="{BusinessProcessMaster>Scenario_id}" design="Bold"/>
+								<m:Text text="{BusinessProcessMaster>Scenario}" tooltip="{BusinessProcessMaster>Scenario}"/>
+							</m:VBox>
+						</template>
+					</Column>
+				
+					<Column sortProperty="Subscenario_id" filterProperty="Subscenario_id" columnMenuOpen=".tableSortFilter.openPopup($event, 'Subscenario_id')"
+						width="8rem">
+						<m:Label text="L2" tooltip="L2" design="Bold"/>
+						<template>
+							<m:VBox>
+								<m:Label text="{BusinessProcessMaster>Subscenario_id}" tooltip="{BusinessProcessMaster>Subscenario_id}" wrapping="false" design="Bold"/>
+								<m:Text text="{BusinessProcessMaster>Subscenario}" tooltip="{BusinessProcessMaster>Subscenario}"/>
+							</m:VBox>
+						</template>
+					</Column>
+				
+					<Column sortProperty="E2edesc_id" filterProperty="E2edesc_id" columnMenuOpen=".tableSortFilter.openPopup($event, 'E2edesc_id')"
+						width="9rem">
+						<m:Label text="L3" tooltip="L3" design="Bold"/>
+						<template>
+							<m:VBox>
+								<m:Label text="{BusinessProcessMaster>E2edesc_id}" tooltip="{BusinessProcessMaster>E2edesc_id}" wrapping="false" design="Bold"/>
+								<m:Text text="{BusinessProcessMaster>E2edesc}" tooltip="{BusinessProcessMaster>E2edesc}"/>
+							</m:VBox>
+						</template>
+					</Column>
+				
+					<Column sortProperty="Solmanid" filterProperty="Solmanid" columnMenuOpen=".tableSortFilter.openPopup($event, 'Solmanid')"
+						width="11rem">
+						<m:Label text="{i18n>solmanIdLbl}" tooltip="{i18n>solmanIdLbl}" design="Bold"/>
+						<template>
+							<m:VBox>
+								<m:Label text="{BusinessProcessMaster>Solmanid}" tooltip="{BusinessProcessMaster>Solmanid}" wrapping="false" design="Bold"/>
+								<m:Text text="{BusinessProcessMaster>Variant}" tooltip="{BusinessProcessMaster>Variant}"/>
+							</m:VBox>
+						</template>
+					</Column>
+ 					
+					<Column sortProperty="Archived" filterProperty="Archived"
+						columnMenuOpen=".tableSortFilter.openPopup($event, 'Archived')" width="5rem">
+						<m:Label text="Archived" tooltip="Archived from SolMan" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{path: 'BusinessProcessMaster>Archived'}" tooltip="{BusinessProcessMaster>Archived}"/>
+						</template>
+					</Column>
+					<Column sortProperty="ConfirmedReleased" filterProperty="ConfirmedReleased"
+						columnMenuOpen=".tableSortFilter.openPopup($event, 'ConfirmedReleased')" width="6rem">
+						<m:Label text="Checked &amp; Confirmed" tooltip="Checked &amp; Confirmed" design="Bold" wrapping="true"/>
+						<template>
+							<m:Switch
+							state="{= ${BusinessProcessMaster>ConfirmedReleased} === 'X'}"
+							change="onSwitchChange"
+							customTextOn="Yes"
+							customTextOff="No"
+							/>
+						
+						</template>
+					</Column>
+					<Column sortProperty="ProcessDiscovery" filterProperty="ProcessDiscovery"
+						columnMenuOpen=".tableSortFilter.openPopup($event, 'ProcessDiscovery')" width="6rem">
+						<m:Label text="Process Discovery" tooltip="ProcessDiscovery" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{path: 'BusinessProcessMaster>ProcessDiscovery'}" tooltip="{BusinessProcessMaster>ProcessDiscovery}"/>
+						</template>
+					</Column>
+					<Column sortProperty="FirstImportAt" filterProperty="FirstImportAt"
+						columnMenuOpen=".tableSortFilter.openPopup($event, 'FirstImportAt')" width="6rem">
+						<m:Label text="First Import Date" tooltip="First Import Date from SolMan" design="Bold" wrapping="true"/>
+						<template>
+<!-- 							<m:Text text="{path: 'BusinessProcess>Last_Changed_At', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/> -->
+							<m:Text text="{path: 'BusinessProcessMaster>FirstImportAt', 'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' }}"/>
+						</template>
+					</Column>
+					<Column sortProperty="FirstImportTime" filterProperty="FirstImportTime"
+						columnMenuOpen=".tableSortFilter.openPopup($event, 'FirstImportTime')" width="7rem">
+						<m:Label text="First Import Time" tooltip="First Import Time from SolMan" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{path: 'BusinessProcessMaster>FirstImportTime', formatter: '.formatter.localeTimeString'}" wrapping="false"/>
+<!--  							<m:Text text="{path: 'BusinessProcess>FirstImportTime', type: 'sap.ui.model.odata.type.Time'}"/> -->
+						</template>
+					</Column>
+					<Column sortProperty="Last_Changed_At" filterProperty="Last_Changed_At"
+						columnMenuOpen=".tableSortFilter.openPopup($event, 'Last_Changed_At')" width="6rem">
+						<m:Label text="{i18n>lastChangeDateLbl}" tooltip="Last Change Date from SolMan" design="Bold" wrapping="true"/>
+						<template>
+<!-- 							<m:Text text="{path: 'BusinessProcess>Last_Changed_At', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/> -->
+							<m:Text text="{path: 'BusinessProcessMaster>Last_Changed_At',  'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' }}"/>
+						</template>
+					</Column>
+					<Column sortProperty="Last_Changed_Time" filterProperty="Last_Changed_Time"
+						columnMenuOpen=".tableSortFilter.openPopup($event, 'Last_Changed_Time')" width="7rem">
+						<m:Label text="{i18n>lastChangeTimeLbl}" tooltip="Last Change Time from SolMan" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{ path: 'BusinessProcessMaster>Last_Changed_Time', formatter: '.formatter.localeTimeString'}" wrapping="false"/>
+<!-- 							<m:Text text="{path: 'BusinessProcess>Last_Changed_Time', type: 'sap.ui.model.odata.type.Time'}"/> -->
+						</template>
+					</Column>
+				</columns>
+				<layoutData>
+					<m:FlexItemData growFactor="1"></m:FlexItemData>
+				</layoutData>
+			</Table>
+				</m:VBox>
+			<!--<m:OverflowToolbar>-->
+			<!--	<m:MenuButton text="Share" icon="sap-icon://share-2" buttonMode="Split" useDefaultActionOnly="true"-->
+			<!--		tooltip="Share Business Processes on Microsoft Teams">-->
+			<!--		<m:menu>-->
+			<!--			<m:Menu itemSelected="onMenuAction">-->
+			<!--				<m:MenuItem text="Teams" icon="sap-icon://group">-->
+			<!--					<m:items>-->
+			<!--						<m:MenuItem text="Chat" icon="sap-icon://post"/>-->
+			<!--					</m:items>-->
+			<!--				</m:MenuItem>-->
+			<!--			</m:Menu>-->
+			<!--		</m:menu>-->
+			<!--	</m:MenuButton>-->
+			<!--</m:OverflowToolbar>-->
+		</m:content>
+	</m:Page>
+</mvc:View>

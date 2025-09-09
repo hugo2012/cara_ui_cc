@@ -1,0 +1,45 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.captureScope.View" xmlns:l="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core" xmlns:m="sap.m" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:unified="sap.ui.unified" height="100%">
+	<Page>
+		<Table id="reportTable" width="auto" class="sapUiResponsiveMargin" growing="true"
+			items="{ path: 'configurationReportModel>/rolloutProjectList', templateShareable: false}">
+			<headerToolbar>
+				<Toolbar class="pgTitleFont">
+					<ToolbarSpacer/>
+					<Title text="Preliminary Scope"/>
+					<ToolbarSpacer/>
+					<SearchField id="searchField" width="auto" liveChange=".onSearch"/>
+				</Toolbar>
+			</headerToolbar>
+			<columns>
+				<Column id="waveNo" vAlign="Middle">
+					<Label text="Project No." design="Bold"/>
+				</Column>
+				<Column id="wave" vAlign="Middle">
+					<Label text="Wave Name" design="Bold"/>
+				</Column>
+				<Column id="startDate" vAlign="Middle">
+					<Label text="Start Date" design="Bold"/>
+				</Column>
+				<Column id="endDate" vAlign="Middle">
+					<Label text="End Date" design="Bold"/>
+				</Column>
+				<Column id="projectStatus" vAlign="Middle">
+					<Label text="Project Status" design="Bold"/>
+				</Column>
+			</columns>
+			<items>
+				<ColumnListItem vAlign="Middle" type="Navigation" press=".onTableRowPress">
+					<cells>
+						<Link text="{configurationReportModel>Projid}" press="onProjLinkPress" tooltip="{configurationReportModel>ProjPlantDesc}" subtle="true"
+							ariaHasPopup="Dialog"/>
+						<Text text="{configurationReportModel>Wave}"/>
+						<Text text="{ path:'configurationReportModel>Startdate', type:'sap.ui.model.type.Date', formatOptions : { pattern: 'dd/MM/yyyy' } }"/>
+						<Text text="{ path:'configurationReportModel>Enddate', type:'sap.ui.model.type.Date', formatOptions : { pattern: 'dd/MM/yyyy' } }"/>
+						<Text text="{configurationReportModel>Projstatus}"/>
+					</cells>
+				</ColumnListItem>
+			</items>
+		</Table>
+	</Page>
+</mvc:View>

@@ -1,0 +1,182 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f"
+	controllerName="com.bosch.rbf0.cara.configcatalogue.controller.projectMaster.Furth" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form"
+	xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Page class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader" title="Edit Rollout Project:Further Details..."
+		id="pgRollOutFurthDetails" showHeader="true">
+		<FlexBox alignItems="Start" justifyContent="SpaceBetween">
+			<HBox class="sapUiSmallMargin">
+			<VBox class="sapUiSmallMargin">
+				<Label text="Country" showColon="true"/>
+				<HBox>
+					<Text text="{furthRolloutModel>/Country}" tooltip="{furthRolloutModel>/Country}" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+					<Image src="{furthRolloutModel>/Flag}" width="2rem" alt="-"/>
+				</HBox>
+			</VBox>
+			<VBox class="sapUiSmallMargin">
+				<Label text="GB" showColon="true"/>
+				<HBox>
+					<Text text="{furthRolloutModel>/Gb}" tooltip="{furthRolloutModel>/Gb}" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+				</HBox>
+			</VBox>
+			<VBox class="sapUiSmallMargin">
+				<Label text="Legal Entity" showColon="true"/>
+				<HBox>
+					<Text text="{furthRolloutModel>/Le}" tooltip="{furthRolloutModel>/Le}" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+				</HBox>
+			</VBox>
+			<VBox class="sapUiSmallMargin">
+				<Label text="Company Code" showColon="true"/>
+				<HBox>
+					<Text text="{furthRolloutModel>/R3cocode}" tooltip="{furthRolloutModel>/R3cocode}" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+				</HBox>
+			</VBox>
+			<VBox class="sapUiSmallMargin">
+				<Label text="S/4 Company Code" showColon="true"/>
+				<HBox>
+					<Text text="{furthRolloutModel>/Cocode}" tooltip="{furthRolloutModel>/Cocode}" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+				</HBox>
+			</VBox>
+			<VBox class="sapUiSmallMargin">
+				<Label text="R/3 Plant" showColon="true"/>
+				<HBox>
+					<Text text="{furthRolloutModel>/R3plant}" tooltip="{furthRolloutModel>/R3plant}" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+				</HBox>
+			</VBox>
+			<VBox class="sapUiSmallMargin">
+				<Label text="S/4 Plant" showColon="true"/>
+				<HBox>
+					<Text text="{furthRolloutModel>/Plant}" tooltip="{furthRolloutModel>/Plant}" class="sapUiTinyMarginEnd sapUiTinyMarginTop"/>
+				</HBox>
+			</VBox>
+			</HBox>
+			<VBox class="sapUiSmallMargin" renderType="Bare">
+				<Button id="saveFurth" text="Save" press="saveFurthDetails" width="10rem" class="furthBtnSize sapUiTinyMarginTop sapUiSmallMarginEnd" 
+					tooltip="Save Further Details.">
+				    <layoutData>
+				      <FlexItemData maxWidth="100%" growFactor="1"/>
+				    </layoutData>
+				</Button>
+			</VBox>
+		</FlexBox>
+		<content>
+			<form:SimpleForm id="projectDetailsForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+			labelSpanS="4" adjustLabelSpan="true" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="1" columnsXL="2" columnsL="2" columnsM="2"
+			singleContainerFullSize="false">
+				<form:content>
+					<core:Title text="R/3 Values"/>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idSorgR3" text="Sales Org.(R/3)"/>
+					</HBox>
+					<Input id="sOrgR3ip" value="{furthRolloutModel>/SalesorgR3}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idDivR3" text="Division(R/3)"/>
+					</HBox>
+					<Input id="divR3ip" value="{furthRolloutModel>/DivisionR3}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idDistChR3" text="Distribution Channel(R/3)"/>
+					</HBox>
+					<Input id="distChR3ip" value="{furthRolloutModel>/DistriChR3}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idPurOrgR3" text="Purchase Org.(R/3)"/>
+					</HBox>
+					<Input id="purchOrgR3ip" value="{furthRolloutModel>/PurOrgR3}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idWhR3" text="Warehouse(R/3)"/>
+					</HBox>
+					<Input id="whsR3ip" value="{furthRolloutModel>/WarehouseR3}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<core:Title text="S/4 Values"/>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idSorgS4" text="Sales Org.(S/4)"/>
+					</HBox>
+					<Input id="sOrgS4ip" value="{furthRolloutModel>/SalesorgS4}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idDivS4" text="Division(S/4)"/>
+					</HBox>
+					<Input id="divS4ip" value="{furthRolloutModel>/DivisionS4}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idDistChS4" text="Distribution Channel(S/4)"/>
+					</HBox>
+					<Input id="distChS4ip" value="{furthRolloutModel>/DistriChS4}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idPurOrgS4" text="Purchase Org.(S/4)"/>
+					</HBox>
+					<Input id="purchOrgS4ip" value="{furthRolloutModel>/PurOrgS4}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+					<HBox>
+						<layoutData>
+							<l:GridData span="XL4 L4 M4 S4"/>
+						</layoutData>
+						<Label id="idWhS4" text="Warehouse(S/4)"/>
+					</HBox>
+					<Input id="whsS4ip" value="{furthRolloutModel>/WarehouseS4}" width="30%">
+						<layoutData>
+							<l:GridData span="XL8 L8 M8 S8"/>
+						</layoutData>
+					</Input>
+				</form:content>
+			</form:SimpleForm>
+		</content>
+	</Page>
+</mvc:View>

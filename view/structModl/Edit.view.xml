@@ -1,0 +1,586 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f"
+	controllerName="com.bosch.rbf0.cara.configcatalogue.controller.structModl.Edit" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form"
+	xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Page class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader" title="{i18n>structEditTitle}" floatingFooter="true"
+		id="pgRollOutDetails">
+		<content>
+			<VBox backgroundDesign="Transparent">
+				<form:SimpleForm id="projectInfoForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+					labelSpanS="4" adjustLabelSpan="true" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="1" columnsXL="6" columnsL="4" columnsM="3"
+					singleContainerFullSize="false">
+					<form:toolbar>
+						<Toolbar id="TB1">
+							<ToolbarSpacer/>
+							<Button text="Save" press=".projectInfoForm.onSaveBtnPress" visible="{= ${selectionModel>/pageMode} === 'edit'}"/>
+						</Toolbar>
+					</form:toolbar>
+					<form:content>
+						<core:Title text="Structure Model Detail Screen"/>
+						<!-- Column 1 -->
+						<!-- UB -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idUb" text="{i18n>structUbLbl}:" required="true"/>
+						</HBox>				
+						<ComboBox id="BmsComboBox" name="Bms" items="{createEditModel>/BmsList}"
+							editable="{= ${selectionModel>/pageMode} === 'create'}" required="true"
+							selectedKey="{editStructModel>/Ub}">
+							<core:Item key="{createEditModel>Template}" text="{createEditModel>Template}"/>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</ComboBox>
+						<!-- GB -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idGb" text="{i18n>structGbLbl}:" required="true"/>
+						</HBox>			
+						<ComboBox id="GbsComboBox" name="Gbs" items="{createEditModel>/GbsList}"
+							editable="{= ${selectionModel>/pageMode} === 'create'}" required="true"
+							selectedKey="{editStructModel>/Gb}">
+							<core:Item key="{createEditModel>Gb}" text="{createEditModel>Gb}"/>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</ComboBox>
+						<!-- Region -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRg" text="{i18n>structRgLbl}:" labelFor="idRgIp"/>
+						</HBox>
+						<Input id="idRgIp" value="{editStructModel>/Region}" editable="{= ${selectionModel>/pageMode} === 'create'}" required="true">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- Country -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idCn" text="{i18n>structCnLbl}:" labelFor="idCnIp"/>
+						</HBox>
+						<Input id="idCnIp" value="{editStructModel>/Country}" editable="{= ${selectionModel>/pageMode} === 'create'}" required="true">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- Legal Entity -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLe" text="{i18n>legalEntityLbl}:" labelFor="idLeInp"/>
+						</HBox>
+						<Input id="idLeInp" value="{editStructModel>/Legal}" editable="{= ${selectionModel>/pageMode} === 'create'}" required="true">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- Docupedia Link -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idDl" text="{i18n>structDocuLink}:" labelFor="idDlInp"/>
+						</HBox>
+						<Input id="idDlInp" value="{editStructModel>/Link}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- Comment -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idComm" text="{i18n>structComment}:" labelFor="idCommInp"/>
+						</HBox>
+						<Input id="idCommInp" value="{editStructModel>/Comments}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S4 Plant assigned to Project -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblSMS4PlToProj" text="{i18n>structMS4PlToProj}:" labelFor="idLblSMS4PlToProj" wrapping="true"/>
+						</HBox>
+						<Input id="idInpSMS4PlToProj" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<core:Title text=""/>
+						<!-- Column 2 -->
+						<!-- R/3 Structure Object -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="r3strObjLbl" text="{i18n>structR3StrObj}:"/>
+						</HBox>
+						<Input id="r3strObjInp" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Org. Unit -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="r3OrgUnitLbl" text="{i18n>structR3OrgUnit}:"/>
+						</HBox>
+						<Input id="r3OrgUnitInp" value="{editStructModel>/R3orgunit}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Co. Code -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idR3Co" text="{i18n>structR3CoCode}:"/>
+						</HBox>
+						<Input id="idR3CoIp" value="{editStructModel>/R3cocode}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Plant -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="Startdates" text="{i18n>structR3Plant}:"/>
+						</HBox>
+						<Input id="idR3PlantIp" value="{editStructModel>/R3plant}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Bwn -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRBwnR3" text="{i18n>structR3BwnUnit}:"/>
+						</HBox>
+						<Input id="idRBwnIpR3" value="{editStructModel>/R3bwn}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 System -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRSysR3" text="{i18n>structR3SysUnit}:"/>
+						</HBox>		
+						<ComboBox id="r3ComboBox" name="R3s" items="{createEditModel>/SrcsysList}"
+							required="true" selectedKey="{editStructModel>/R3sapsystem}">
+							<core:Item key="{createEditModel>Srcsys}" text="{createEditModel>Srcsys}"/>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</ComboBox>
+						<!-- R/3 Client -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRClnR3" text="{i18n>structR3ClnUnit}:"/>
+						</HBox>
+						<Input id="idRClnIpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Purchase Org -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRPurOrgLblR3" text="{i18n>structR3PurOrg}:"/>
+						</HBox>
+						<Input id="idRPurOrgInpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Sales Org -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRSalesOrgLblR3" text="{i18n>structR3SalesOrg}:"/>
+						</HBox>
+						<Input id="idRSalesOrgInpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Division -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRDivisionLblR3" text="{i18n>structR3Division}:"/>
+						</HBox>
+						<Input id="idRDivisionInpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Distr. Channel -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRDistrChnlLblR3" text="{i18n>structR3DistrChnl}:"/>
+						</HBox>
+						<Input id="idRDistrChnlInpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Sales Area -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRSalesAreaLblR3" text="{i18n>structR3SalesArea}:"/>
+						</HBox>
+						<Input id="idRSalesAreaInpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Cost Center -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRCostCenterLblR3" text="{i18n>structR3CostCenter}:"/>
+						</HBox>
+						<Input id="idRCostCenterInpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- R/3 Personal Area -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idRPrsnlAreaLblR3" text="{i18n>structR3PrsnlArea}:"/>
+						</HBox>
+						<Input id="idRPrsnlAreaInpR3" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<core:Title text=""/>
+						<!-- Column 3 -->
+						<!-- S/4 Structure Object -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="s4strObjLbl" text="{i18n>structS4StrObj}:"/>
+						</HBox>
+						<Input id="s4strObjInp" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Org. Unit -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="s4OrgUnitLbl" text="{i18n>structS4OrgUnit}:"/>
+						</HBox>
+						<Input id="s4sOrgUnitInp" value="{editStructModel>/S4orgunit}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Co. Code -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idS4Co" text="{i18n>structS4CoCode}:"/>
+						</HBox>
+						<Input id="idS4CoIp" value="{editStructModel>/S4cocode}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Plant -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="Enddate" text="{i18n>structS4Plant}:"/>
+						</HBox>
+						<Input id="idS4PlantIp" value="{editStructModel>/S4plant}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Bwn -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idS4Bwn" text="{i18n>structS4BwnUnit}:"/>
+						</HBox>
+						<Input id="idS4BwnIp" value="{editStructModel>/S4bwn}">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 System -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idS4Sys" text="{i18n>structS4SysUnit}:"/>
+						</HBox>		
+						<ComboBox id="s4ComboBox" name="S4s" items="{createEditModel>/DessysList}"
+							required="true" selectedKey="{editStructModel>/S4sapsystem}">
+							<core:Item key="{createEditModel>Descsys}" text="{createEditModel>Descsys}"/>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</ComboBox>
+						<!-- S/4 Client -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idS4Cln" text="{i18n>structS4ClnUnit}:"/>
+						</HBox>
+						<Input id="idS4ClnIp" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Purchase Org -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblS4PurOrg" text="{i18n>structS4PurOrg}:"/>
+						</HBox>
+						<Input id="idInpS4PurOrg" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Sales Org -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblS4SalesOrg" text="{i18n>structS4SalesOrg}:"/>
+						</HBox>
+						<Input id="idInpS4SalesOrg" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Division -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblS4Division" text="{i18n>structS4Division}:"/>
+						</HBox>
+						<Input id="idInpS4Division" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Distr. Channel -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblS4DistrChnl" text="{i18n>structS4DistrChnl}:"/>
+						</HBox>
+						<Input id="idInpS4DistrChnl" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Sales Area -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblS4SalesArea" text="{i18n>structS4SalesArea}:"/>
+						</HBox>
+						<Input id="idInpS4SalesArea" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Cost Center -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblS4CostCenter" text="{i18n>structS4CostCenter}:"/>
+						</HBox>
+						<Input id="idInpS4CostCenter" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+						<!-- S/4 Personal Area -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+							<Label id="idLblS4PrsnlArea" text="{i18n>structS4PrsnlArea}:"/>
+						</HBox>
+						<Input id="idInpS4PrsnlArea" value="">
+							<layoutData>
+								<l:GridData span="XL6 L6 M6 S6"/>
+							</layoutData>
+						</Input>
+					</form:content>
+				</form:SimpleForm>
+				<Table id="valTable" alternateRowColors="true" width="auto" mode="None"
+					items="{rbTab>/}"
+					>
+					<columns>
+						<Column id="rbNam">
+							<Text
+								id="idRbNam"
+								text="{i18n>rbName}"
+							/>
+						</Column>
+						<Column id="sapNam">
+							<Text
+								id="idSapNam"
+								text="{i18n>sapName}"
+							/>
+						</Column>
+						<Column id="r3val">
+							<Text
+								id="idR3Val"
+								text="{i18n>r3Val}"
+							/>
+						</Column>
+						<Column id="s4Val">
+							<Text
+								id="idS4Val"
+								text="{i18n>s4Val}"
+							/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem type="Inactive">
+							<cells>
+								<Text text="{rbTab>Name}"/>
+								<Text text="{rbTab>Sap}"/>
+								<Text text="{rbTab>R3}"/>
+								<Text text="{rbTab>S4}"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+				<Table id="r3Table" class="sapUiMediumMarginTop" backgroundDesign="Solid" growing="true" growingThreshold="10" paste="onPaste"
+					items="{ path: 'createEditModel>/r3tableData' }"
+					mode="{= ${selectionModel>/r3TableMode} === 'view' ? 'SingleSelectLeft' : 'None'}">
+					<headerToolbar>
+						<OverflowToolbar id="otbSubheader">
+							<Title text="Entity details for the structure" level="H2"/>
+							<ToolbarSpacer/>
+							<Button id="editButton" text="{i18n>editBtnTxt}" type="Transparent" press=".r3Table.onEditBtnPress" visible="{= ${selectionModel>/r3TableMode} === 'view'}"/>
+							<Button id="addButton" text="{i18n>addBtnTxt}" type="Transparent" press=".r3Table.onAddBtnPress"  visible="{= ${selectionModel>/r3TableMode} === 'view'}"/>
+							<Button id="deleteButton" text="{i18n>deleteBtnTxt}" type="Transparent" press=".r3Table.onDeleteBtnPress"  visible="{= ${selectionModel>/r3TableMode} === 'view'}"/>
+							<Button id="saveButton" text="{i18n>saveBtnTxt}" type="Transparent" press=".r3Table.onSaveBtnPress" visible="{= ['create', 'edit'].includes(${selectionModel>/r3TableMode})}"/>
+							<Button id="cancelButton" text="{i18n>cancelBtnTxt}" type="Transparent" press=".r3Table.onCancelBtnPress" visible="{= ['create', 'edit'].includes(${selectionModel>/r3TableMode})}"/>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column width="3em">
+							<Label text="R/3 Personal Area"/>
+						</Column>
+						<Column width="2rem">
+							<Label text="S/4 Personal Area"/>
+						</Column>
+						<Column width="3em">
+							<Label text="R/3 Purchasing Org."/>
+						</Column>
+						<Column width="3rem">
+							<Label text="S/4 Purchasing Org."/>
+						</Column>
+						<Column width="4rem">
+							<Label text="R/3 Sales Org."/>
+						</Column>
+						<Column width="4rem">
+							<Label text="S/4 Sales Org."/>
+						</Column>
+						<Column width="4rem">
+							<Label text="R/3 Division"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="S/4 Division"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="R/3 Distribution Channel"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="S/4 Distribution Channel"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="R3 Sales Area"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="S/4 Sales Area"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+								<Text text="{createEditModel>R3personalarea}"/>
+								<Text text="{createEditModel>S4personalarea}"/>
+								<Text text="{createEditModel>R3purchaseorg}"/>
+								<Text text="{createEditModel>S4purchaseorg}"/>
+								<Text text="{createEditModel>R3salesorg}"/>
+								<Text text="{createEditModel>S4salesorg}"/>
+								<Text text="{createEditModel>R3division}"/>
+								<Text text="{createEditModel>S4division}"/>
+								<Text text="{createEditModel>R3distributionchannel}"/>
+								<Text text="{createEditModel>S4distributionchannel}"/>
+								<!-- <Text text="{createEditModel>R3salesarea}"/>
+								<Text text="{createEditModel>S4salesarea}"/> -->
+								<Text text="{createEditModel>R3salesorg}, {createEditModel>R3division}, {createEditModel>R3distributionchannel}" 
+									editable="false"/>
+								<Text text="{createEditModel>S4salesarea}, {createEditModel>S4division}, {createEditModel>S4distributionchannel}" 
+									editable="false"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

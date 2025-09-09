@@ -1,0 +1,131 @@
+<mvc:View xmlns="sap.m" controllerName="com.bosch.rbf0.cara.configcatalogue.controller.Home" xmlns:mvc="sap.ui.core.mvc" xmlns:tnt="sap.tnt" height="100%"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout" xmlns:f="sap.f" xmlns:core="sap.ui.core"
+	xmlns:w="sap.ui.integration.widgets" displayBlock="true">
+	<VBox>
+		<html:div style="display: flex; height: 6px;">
+			<Image src="./img/bosch_header_tab.png" width="100%" height="6px" mode="Image"
+				backgroundSize="cover" backgroundPosition="initial" backgroundRepeat="no-repeat"></Image>
+		</html:div>
+		<App id="idAppControl" busy="{screenModel>/isBusy}">
+			<!-- ToolPage layout control is used to Home(initial) page of the Accelerator -->
+			<tnt:ToolPage id="toolPage" class="app-content">
+				<tnt:header>
+						<tnt:ToolHeader id="shellLikeToolHeader">
+			<Button icon="sap-icon://nav-back" type="Transparent" tooltip="Go back" press="onNavBack()">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="NeverOverflow"/>
+				</layoutData>
+			</Button>
+			<!-- Bosch Logo shown at the left side -->
+			<Image src="./img/bosch.png" height="1.5rem" decorative="false" press="onLogoPressed" tooltip="SAP Logo">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="NeverOverflow"/>
+				</layoutData>
+			</Image>
+			<ToolbarSpacer/>
+			<ToolbarSpacer/>
+			<ToolbarSpacer/>
+			<Title text="Digital Platform for Industrialized Rollouts (DPIR)" wrapping="false" id="productName">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="Disappear"/>
+				</layoutData>
+			</Title>
+			<!-- <Text text="/ {globalDisplayModel>/subHeadingText}" wrapping="false" id="secondTitle">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="Disappear"/>
+				</layoutData>
+			</Text> -->
+			<ToolbarSpacer />
+			<!--<SearchField width="16rem" id="searchField">-->
+			<!--	<layoutData>-->
+			<!--		<OverflowToolbarLayoutData priority="Low" group="1"/>-->
+			<!--	</layoutData>-->
+			<!--</SearchField>-->
+			<ToolbarSpacer id="spacer">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="Low" group="1"/>
+				</layoutData>
+			</ToolbarSpacer>
+			<Button visible="false" icon="sap-icon://search" type="Transparent" id="searchButton" tooltip="Search"/>
+			<!--<OverflowToolbarButton icon="sap-icon://source-code" type="Transparent" tooltip="Action 1" text="Action 1">-->
+			<!--	<layoutData>-->
+			<!--		<OverflowToolbarLayoutData group="2"/>-->
+			<!--	</layoutData>-->
+			<!--</OverflowToolbarButton>-->
+			<OverflowToolbarButton icon="sap-icon://home" type="Transparent" tooltip="Home" text="Home" press="handleOnPressHome" 
+				visible="{globalDisplayModel>/homeVis}">
+				<layoutData>
+					<OverflowToolbarLayoutData group="2"/>
+				</layoutData>
+			</OverflowToolbarButton>
+			<ToolbarSeparator>
+				<layoutData>
+					<OverflowToolbarLayoutData group="2"/>
+				</layoutData>
+			</ToolbarSeparator>
+										<MenuButton icon="sap-icon://action-settings">
+			<menu>
+				<Menu itemSelected="onMenuAction">
+					<MenuItem text="Profile settings" icon="sap-icon://key-user-settings">
+						<MenuItem text="Theme" icon="sap-icon://palette" />
+					</MenuItem>
+				</Menu>
+			</menu>
+		</MenuButton>
+			<Button icon="sap-icon://bell" type="Transparent" tooltip="Notification">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="NeverOverflow"/>
+				</layoutData>
+			</Button>
+			<tnt:ToolHeaderUtilitySeparator/>
+			<ToolbarSpacer width="1.125rem"/>
+			<Avatar class="sapUiTinyMarginEnd" src="test-resources/sap/tnt/images/Woman_avatar_01.png" displaySize="XS" press=".onAvatarPressed" tooltip="Profile">
+				<layoutData>
+					<OverflowToolbarLayoutData priority="NeverOverflow"/>
+				</layoutData>
+			</Avatar>
+		</tnt:ToolHeader>
+		<!--			<tnt:ToolHeader>-->
+		<!--				<Image src="./img/sapCompanyLogo.svg" width="100px" height="133px" alt="Bosch" press="handleLogPress"/>-->
+		<!--				<ToolbarSpacer/>-->
+		<!--				<Title level="H5" titleStyle="H5" text="Digital Platform for Industrialized Rollouts (DPIR)" class="sapUiObjectHeaderTitleTextColor">-->
+		<!--					<layoutData>-->
+		<!--						<OverflowToolbarLayoutData shrinkable="true"/>-->
+		<!--					</layoutData>-->
+		<!--				</Title>-->
+		<!--				<ToolbarSpacer />-->
+		<!--						<MenuButton icon="sap-icon://action-settings">-->
+		<!--	<menu>-->
+		<!--		<Menu itemSelected="onMenuAction">-->
+		<!--			<MenuItem text="Edit" icon="sap-icon://edit" />-->
+		<!--			<MenuItem text="Save" icon="sap-icon://save" />-->
+		<!--			<MenuItem text="Open" icon="sap-icon://open-folder" />-->
+		<!--		</Menu>-->
+		<!--	</menu>-->
+		<!--</MenuButton>-->
+
+						<!--<HBox>-->
+							<!--<Label text="Theme"/>-->
+						<!--	<ComboBox name="Theme" selectionChange=".onThemeChange" items="{cbModel>/items}" selectedKey="default">-->
+						<!--		<core:Item key="{cbModel>key}" text="{cbModel>text}"/>-->
+						<!--	</ComboBox>-->
+						<!--</HBox>-->
+		<!--				<ToolbarSpacer>-->
+		<!--					<layoutData>-->
+		<!--						<OverflowToolbarLayoutData priority="NeverOverflow" minWidth="20px"/>-->
+		<!--					</layoutData>-->
+		<!--				</ToolbarSpacer>-->
+		<!--			</tnt:ToolHeader>-->
+				</tnt:header>
+				<tnt:mainContents>
+					<!-- ToolPage contents with Tiles loaded from separate file -->
+					<Page id="pageContainer" showHeader="false">
+						<content>
+							<!--Will be filled by lazy loading-->
+						</content>
+					</Page>
+				</tnt:mainContents>
+			</tnt:ToolPage>
+		</App>
+	</VBox>
+</mvc:View>

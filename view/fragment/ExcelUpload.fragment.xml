@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:upload="sap.m.upload">
+	<Dialog id="uploadDialogSet" title="Excel Upload" class="sapUiContentPadding BoschDialog">
+		<content>
+			<VBox>
+				<ObjectStatus
+					id="idLinkDownloadTemplate"
+					class="sapUiSmallMarginBottom"
+					text="Click here to download template"
+					icon="sap-icon://information"
+					state="Information"
+					active="true"
+					press=".onDownloadTemplate"
+					visible="false">
+				</ObjectStatus>
+				<u:FileUploader id="idFileUploader" name="iwbChecklistUpload" fileType="xlsx" maximumFilenameLength="250" maximumFileSize="2000"
+					uploadOnChange="true" filenameLengthExceed=".onFileTypeMismatch" fileSizeExceed=".onFileTypeMismatch" typeMissmatch=".onFileTypeMismatch"
+					sendXHR="true" style="Emphasized" sameFilenameAllowed="false"
+					useMultipart="false" placeholder="please select file"></u:FileUploader>
+				<Button text="Upload" icon="sap-icon://activity-2" press="onExcelPreviewBtnPress"/>
+			</VBox>
+		</content>
+		<endButton>
+			<Button press="onCloseDialogBtnPress" text="Close"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

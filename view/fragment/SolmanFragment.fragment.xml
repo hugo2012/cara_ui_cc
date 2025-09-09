@@ -1,0 +1,58 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog title="Update from Solman" id="solmanDialog">
+		<content>
+			<f:SimpleForm id="solmanApiForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="3"
+				labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="2"
+				columnsL="1" columnsM="1" singleContainerFullSize="false">
+			<f:content>
+				<core:Title text="Scoping" />
+				<Label text="Solution" required="true"/>
+				<ComboBox
+					id="idCbSoln" items="{path: 'BusinessFrag>/SolnList',sorter: { path: 'Solution' }}"
+					selectionChange="onChangeSolution">
+					<core:Item key="{BusinessFrag>Solutionid}" text="{BusinessFrag>Solution}" />
+				</ComboBox>
+				<Label text="Branch / Scope" required="true"/>
+				<ComboBox
+					id="idCbBran" items="{path: 'BusinessFrag>/BranList',sorter: { path: 'Branch' }}" enabled="false">
+					<core:Item key="{BusinessFrag>Branchid}" text="{BusinessFrag>Branch}" />
+				</ComboBox>
+				<ComboBox
+					id="idCbScpe" items="{path: 'BusinessFrag>/ScopList',sorter: { path: 'Scope' }}" enabled="false">
+					<core:Item key="{BusinessFrag>Scopeid}" text="{BusinessFrag>Scope}" />
+					<layoutData>
+						<l:GridData span="XL2 L1 M3 S4" />
+					</layoutData>
+				</ComboBox>
+				<Label text="Site" required="false"/>
+				<ComboBox
+					id="idCbSite" items="{path: 'BusinessFrag>/SiteList',sorter: { path: 'Site' }}" enabled="false">
+					<core:Item key="{BusinessFrag>Siteid}" text="{BusinessFrag>Site}" />
+				</ComboBox>
+				<core:Title text="Templates" />
+				<Label text="Process Template" required="true"/>	
+				<ComboBox
+					id="idPrcTmp" items="{path: 'BusinessProcessMaster>/ztemplateSet',sorter: { path: 'Template' }}">
+					<core:Item key="{BusinessProcessMaster>Template}" text="{BusinessProcessMaster>Template}" />
+				</ComboBox>
+				<Label text="Process Table" required="false"/>
+				<ComboBox
+					id="idPrcTbl" items="{path: 'BusinessProcessMaster>/zprorespSet',sorter: { path: 'Proresp' }}">
+					<core:Item key="{BusinessProcessMaster>Proresp}" text="{BusinessProcessMaster>Proresp}" />
+				</ComboBox>
+				<Label text="Process Type" required="true"/>
+				<ComboBox
+					id="idPrcTyp" items="{path: 'BusinessFrag>/TypeList',sorter: { path: 'Processtype' }}">
+					<core:Item key="{BusinessFrag>Processtype}" text="{BusinessFrag>Processtype}" />
+				</ComboBox>
+			</f:content>
+		</f:SimpleForm>
+		</content>
+		<beginButton>
+			<Button text="Continue" press="onFragmentConBtnPress"/>
+		</beginButton>
+		<endButton>
+			<Button text="Close" press="onFragmentCloseBtnPress"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

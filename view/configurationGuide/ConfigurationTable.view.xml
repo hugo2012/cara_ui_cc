@@ -1,0 +1,102 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.configurationGuide.ConfigurationTable" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:html="http://www.w3.org/1999/xhtml" displayBlock="true" xmlns="sap.m" xmlns:tnt="sap.tnt" xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form" xmlns:x="sap.uxap" xmlns:l="sap.ui.layout" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:core="sap.ui.core" xmlns:table="sap.ui.table" xmlns:unified="sap.ui.unified" height="100%">
+	<Page class="sapUiContentPadding" showNavButton="false" navButtonPress="onNavBack"> 
+		<content>
+			<table:Table id="confGuideTable" rows="{valueCaptureSearchModel>/wfTable}" selectionMode="MultiToggle"
+				selectionBehavior="Row"
+				rowSelectionChange="onRowSelectionChange" cellClick="onTableItemPressed" rowHeight="33" 
+				noData="No data. Please select filter and press Go" visibleRowCountMode="Auto">
+				<table:extension>
+					<OverflowToolbar style="Clear">
+						<VBox busy="false" busyIndicatorDelay="1000" visible="true" width="100%" displayInline="false" direction="Row" fitContainer="false"
+							renderType="Div" justifyContent="End" alignItems="Stretch" class="rolloutTable">
+							<items>
+								<HBox busy="false" busyIndicatorDelay="1000" visible="true" height="" width="100%" displayInline="false" direction="Row"
+									fitContainer="false" renderType="Div" justifyContent="End" alignItems="End">
+									<tooltip/>
+									<dependents/>
+									<items>
+										<FlexBox alignItems="Start" justifyContent="Center">
+											<SearchField id="searchField" width="250px" liveChange=".onSearch" tooltip="Search The Parameters From Dashboard"/>
+										</FlexBox>
+										<!--<Button icon="sap-icon://clear-filter" tooltip="Clear all filter" type="Transparent" press=".tableSortFilter.onClear($event)"/>-->
+										<FlexBox alignItems="End" justifyContent="End">
+											<Button icon="sap-icon://excel-attachment" tooltip="Download to Excel" press="onExportExcelBtnPress"/>
+										</FlexBox>
+									</items>
+								</HBox>
+							</items>
+						</VBox>
+					</OverflowToolbar>
+				</table:extension>
+				<table:columns>
+					<table:Column filterProperty="Projid" width="6rem" columnMenuOpen=".tableSortFilter.openPopup($event, 'Projid')">
+						<Label text="Project ID" wrapping="false" tooltip="Project No." design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Projid}" wrapping="false" tooltip="{valueCaptureSearchModel>Projid}"/>
+						</table:template>
+					</table:Column>
+					<table:Column filterProperty="Legal" width="6rem" columnMenuOpen=".tableSortFilter.openPopup($event, 'Legal')">
+						<Label text="Legal Entity" wrapping="false" tooltip="Legal Entity" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Legal}" wrapping="false" tooltip="{valueCaptureSearchModel>Legal}"/>
+						</table:template>
+					</table:Column>
+					<table:Column filterProperty="Cocode" width="8rem" columnMenuOpen=".tableSortFilter.openPopup($event, 'Cocode')">
+						<Label text="Company Code" wrapping="false" tooltip="Company Code" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Cocode}" wrapping="false" tooltip="{valueCaptureSearchModel>Cocode}"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="Plant" filterProperty="Plant" columnMenuOpen=".tableSortFilter.openPopup($event, 'Plant')" width="4rem">
+						<Label text="Plant" tooltip="Plant" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Plant}" wrapping="false" tooltip="{valueCaptureSearchModel>Plant}"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="Processtable" filterProperty="Processtable" columnMenuOpen=".tableSortFilter.openPopup($event, 'Processtable')"
+						width="6rem">
+						<Label text="Process Table" tooltip="Process Table" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Processtable}" wrapping="false" tooltip="{valueCaptureSearchModel>Processtable}"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="Processnum" filterProperty="Processnum" columnMenuOpen=".tableSortFilter.openPopup($event, 'Processnum')"
+						width="8rem">
+						<Label text="Process Number" tooltip="Process Number" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Processnum}" wrapping="false" tooltip="{valueCaptureSearchModel>Processnum}"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="Variant" filterProperty="Variant" columnMenuOpen=".tableSortFilter.openPopup($event, 'Variant')" width="8rem">
+						<Label text="Process Variant Name" tooltip="Process Variant Name" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Variant}" wrapping="false" tooltip="{valueCaptureSearchModel>Variant}"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="ImgPath" filterProperty="ImgPath" columnMenuOpen=".tableSortFilter.openPopup($event, 'ImgPath')" width="20rem">
+						<Label text="IMG Menu Path" tooltip="IMG Menu Path" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>ImgPath}" wrapping="false" tooltip="{valueCaptureSearchModel>ImgPath}"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="BcsetNm" filterProperty="BcsetNm" columnMenuOpen=".tableSortFilter.openPopup($event, 'BcsetNm')" width="9rem">
+						<Label text="BC Set Name" tooltip="BC Set Name" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>BcsetNm}" wrapping="false" tooltip="{valueCaptureSearchModel>BcsetNm}"/>
+						</table:template>
+					</table:Column>
+					<table:Column sortProperty="Action" filterProperty="Action" columnMenuOpen=".tableSortFilter.openPopup($event, 'Action')" width="15rem">
+						<Label text="Configuration Scope" tooltip="Configuration Scope" design="Bold"/>
+						<table:template>
+							<Text text="{valueCaptureSearchModel>Action}" wrapping="false" tooltip="{valueCaptureSearchModel>Action}"/>
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:Table>
+		</content>
+	</Page>
+</mvc:View>

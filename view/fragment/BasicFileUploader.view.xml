@@ -1,0 +1,20 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.modules.BasicFileUploader"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:u="sap.ui.unified" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:layout="sap.ui.layout"
+	height="100%">
+	
+	<u:FileUploader id="idFileUpload" multiple="false" change=".onFileChange" 
+		maximumFileSize="2"
+		sendXHR="true"
+		useMultipart="false"
+		fileSizeExceed=".showErrorMessage('File size exceed')"/>
+	<core:HTML class="sapUiTinyMarginTop" content="{
+			parts: [
+				'fileUploadModel>/dataUrl',
+				'fileUploadModel>/fileName'
+			],
+			formatter: '.htmlLinkFormatter'
+		}"
+		visible="{fileUploadModel>/enableLink}">
+	</core:HTML>
+	
+</mvc:View>

@@ -1,0 +1,322 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.configurationGuide.ConfigurationDetailPage" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:html="http://www.w3.org/1999/xhtml" displayBlock="true" xmlns="sap.m" xmlns:tnt="sap.tnt" xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form" xmlns:x="sap.uxap" xmlns:l="sap.ui.layout" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:core="sap.ui.core" xmlns:table="sap.ui.table">
+	<ScrollContainer id="configGuideDetailPage" horizontal="false" vertical="true" height="100%" class="sapUiContentPadding">
+		<content>
+			<VBox>
+				<Toolbar> 
+					<!-- <Button class="sapUiSmallMarginBegin" text="Back" press="onCancelBtnPress"/> -->
+					<ToolbarSpacer/>
+					<Button id="save" text="Save" type="Emphasized" press="saveBtnPress"/>
+					<Button id="cancel" text="Cancel" press="onCancelBtnPress"/>
+					<!-- <Button id="approveBtn" text="Approval" press="onApproval" type="Accept" ariaDescribedBy="acceptButtonDescription genericButtonDescription"/>
+					<Button id="rejectBtn" text="Reject" press="onReject" type="Reject" ariaDescribedBy="rejectButtonDescription genericButtonDescription"/> -->
+				</Toolbar>
+				<form:SimpleForm id="guideForm" class="imgCreateForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4"
+					labelSpanM="4" labelSpanS="4" adjustLabelSpan="true" emptySpanXL="" emptySpanL="" emptySpanM="" emptySpanS="" columnsXL="2"
+					columnsL="2" columnsM="2" singleContainerFullSize="false">
+					<form:content>
+						<core:Title text="Configuration Guide Detail"/>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label text="Project ID" required="true" />
+						</HBox>
+						<Input id="ProjidInput" value="{approvalDetailModel>/Projid}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label text="Legal Entity" required="true"/>
+						</HBox>
+						<Input id="idlegal" value="{approvalDetailModel>/Legal}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label text="Company Code" required="true"/>
+						</HBox>
+						<Input id="idcocode" value="{approvalDetailModel>/Cocode}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idPlant" text="Plant" required="true"/> 
+						</HBox>
+						<Input id="idPlanInput" value="{approvalDetailModel>/Plant}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idProcess" text="Process Table" required="true"/>
+						</HBox>
+						<Input id="idProcessInput" value="{approvalDetailModel>/Processtable}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idPro" text="Process Number" required="true"/>
+						</HBox>
+						<Input id="IdProNum" value="{approvalDetailModel>/Processnum}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idActiNum" text="Activity Number" required="true"/>
+						</HBox>
+						<Input id="idActiNumInput" value="{approvalDetailModel>/Activity}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idMenu" text="IMG Menu Path" required="true"/>
+						</HBox>
+						<Input id="idMenuPath" value="{approvalDetailModel>/ImgPath}" editable="false" tooltip="{approvalDetailModel>/ImgPath}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idLead" text="Leading SAP System" required="true"/>
+						</HBox>
+						<Input id="idleadInput" value="{approvalDetailModel>/Sapsystem}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idDone" text="How is Configuration to be done" required="true"/>
+						</HBox>
+						<Input id="idDoneInput" value="{approvalDetailModel>/Config}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idConSco" text="Configuration Scope" required="true"/>
+						</HBox>
+						<Input id="idConScoInput" value="{approvalDetailModel>/Action}" tooltip="{approvalDetailModel>/Action}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						
+						<core:Title text=""/>
+						
+						<!--<Label id="idtab" text="Table/View" class="label-req"/>-->
+						<!--<Input id="idTabInput" value="{approvalDetailModel>/}"/>-->
+						<!--<Label id="idField" text="Fields" class="label-req"/>-->
+						<!--<Input id="idFieldInput" value="{approvalDetailModel>/}"/>-->
+						<!--<Label id="idVal" text="Fields Value" class="label-req"/>-->
+						<!--<Input id="idValInput" value="{approvalDetailModel>/}"/>-->
+						
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idTeam" text="Team Responsible" required="true"/>
+						</HBox>
+						<Input id="idTeamres" value="{approvalDetailModel>/Teamresp}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idSpci" text="Specify Rules/Instruction" required="true"/>
+						</HBox>
+						<Input id="idSpciInput" value="{approvalDetailModel>/Rules}" editable="false" tooltip="{approvalDetailModel>/Rules}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idCom" text="Comments" required="true"/>
+						</HBox>
+						<Input id="idComInput" value="{approvalDetailModel>/Comments}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idUd" text="UD Responsible" required="true"/>
+						</HBox>
+						<Input id="idUdInput" value="{approvalDetailModel>/Ud}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idBd" text="BD Responsible" required="true"/>
+						</HBox>
+						<Input id="idBdInput" value="{approvalDetailModel>/Bd}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idPac" text="Key User" required="true"/>
+						</HBox>
+						<Input id="idPacInput" value="{approvalDetailModel>/Plc}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idWork" text="WorkFlow Status" required="true"/>
+						</HBox>
+						<Input id="idworkInput" value="{approvalDetailModel>/Wfstatus}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idCon" text="Configuration Updated" required="true"/>
+						</HBox>
+						<Input id="idConInput" value="{approvalDetailModel>/ConfigUpd}" editable="false">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idBC" text="BC Set" required="true"/>
+						</HBox>
+						<Select id="idBCInput" selectedKey="{approvalDetailModel>/Bcset}" change="onBcSetChange">
+							<!--<core:ListItem key="Option1" text="Select"/>-->
+							<core:ListItem key="Yes" text="Yes"/>
+							<core:ListItem key="No" text="No"/>
+							<!-- Add more options as needed -->
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Select>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="idName" text="BC SetName" required="true"/>
+						</HBox>
+						<Input id="idNameInput" value="{approvalDetailModel>/BcsetNm}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+					</form:content>
+				</form:SimpleForm>
+			</VBox>
+			<OverflowToolbar>
+				<Button type="Emphasized" text="Display Config Values" press="onDisplay"/>
+				<!-- <ToolbarSpacer/>
+				<Button id="save" text="Save" type="Emphasized" press="saveBtnPress"/>
+				<Button id="cancel" text="Cancel" press="onCancelBtnPress"/> -->
+			</OverflowToolbar>
+			<table:Table id="displayConfigGuide" selectionMode="None" visible="false" 
+				rows="{
+					path: 'approvalDetailModel>/keyValueData', 
+					sorter:[{path: 'approvalDetailModel>Seq', ascending: 'true'}]
+					}" 
+				rowSelectionChange="onRowSelectionChange" ariaLabelledBy="title" cellClick="onTableItemPressed($event)" visibleRowCountMode="Interactive">
+				<table:columns>
+					<table:Column filterProperty="Seq" sortProperty="Seq" width="8rem" columnMenuOpen=".onOpenTableSortFilterPopupPress($event, 'seq')">
+						<Label text="Sequence" wrapping="false" tooltip="Description" design="Bold"/>
+						<table:template>
+							<!--<Text text="{approvalDetailModel>seq}" wrapping="false" tooltip="{approvalDetailModel>seq}"/>-->
+							<Text text="{approvalDetailModel>Seq}" wrapping="false"/>
+						</table:template>
+					</table:Column>
+					<table:Column filterProperty="ViewNm" width="6rem" columnMenuOpen=".onOpenTableSortFilterPopupPress($event, 'ViewNm')">
+						<Label text="Table/View" wrapping="false" tooltip="Table/View" design="Bold"/>
+						<table:template>
+							<Text text="{approvalDetailModel>ViewNm}" wrapping="false" tooltip="{approvalDetailModel>ViewNm}"/>
+						</table:template>
+					</table:Column>
+					<table:Column filterProperty="FieldNm" width="6rem" columnMenuOpen=".onOpenTableSortFilterPopupPress($event, 'FieldNm')">
+						<Label text="Fields" wrapping="false" tooltip="Fields" design="Bold"/>
+						<table:template>
+							<Text
+								text="{= ${approvalDetailModel>Action} === 'Localized Settings (Plant Input Required)' ? ${approvalDetailModel>FieldNm} : ${approvalDetailModel>keyparam} }"
+								wrapping="false" tooltip="{approvalDetailModel>FieldNm}"/>
+						</table:template>
+					</table:Column>
+					<table:Column filterProperty="Value" width="8rem" columnMenuOpen=".onOpenTableSortFilterPopupPress($event, 'Value')">
+						<Label text="Fields Value" wrapping="false" tooltip="Fields Value" design="Bold"/>
+						<table:template>
+							<Text
+								text="{= ${approvalDetailModel>Action} === 'Localized Settings (Plant Input Required)' ? ${approvalDetailModel>Value} : ${approvalDetailModel>keyvalues} }"
+								wrapping="false" tooltip="{approvalDetailModel>Value}"/>
+						</table:template>
+					</table:Column>
+					<table:Column filterProperty="Value" width="8rem" columnMenuOpen=".onOpenTableSortFilterPopupPress($event, 'Field_txt')">
+						<Label text="Description" wrapping="false" tooltip="Description" design="Bold"/>
+						<table:template>
+							<Text text="{approvalDetailModel>Field_txt}" wrapping="false" tooltip="{approvalDetailModel>Field_txt}"/>
+						</table:template>
+					</table:Column>
+				</table:columns>
+			</table:Table>
+		</content>
+	</ScrollContainer>
+</mvc:View>

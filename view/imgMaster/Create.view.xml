@@ -1,0 +1,17 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:unified="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:m="sap.m"
+	xmlns:layout="sap.ui.layout" xmlns:semantic="sap.m.semantic" height="100%">
+	<layout:ResponsiveSplitter>
+		<layout:PaneContainer>
+			<layout:SplitPane>
+				<mvc:XMLView id="leftView" viewName="com.bosch.rbf0.cara.configcatalogue.view.imgMaster.ConfigurationMasterNode"
+					height="100%"/>
+				<layout:layoutData>
+					<layout:SplitterLayoutData size="50%"></layout:SplitterLayoutData>
+				</layout:layoutData>
+			</layout:SplitPane>
+			<layout:SplitPane>
+				<mvc:XMLView id="rightView" viewName="com.bosch.rbf0.cara.configcatalogue.view.imgMaster.ConfigurationDetail"/>
+			</layout:SplitPane>
+		</layout:PaneContainer>
+	</layout:ResponsiveSplitter>
+</mvc:View>

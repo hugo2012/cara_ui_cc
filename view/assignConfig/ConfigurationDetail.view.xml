@@ -1,0 +1,129 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.assignConfig.ConfigurationDetail" xmlns="sap.ui.table" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:unified="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:m="sap.m" xmlns:f="sap.f" height="100%">
+	<f:DynamicPage headerExpanded="true">
+		<f:header>
+			<f:DynamicPageHeader>
+				<f:content>
+					<m:HBox justifyContent="SpaceBetween">
+					
+							<!--<m:Button id="navBackBtn" class="sapUiSmallMarginEnd" icon="sap-icon://nav-back" press=".onPressBackButton" visible="false"/>-->
+							<m:VBox width="70%" wrap="Wrap">
+								<m:HBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" displayInline="false" direction="Row"
+									fitContainer="true" renderType="Div" justifyContent="Start" alignItems="Stretch" wrap="Wrap"
+									>
+									<items>
+										<Label showColon="true" design="Bold" text="Process ID"/>
+										<Label  class="sapUiTinyMarginBegin" wrapping="true" text="{detailModel>/targetProcessInfo/SolmainId}"/>
+									</items>
+								</m:HBox>
+								<m:HBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" displayInline="false" direction="Row"
+									fitContainer="false" renderType="Div" justifyContent="Start" alignItems="Stretch" wrap="Wrap"
+									>
+									<tooltip/>
+									<dependents/>
+									<items>
+										<Label showColon="true" design="Bold" text="Process Des."/>
+										<Label class="sapUiTinyMarginBegin" wrapping="true"  text="{detailModel>/targetProcessInfo/SolmainDes}"/>
+									</items>
+								</m:HBox>
+							</m:VBox>
+					
+							<m:VBox width="8rem" class="sapUiSizeCompact">
+								<m:HBox>
+									<m:Button class="sapUiTinyMarginEnd" text="{i18n>saveDraftBtnText}" type="Emphasized" press="onSaveDraftBtnPressed"
+										enabled="{filterModel>/enableSaveDraft}"/>
+									<m:Button text="{i18n>releaseBtnTxt}" type="Emphasized" enabled="{filterModel>/enableReleased}" press="onReleaseBtnPressed"/>
+								</m:HBox>
+								<m:Switch id="idMinSwtich" state="false" customTextOn="Min" customTextOff="Max" enabled="true" change=".onMinMax"/>
+							</m:VBox>
+					</m:HBox>
+				</f:content>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<m:ScrollContainer height="100%" width="100%" vertical="true" focusable="true">
+				<m:Table id="detailTable" items="{ path: 'detailModel>/configurationNodes', key: 'img_path',templateShareable: false}"
+					mode="SingleSelectMaster"
+					sticky="HeaderToolbar,InfoToolbar,ColumnHeaders">
+					<m:columns>
+						<m:Column width="3rem">
+							<m:Text text=""/>
+						</m:Column>
+						<m:Column width="7rem">
+							<m:Text text="{i18n>componentLbl}" wrapping="false"/>
+						</m:Column>
+						<m:Column width="15rem">
+							<m:Text text="{i18n>imgLbl}" wrapping="false" />
+						</m:Column>
+						<m:Column width="12rem">
+							<m:Text text="Configuration values" wrapping="false"/>
+						</m:Column>
+						<m:Column width="10rem">
+							<m:Text text="{i18n>commentLbl}" wrapping="false"/>
+						</m:Column>
+						<m:Column width="7rem">
+							<m:Text text="{i18n>sapSystemLbl}"  wrapping="false"/>
+						</m:Column>
+						<m:Column width="10rem">
+							<m:Text text="{i18n>processTableLbl}" wrapping="false"/>
+						</m:Column>
+						<m:Column width="12rem">
+							<m:Text text="{i18n>imgCategoryLbl}" wrapping="false"/>
+						</m:Column>
+						<m:Column width="10rem">
+							<m:Text text="{i18n>actionDurRolloutLbl}" wrapping="false"/>
+						</m:Column>
+						<m:Column width="10rem">
+							<m:Text text="{i18n>configApproachLbl}" wrapping="false"/>
+						</m:Column>
+						<m:Column width="15rem">
+							<m:Text text="{i18n>ruleLbl}" wrapping="false"/>
+						</m:Column>
+						<m:Column width="15rem">
+							<m:Text text="{i18n>teamResLbl}" wrapping="false"/>
+						</m:Column>
+					</m:columns>
+					<m:items>
+						<m:ColumnListItem vAlign="Middle">
+							<m:cells>
+								<m:FlexBox alignItems="Center" justifyContent="Center">
+									<m:items>
+										<m:Button icon="sap-icon://delete" press="onRowDelete"></m:Button>
+									</m:items>
+								</m:FlexBox>
+								<m:Text text="{detailModel>Component}"/>
+								<m:TextArea value="{detailModel>ImgPath}" growing="true" width="100%" editable="false"/>
+								<m:Button text="Add configurations" press=".configValueDialog.onOpenConfigValueBtnPressed"
+								enabled="{	
+									parts: [{
+										path: 'detailModel>Action'
+									}, {
+										path: 'detailModel>Category'
+									}],
+									formatter: '.checkIfEnableKeyParam'
+								}">	
+									<!-- <m:customData>
+										<m:BadgeCustomData
+											key="badge"
+											value="{= ${detailModel>records/length} - 1}"
+											visible="true"/>
+									</m:customData> -->
+								</m:Button>
+								<m:Input value="{detailModel>Comments}"  tooltip="{detailModel>Comments}" liveChange="onInputChange"
+									enabled="{ parts: [ {path: 'detailModel>Action'}, {path: 'detailModel>Category'} ], formatter: '.checkIfEnableKeyParam' }"/>
+								<m:Input value="{detailModel>Sapsystem}" tooltip="{detailModel>Sapsystem}" editable="false" liveChange="onInputChange"/>
+								<m:Input value="{detailModel>Proresp}" tooltip="{detailModel>Proresp}" editable="false" liveChange="onInputChange"/>
+								<!--<m:Input value="{detailModel>subprocess}" editable="false" liveChange="onInputChange"/>-->
+								<m:Input value="{detailModel>Category}" tooltip="{detailModel>Category}" editable="false" liveChange="onInputChange"/>
+								<m:Input value="{detailModel>Action}" tooltip="{detailModel>Action}" editable="false" liveChange="onInputChange"/>
+								<m:Input value="{detailModel>Config}"  tooltip="{detailModel>Config}" editable="false" liveChange="onInputChange"/>
+								<m:Input value="{detailModel>Rules}" tooltip="{detailModel>Rules}" editable="false" liveChange="onInputChange"/>
+								<m:Input value="{detailModel>Teamresp}" tooltip="{detailModel>Teamresp}" editable="false" liveChange="onInputChange"/>
+							</m:cells>
+						</m:ColumnListItem>
+					</m:items>
+				</m:Table>
+			</m:ScrollContainer>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

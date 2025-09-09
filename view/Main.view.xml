@@ -1,0 +1,34 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.Main" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:card="sap.f.cards"
+	xmlns:w="sap.ui.integration.widgets" xmlns:f="sap.f" xmlns:l="sap.ui.layout" xmlns:table="sap.ui.table" xmlns:core="sap.ui.core"
+	xmlns="sap.m">
+	<Shell id="shell">
+		<App id="app">
+			<pages>
+				<Page id="page" title="{i18n>title}">
+					<customHeader>
+						<Bar>
+							<contentLeft>
+								<Title class="sapUiTinyMarginBottom boldTitle" titleStyle="H6" text="Process-based Configuration Settings"/>
+							</contentLeft>
+						</Bar>
+					</customHeader>
+					<content>
+						<IconTabBar id="idIconTabBarNoIcons" expanded="{device>/isNoPhone}" stretchContentHeight="true"
+							class="sapUiResponsiveContentPadding tabBarBlock">
+							<items>
+								<IconTabFilter id="imgMaster" key="ImgMaster" icon="sap-icon://activities" text="Maint.Config Details"></IconTabFilter>
+								<IconTabFilter id="maintainBussinessProcessTab" key="ProcessMaster" icon="sap-icon://business-objects-explorer"
+									text="Maint. Business Process"></IconTabFilter>
+								<IconTabFilter id="maintainProjectTab" icon="sap-icon://capital-projects" key="MaintainProject" text="Maint. Projects"></IconTabFilter>
+								<IconTabFilter id="assignConfig" icon="sap-icon://family-care" key="AssignConfig" text="Assign Configurations to Process"></IconTabFilter>
+								<IconTabFilter id="mapProcessToRolloutEntityTab" icon="sap-icon://activity-items" key="MapProcessToRolloutEntity"
+									text="Map Processes to Rollout Entity"></IconTabFilter>
+								<IconTabFilter icon="sap-icon://activity-items" id="reportTab" key="Report" text="Reports"></IconTabFilter>
+							</items>
+						</IconTabBar>
+					</content>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

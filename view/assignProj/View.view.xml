@@ -1,0 +1,143 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.assignProj.View" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core"
+	xmlns:f="sap.f" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:unified="sap.ui.unified" xmlns="sap.ui.table"
+	xmlns:svm="sap.ui.comp.smartvariants" xmlns:sfb="sap.ui.comp.smartfilterbar" height="100%">
+	<m:Page class="sapUiContentPadding sapUiResponsivePadding--header sapUiResponsivePadding--subHeader pgTitleMargin pgTitleFont"  
+		title="{i18n>projectMastertTitle}">
+		<m:subHeader>
+			<m:OverflowToolbar>
+				<fb:FilterBar class="filterComponent sapUiSmallMarginBottom sapUiSizeCompact" id="filterbar" showGoOnFB="true" persistencyKey="myPersKey"
+					useToolbar="false" search=".onFilterBarFilterChange" filterChange=".onFilterBarFilterChange" afterVariantLoad=".onAfterVariantLoad"
+					showFilterConfiguration="false">
+					<fb:filterItems>
+						<fb:FilterItem name="Template" label="{i18n>rolloutProgramLbl}" class="sapUiSmallMarginEnd">
+							<fb:control>
+								<m:MultiComboBox id="TemplateComboBox" name="GbId" items="{RolloutProject>/TemplateList}"
+									enabled="true">
+									<core:Item key="{RolloutProject>Template}" text="{RolloutProject>Template}"/>
+								</m:MultiComboBox >
+							</fb:control>
+						</fb:FilterItem>
+					</fb:filterItems>
+				</fb:FilterBar>
+			</m:OverflowToolbar>
+		</m:subHeader>
+		<m:content>
+			<Table class="sapUiSizeCompact" id="RolloutTable" rows="{RolloutProject>/results}" selectionMode="MultiToggle"
+				selectionBehavior="Row"
+				rowSelectionChange="onRowSelectionChange" ariaLabelledBy="title" cellClick="onTableItemPressed" visibleRowCountMode="Auto"
+				rowHeight="33">
+				<extension>
+					<m:OverflowToolbar style="Clear">
+						<m:VBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" width="100%" displayInline="false" direction="Row"
+							fitContainer="false" renderType="Div" justifyContent="Start" alignItems="Stretch" class="rolloutTable">
+							<tooltip/>
+							<dependents/>
+							<items>
+								<m:HBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" height="" width="100%" displayInline="false" direction="Row"
+									fitContainer="false" renderType="Div" justifyContent="SpaceBetween" alignItems="Start">
+									<tooltip/>
+									<dependents/>
+									<items>
+										<m:FlexBox alignItems="Start" justifyContent="Center">
+											<m:Button text="-" type="Transparent" press="onZoomOut" tooltip="Zoom Out"/>
+											<m:Slider value="100" progress="false" liveChange="onLiveZoom" tooltip="Zoom In/Out" min="50" max="150" id="idImgSlider"/>
+											<m:Button text="+" type="Transparent" press="onZoomIn" tooltip="Zoom In"/>
+											<m:SearchField id="searchField" width="250px" liveChange=".onSearch" tooltip="Search The Parameters From Dashboard"/>
+										</m:FlexBox>
+										<m:FlexBox alignItems="End" justifyContent="End">
+											<m:Button icon="sap-icon://clear-filter" tooltip="Clear all filter" type="Transparent" press=".tableSortFilter.onClear($event)"/>
+											<m:Button text="{i18n>uploadBtnTxt}" type="Transparent" press="onUploadExcelBtnPress"/>
+											<m:Button id="createBtn" text="{i18n>createBtnTxt}" type="Transparent" press="onCreateBtnPress"/>
+											<m:Button id="deleteBtn" enabled="false" text="{i18n>deleteBtnTxt}" type="Transparent" press="onApproveDialogPress"/>
+											<m:Button icon="sap-icon://excel-attachment" tooltip="Download to Excel" press="onExportExcelBtnPress"/>
+										</m:FlexBox>
+									</items>
+								</m:HBox>
+							</items>
+						</m:VBox>
+					</m:OverflowToolbar>
+				</extension>
+				<columns>
+					<Column sortProperty="Projid" filterProperty="Projid">
+						<m:Label text="{i18n>projectIdLbl}" tooltip="{i18n>projectIdLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Projid}" tooltip="{RolloutProject>Projid}" wrapping="false"/>
+						</template>
+					</Column>
+					<Column sortProperty="Vertical" filterProperty="Vertical">
+						<m:Label text="{i18n>structRgLbl}" tooltip="{i18n>verticalLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Region}" tooltip="{RolloutProject>Vertical}" wrapping="false"/>
+						</template>
+					</Column>
+<!-- 					<Column sortProperty="Vertical" filterProperty="Vertical" columnMenuOpen=".tableSortFilter.openPopup($event, 'Vertical')" width="3rem"> -->
+					<Column sortProperty="Vertical" filterProperty="Vertical">
+						<m:Label text="{i18n>verticalLbl}" tooltip="{i18n>verticalLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Vertical}" tooltip="{RolloutProject>Vertical}" wrapping="false"/>
+						</template>
+					</Column>
+<!-- 					<Column sortProperty="Template" filterProperty="Template" columnMenuOpen=".tableSortFilter.openPopup($event, 'Template')" width="10rem"> -->
+					<Column sortProperty="Template" filterProperty="Template">						
+						<m:Label text="{i18n>rolloutProgramLbl}" tooltip="{i18n>rolloutProgramLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Template}" tooltip="{RolloutProject>Template}" wrapping="true"/>
+						</template>
+					</Column>
+<!-- 					<Column sortProperty="Wave" filterProperty="Wave" columnMenuOpen=".tableSortFilter.openPopup($event, 'Wave')" width="10rem"> -->
+					<Column sortProperty="Wave" filterProperty="Wave">						
+						<m:Label text="{i18n>waveNameLbl}" tooltip="{i18n>waveNameLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Wave}" tooltip="{RolloutProject>Wave}" wrapping="true"/>
+						</template>
+					</Column>
+					<Column sortProperty="Shirtsize" filterProperty="Shirtsize">
+						<m:Label text="Scope Version" tooltip="Scope Version" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Shirtsize}" tooltip="{RolloutProject>Shirtsize}" wrapping="false"/>
+						</template>
+					</Column>
+<!-- 					<Column width="8rem" sortProperty="Workstream" filterProperty="Workstream" columnMenuOpen=".tableSortFilter.openPopup($event, 'Workstream')"> -->
+					<!-- <Column sortProperty="Workstream" filterProperty="Workstream">
+						<m:Label text="{i18n>workstreamLbl}" tooltip="{i18n>workstreamLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Workstream}" tooltip="{RolloutProject>Workstream}" wrapping="true"/>
+						</template>
+					</Column> -->
+<!-- 					<Column width="3rem" sortProperty="Shirtsize" filterProperty="Shirtsize" columnMenuOpen=".tableSortFilter.openPopup($event, 'Shirtsize')"> -->
+					<!-- <Column sortProperty="Shirtsize" filterProperty="Shirtsize">
+						<m:Label text="{i18n>tShirtSizeLbl}" tooltip="{i18n>tShirtSizeLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Shirtsize}" tooltip="{RolloutProject>Shirtsize}" wrapping="false"/>
+						</template>
+					</Column> -->
+<!-- 					<Column width="10rem" sortProperty="Startdate" filterProperty="Startdate" columnMenuOpen=".tableSortFilter.openPopup($event, 'Startdate')"> -->
+					<Column sortProperty="Startdate" filterProperty="Startdate">
+						<m:Label text="{i18n>planProjStartDateLbl}" tooltip="{i18n>planProjStartDateLbl}" design="Bold"/>
+						<template>
+<!-- 							<m:Text text="{ path: 'RolloutProject>Startdate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}" -->
+<!-- 								wrapping="false"/> -->
+							<m:Text text="{path: 'RolloutProject>Startdate'}" wrapping="false"/>
+						</template>
+					</Column>
+<!-- 					<Column width="10rem" columnMenuOpen=".tableSortFilter.openPopup($event, 'Enddate')"> -->
+					<Column sortProperty="Enddate" filterProperty="Enddate">
+						<m:Label text="{i18n>planProjEndDateLbl}" tooltip="{i18n>planProjEndDateLbl}" design="Bold"/>
+						<template>
+<!-- 							<m:Text text="{path: 'RolloutProject>Enddate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}" wrapping="false"/> -->
+								<m:Text text="{path: 'RolloutProject>Enddate'}" wrapping="false"/>
+						</template>
+					</Column>
+<!-- 					<Column width="10rem" sortProperty="Projstatus" filterProperty="Projstatus" -->
+<!-- 						columnMenuOpen=".tableSortFilter.openPopup($event, 'Projstatus')"> -->
+					<Column sortProperty="Projstatus" filterProperty="Projstatus">
+						<m:Label text="{i18n>projStatusLbl}" tooltip="{i18n>projStatusLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{RolloutProject>Projstatus}" tooltip="{RolloutProject>Projstatus}" wrapping="false"/>
+						</template>
+					</Column>
+				</columns>
+			</Table>
+		</m:content>
+	</m:Page>
+</mvc:View>

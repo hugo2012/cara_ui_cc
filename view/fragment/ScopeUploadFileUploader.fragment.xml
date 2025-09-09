@@ -1,0 +1,39 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:upload="sap.m.upload">
+	<Dialog id="scopeUploadFileUploadDialog" title="Upload" class="sapUiResponsiveContentPadding">
+		<content>
+			<VBox>
+				<u:FileUploader id="idFileUploader" name="iwbChecklistUpload" fileType="xlsx" maximumFilenameLength="250" maximumFileSize="2000"
+					change=".fileUploader.onFileChange"
+					placeholder="please select file"></u:FileUploader>
+				<HBox width="100%" class="sapUiTinyMarginTop" justifyContent="SpaceBetween">
+					<Button text="Simulate" width="100%" icon="sap-icon://collections-management" press=".fileUploader.onSimulateBtnPress">
+						<layoutData>
+							<FlexItemData baseSize="47%"/>
+						</layoutData>
+					</Button>
+					<Button id="uploadButton" text="Upload" icon="sap-icon://upload" press=".fileUploader.onUploadBtnPress"  width="100%" enabled="{displayModel>/enableUploadButton}">
+						<layoutData>
+							<FlexItemData baseSize="47%"/>
+						</layoutData>
+					</Button>
+				</HBox>
+					<ProgressIndicator
+						id="pi-with-animation"
+						class="sapUiSmallMarginTopBottom"
+						state="{displayModel>/uploadProgIndicatorState}"
+						displayValue="{displayModel>/uploadProgIndicatorDisplayValue}"
+						percentValue="{displayModel>/uploadProgIndicatorPercentValue}"
+						displayOnly="true"
+						visible="{displayModel>/displayUploadProgIndicator}"/>
+			</VBox>
+		</content>
+		<buttons>
+			<Button icon="sap-icon://download" text="Download results" visible="{displayModel>/showUploadMessageButton}" press=".fileUploader.onDownloadLog"/>
+			<Button id="messagePopoverBtn" icon="{ path: 'uploadModel>/uploadMessage', formatter: '.buttonIconFormatter' }"
+				type="{ path: 'uploadModel>/uploadMessage', formatter: '.buttonTypeFormatter' }" text="{path: 'uploadModel>/uploadMessage', formatter: '.highestSeverityMessages' }"
+				press=".handleMessagePopoverPress" ariaHasPopup="Dialog"
+				 visible="{displayModel>/showUploadMessageButton}"/>
+			<Button text="Close" press=".fileUploader.onCloseBtnPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

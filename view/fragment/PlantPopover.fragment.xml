@@ -1,0 +1,7 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Popover id="plantPopover" title="{configurationReportModel>Wave}" afterClose="onPlantPopOverClose" placement="Right">
+		<List id="plant-inner-List" items="{configurationReportModel>PlantPopList}">
+			<FeedListItem sender="{configurationReportModel>id}" icon="{configurationReportModel>imgUrl}" text="{configurationReportModel>desc}"/>
+		</List>
+	</Popover>
+</core:FragmentDefinition>

@@ -1,0 +1,241 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.captureScope.Detail" height="100%" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:form="sap.ui.layout.form" xmlns:fb="sap.ui.comp.filterbar" xmlns:unified="sap.ui.unified"
+	xmlns="sap.m" xmlns:svm="sap.ui.comp.smartvariants" xmlns:u="sap.ui.unified" xmlns:viz="sap.viz.ui5.controls"  xmlns:chart="sap.suite.ui.commons"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:l="sap.ui.layout">
+	<f:DynamicPage stickySubheaderProvider="idIconTabBar">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="Project Code: {selectionModel>/Projid}"/>
+					<HBox>
+						<core:Icon src="sap-icon://factory" class="size1" color="#031E48"></core:Icon>
+						<Title text="Plant:" class="sapUiSmallMarginBegin"/>
+					</HBox>
+				</f:heading>
+				<f:expandedContent>
+					<l:VerticalLayout class="sapUiMediumMarginEnd">
+						<HBox class="sapUiTinyMarginTop">
+							<Label text="Project Code: {selectionModel>/Projid}" design="Bold"/>
+							<Label text="Wave: {selectionModel>/Wave}" design="Bold" class="sapUiSmallMarginBegin"/>
+							<Label text="Company Code: {selectionModel>/Cocode}" design="Bold" class="sapUiSmallMarginBegin"/>
+						</HBox>
+<!-- 						<Label text="Company Code: {selectionModel>/Cocode}" design="Bold" class="sapUiTinyMarginTop"/> -->
+					</l:VerticalLayout>
+				</f:expandedContent>
+				<f:content>
+					<OverflowToolbar>
+						<ComboBox id="plantCb" items="{descriptionModel>/plantSet}" selectedKey="{descriptionModel>/Plant}" selectionChange="onPlantCbSelectionChange">
+							<core:Item key="{descriptionModel>Plant}" text="{descriptionModel>Plant}"/>
+						</ComboBox>							
+						<Label text="{selectionModel>/Plantdesc}" class="sapUiSmallMarginBegin"/>
+					</OverflowToolbar>
+				</f:content>
+				<f:actions>
+					<Button text="Upload" type="Emphasized" press="onUploadBtnPress"/>
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+				<IconTabBar id="idIconTabBar" stretchContentHeight="true" expandable="false" selectedKey="summary" 
+					select="onIconTabBarSelect" class="sapUiNoContentPadding">
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+					<items>
+						<IconTabFilter key="summary" text="Summary">
+							<viz:VizFrame id="idVizFrame" uiConfig="{applicationSet:'fiori'}" height='100%' width="100%" vizType='stacked_column'
+							selectData = "onVizFrameSelectData">
+								<viz:dataset>
+									<viz.data:FlattenedDataset data="{chartModel>/chartData}">
+										<viz.data:dimensions>
+ 											<viz.data:DimensionDefinition name="Process Table" 
+ 												value="{path: 'chartModel>processTable', formatter: '.trimBms'}"/>
+										</viz.data:dimensions>
+										<viz.data:measures>
+											<viz.data:MeasureDefinition name="In scope" value="{chartModel>totalInscope}"/>
+										</viz.data:measures>
+										<viz.data:measures>
+											<viz.data:MeasureDefinition name="Out of scope" value="{chartModel>totalNotInscope}"/>
+										</viz.data:measures>
+									</viz.data:FlattenedDataset>
+								</viz:dataset>
+								<viz:feeds>
+									<viz.feeds:FeedItem uid="valueAxis" type="Measure" values="In scope,Out of scope"/>
+									<viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Process Table"/>
+								</viz:feeds>
+								<viz:dependents>
+									<viz:Popover id="idPopOver"></viz:Popover>
+								</viz:dependents>
+							</viz:VizFrame>
+						</IconTabFilter>
+						<IconTabFilter key="detail" text="Detail">
+							<!-- <HBox class="sapUiSmallMargin">
+								<Label text="Process Table:" class="sapUiTinyMarginTop sapUiTinyMarginBeginEnd"/>
+								<ComboBox items="{chartModel>/chartData}" class="sapUiSmallMarginEnd"
+											selectedKey="{SelectionDetailsModel>/selectedProcessTbl}"
+											selectionChange="handleFilterByProcTbl">
+									<core:Item key="{chartModel>processTable}" text="{chartModel>processTable}"/>
+								</ComboBox>
+							</HBox> -->
+								<Table xmlns="sap.ui.table" xmlns:m="sap.m" class="sapUiSizeCompact" id="idCelDetTable" width="auto" 
+									rows="{path: 'tableModel>/tableData'}" selectionMode="None" rowHeight="50" visibleRowCountMode="Auto"
+									ariaLabelledBy="title" rowSelectionChange="onRowSelectionChange">
+									<extension>
+										<m:OverflowToolbar style="Clear">
+											<m:Label text="Process Table:" class="sapUiTinyMarginTop sapUiTinyMarginBeginEnd"/>
+											<m:ComboBox items="{chartModel>/chartData}" class="sapUiSmallMarginEnd"
+														selectedKey="{SelectionDetailsModel>/selectedProcessTbl}"
+														selectionChange="handleFilterByProcTbl">
+												<core:Item key="{chartModel>processTable}" text="{chartModel>processTable}"/>
+											</m:ComboBox>
+											<m:ToolbarSpacer/>
+											<m:Button icon="sap-icon://clear-filter" tooltip="Clear all filter" type="Transparent" id="btnClear" press="onClear"/>
+											<m:ToggleButton id="toggleEdit" text="{= ${displayModel>/displayMode} ? 'Edit' : 'Display'}" press="onEditBtnPressed"/>
+											<m:Button  icon="sap-icon://save" type="Accept" text="Save {displayModel>/countPendingChange}" visible="{= ${displayModel>/countPendingChange} > 0}" id="idDetSaveBtn" 
+												press="onSaveBtnPressed"/>
+											<m:Button class="sapUiSmallMarginBegin" icon="sap-icon://decline" type="Reject" text="Cancel" visible="{= ${displayModel>/countPendingChange} > 0}" id="idDetCancelBtn" 
+												press="onCancelBtnPressed"/>
+										</m:OverflowToolbar>
+									</extension>
+									<columns> 
+										<!-- <Column filterProperty="Bmsprocess">
+											<m:Label text="Process Table" wrapping="true"/>
+											<template>
+												<m:Text text="{path: 'tableModel>Bmsprocess', formatter: '.trimBms'}" 
+													wrapping="false" tooltip="{path: 'tableModel>Bmsprocess', formatter: '.detBms'}"/>
+											</template>
+										</Column> --> 
+											<Column filterProperty="L1Id" width="8%" tooltip="L1">
+											<m:Label text="L1"/>
+											<template>
+												<m:VBox>
+													<m:Label text="{tableModel>L1Id}" design="Bold"/>
+													<m:Text text=" {tableModel>L1Name}"/>
+												</m:VBox>
+											</template>
+										</Column> 
+										<Column filterProperty="L2Id" width="10%" tooltip="L2">
+											<m:Label text="L2"/>
+											<template>
+												<m:VBox>
+													<m:Label text="{tableModel>L2Id}" design="Bold"/>
+													<m:Text text=" {tableModel>L2Name}"/>
+												</m:VBox>
+											</template>
+										</Column>
+										<Column filterProperty="l3" width="12%" tooltip="L3">
+											<m:Label text="L3"/>
+											<template>
+												<m:VBox>
+													<m:Label text="{tableModel>L3Id}" design="Bold"/>
+													<m:Text text=" {tableModel>E2edesc}"/>
+												</m:VBox>
+											</template>
+										</Column>
+										<Column filterProperty="Solmanid" width="14%" tooltip="L3v">
+											<m:Label text="L3v"/>
+											<template>
+												<m:VBox>
+													<m:Label text="{tableModel>Solmanid}" design="Bold"/>
+													<m:Text text="{tableModel>Variant}"/>
+												</m:VBox>
+											</template>
+										</Column>
+										<Column filterProperty="Rollout" width="6%" tooltip="L3v In Scope">
+											<m:Label text="L3v In Scope" wrapping="true"/>
+											<template>
+												<m:Switch state="{tableModel>Rollout}" customTextOn="Yes"
+													enabled="{= ${displayModel>/displayMode} === false}"
+													change="onScopeCheck" customTextOff="No" tooltip="{= ${tableModel>Rollout} ? 'In scope' : 'Out of scope'}">
+													<m:layoutData>
+														<m:FlexItemData growFactor="1" />
+													</m:layoutData>
+												</m:Switch>
+											</template>
+										</Column>
+										<Column hAlign="Center" filterProperty="Updated_by" width="6%" tooltip="Scope Updated By">
+											<m:Label text="Scope Updated By"/>
+											<template>
+													<m:Image src="{path: 'tableModel>Updated_by', formatter: '.detIcon'}" width="1rem" 
+														tooltip="{tableModel>Updated_by}"/>
+											</template>
+										</Column>
+										<Column hAlign="Center" filterProperty="CelonisNumber" width="4%" tooltip="Number">
+											<m:Label text="Number"/>
+											<template>
+												<m:Text text="{tableModel>CelonisNumber}" wrapping="false"/>
+											</template>
+										</Column>
+										<Column hAlign="Center" filterProperty="changedOn" width="8%" tooltip="First Imported Date">
+											<m:Label text="First Imported Date"/>
+											<template>
+												<m:Text text="{'path':'tableModel>UploadedOn', 'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' }}" 
+													wrapping="false"/>
+											</template>
+										</Column>
+										<Column hAlign="Center" filterProperty="ChangedBy" width="7%" tooltip="Last Changed By">
+											<m:Label text="Last Changed By"/>
+											<template>
+												<m:Text text="{tableModel>ChangedBy}" wrapping="false"/>
+											</template>
+										</Column>
+										<Column hAlign="Center" filterProperty="Remarks" width="11%" tooltip="Remarks">
+											<m:Label text="Remarks"/>
+											<template>
+												<m:Input
+												id="productInput"
+												value="{tableModel>Remarks}"
+												valueLiveUpdate="true"
+												valueStateText="{ parts:[{path: 'tableModel>isRolloutChanged'}, {path: 'tableModel>Remarks'}], formatter: '.remarkValueStateTextFormatter'}"
+												valueState="{ parts:[{path: 'tableModel>isRolloutChanged'}, {path: 'tableModel>Remarks'}], formatter: '.remarkValueStateFormatter'}"
+												liveChange="onInputSubmit"
+												enabled="{= ${displayModel>/displayMode} === false &amp;&amp; ${tableModel>isRolloutChanged} === true}"
+											>
+											</m:Input>
+
+											</template>
+										</Column>
+										<Column hAlign="Center" filterProperty="ChangedAt" width="7%" tooltip="Last Changed On">
+											<m:Label text="Last Changed On"/>
+											<template>
+												<m:Text text="{'path':'tableModel>ChangedAt', 'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' }}" 
+													wrapping="false"/>
+											</template>
+										</Column>
+										<Column hAlign="Center" filterProperty="Changed At" width="7%" tooltip="Last Changed At">
+											<m:Label text="Last Changed At"/>
+											<template>
+												<m:Text text="{path:'tableModel>ChangedTime', 
+																formatter: '.formatter.localeTimeString'}" 
+													wrapping="false"/>
+											</template>
+										</Column>
+									</columns>
+								</Table>
+						</IconTabFilter>
+						<!-- <IconTabFilter text="Notify" key="notes">
+							<Panel>
+								<HBox>
+									<Label text="Process Table:" class="sapUiSmallMarginTop sapUiTinyMarginBeginEnd"/>
+									<ComboBox items="{chartModel>/chartData}" class="sapUiSmallMarginEnd"
+									selectedKey="{selectionModel>/triggerWfSelectedProcessTable}"
+									selectionChange=".workflowTab.fillWfUser">
+										<core:Item key="{chartModel>processTable}" text="{chartModel>processTable}"/>
+									</ComboBox>
+									<MenuButton text="Notify" tooltip="Initiate Workflow" id="dataReqBtn2">
+										<menu>
+											<Menu items="{descriptionModel>/userList}" itemSelected=".workflowTab.triggerWf">
+												<MenuItem text="{path: 'descriptionModel>Emailid', formatter: '.detUsr'}"/>
+											</Menu>
+										</menu>
+									</MenuButton>
+								</HBox>
+								<Button id="idMsgPopoverBtn"  icon="sap-icon://error" type="Negative" text= "Attention Required!!!" 
+									press=".handleMessagePopover" ariaHasPopup="Dialog" visible="false"/>
+							</Panel>
+						</IconTabFilter> -->
+					</items>
+				</IconTabBar>
+			</f:content>
+	</f:DynamicPage>	
+</mvc:View>

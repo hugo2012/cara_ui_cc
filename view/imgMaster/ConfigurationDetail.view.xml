@@ -1,0 +1,122 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.imgMaster.ConfigurationDetail"
+	xmlns="sap.ui.table" xmlns:mvc="sap.ui.core.mvc" xmlns:unified="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:m="sap.m" xmlns:f="sap.f"
+	height="100%">
+	<f:DynamicPage headerExpanded="true">
+		<f:header>
+			<f:DynamicPageHeader>
+				<f:content>
+					<m:HBox justifyContent="SpaceBetween" alignItems="Center">
+						<m:Title text="{i18n>configMasterDetailTitle}"/>
+						<m:Button text="{i18n>saveBtnTxt}" press="onSaveAll"/>
+					</m:HBox>
+				</f:content>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<Table class="sapUiSizeCompact sapUiTinyMarginTop" id="detailTable" width="auto" rows="{detailModel>/DetailItemsSet}" selectionMode="None"
+				visibleRowCountMode="Auto" rowHeight="30rem" ariaLabelledBy="title" cellClick="onTableItemPressed($event)">
+				<columns>
+					<Column>
+						<template>
+							<m:FlexBox alignItems="Center" justifyContent="Center">
+								<m:items>
+									<m:Button icon="sap-icon://delete" press="onRowDeleteBtnPress"></m:Button>
+								</m:items>
+							</m:FlexBox>
+						</template>
+					</Column>
+					<Column sortProperty="Component" filterProperty="Component" width="7rem">
+						<m:Label text="{i18n>componentLbl}"/>
+						<template>
+							<m:Text text="{detailModel>Mod}" wrapping="false"/>
+						</template>
+					</Column>
+					<Column sortProperty="lastComponent" filterProperty="lastComponent" width="7rem">
+						<m:Label text="{i18n>imgLbl}"/>
+						<template>
+							<m:Text text="{detailModel>ImgPath}" tooltip="{detailModel>ImgPath}" wrapping="false"/>
+						</template>
+					</Column>
+					<Column sortProperty="category" filterProperty="category" width="7rem">
+						<m:Label text="{i18n>imgCategoryLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" change="onInputChange" items="{ path: 'comboBoxModel>/categoryList' }"
+								selectedKey="{detailModel>Category}" enabled="true">
+								<core:Item key="{comboBoxModel>Category}" text="{comboBoxModel>Category}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>sapSystemLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" change="onInputChange" items="{ path: 'comboBoxModel>/sapsystemList' }"
+								selectedKey="{detailModel>Sapsystem}" enabled="true">
+								<core:Item key="{comboBoxModel>Sapsys}" text="{comboBoxModel>Sapsys}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>processTableLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" change="onInputChange" items="{ path: 'comboBoxModel>/prorespList' }"
+								selectedKey="{detailModel>Proresp}" enabled="true" selectionChange="onProrespCbSelectionChange">
+								<core:Item key="{comboBoxModel>Proresp}" text="{comboBoxModel>Proresp}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>subProcessLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" change="onInputChange" items="{ path: 'comboBoxModel>/subProcessList' }"
+								selectedKey="{detailModel>Subprocess}" enabled="true">
+								<core:Item key="{comboBoxModel>}" text="{comboBoxModel>}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>actionDurRolloutLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" enabled="true" items="{ path: 'comboBoxModel>/actionSetList'}"
+								selectionChange="onActionColumnChange" selectedKey="{detailModel>Action}">
+								<core:Item key="{comboBoxModel>Action}" text="{comboBoxModel>Action}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+					<Column width="14rem">
+						<m:Label text="{i18n>configApproachLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" change="onInputChange" items="{ path: 'detailModel>configModeList' }"
+								selectedKey="{detailModel>Config}" enabled="true">
+								<core:Item key="{detailModel>}" text="{detailModel>}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+					<Column width="20rem">
+						<m:Label text="{i18n>ruleLbl}"/>
+						<template>
+							<m:Input value="{detailModel>Rules}" liveChange="onInputChange"/>
+						</template>
+					</Column>
+					<Column width="12rem">
+						<m:Label text="{i18n>teamResLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" change="onInputChange" items="{ path: 'detailModel>teamrespList'}"
+								selectedKey="{detailModel>Teamresp}" enabled="true">
+								<core:Item key="{detailModel>}" text="{detailModel>}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+					<Column width="10rem">
+						<m:Label text="{i18n>configFreqLbl}"/>
+						<template>
+							<m:ComboBox class="sapUiMediumMarginEnd" change="onInputChange" items="{ path: 'comboBoxModel>/configFreqList'}"
+								selectedKey="{detailModel>ConfigFreq}" enabled="true">
+								<core:Item key="{comboBoxModel>configfrq}" text="{comboBoxModel>configfrq}"/>
+							</m:ComboBox>
+						</template>
+					</Column>
+				</columns>
+			</Table>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

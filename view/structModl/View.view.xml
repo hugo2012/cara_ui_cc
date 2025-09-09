@@ -1,0 +1,129 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.structModl.View" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core"
+	xmlns:f="sap.f" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:unified="sap.ui.unified" xmlns="sap.ui.table"
+	xmlns:svm="sap.ui.comp.smartvariants" xmlns:sfb="sap.ui.comp.smartfilterbar" height="100%">
+	<m:Page class="sapUiContentPadding sapUiResponsivePadding--header sapUiResponsivePadding--subHeader pgTitleMargin pgTitleFont"  
+		title="{i18n>structModelViewTitle}">
+		<m:content>
+			<Table class="sapUiSizeCompact" id="RolloutTable" selectionBehavior="Row" rowHeight="33" selectionMode="MultiToggle" 
+				rows="{
+				  path: 'StructModel>/results',
+				  sorter: {
+				    path: 'StructModel>Gb',
+				    ascending: true
+				  }
+				}" 
+				rowSelectionChange="onRowSelectionChange" ariaLabelledBy="title" cellClick="onTableItemPressed" 
+				visibleRowCountMode="Auto">
+				<extension>
+					<m:OverflowToolbar style="Clear">
+						<m:VBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" width="100%" displayInline="false" direction="Row"
+							fitContainer="false" renderType="Div" justifyContent="Start" alignItems="Stretch" class="rolloutTable">
+							<tooltip/>
+							<dependents/>
+							<items>
+								<m:HBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" height="" width="100%" displayInline="false" direction="Row"
+									fitContainer="false" renderType="Div" justifyContent="SpaceBetween" alignItems="Start">
+									<tooltip/>
+									<dependents/>
+									<items>
+										<m:FlexBox alignItems="Start" justifyContent="Center">
+											<m:Button text="-" type="Transparent" press="onZoomOut" tooltip="Zoom Out"/>
+											<m:Slider value="100" progress="false" liveChange="onLiveZoom" tooltip="Zoom In/Out" min="50" max="150" id="idImgSlider"/>
+											<m:Button text="+" type="Transparent" press="onZoomIn" tooltip="Zoom In"/>
+											<m:SearchField id="searchField" width="250px" liveChange=".onSearch" tooltip="Search The Parameters From Dashboard" 
+															placeholder="Search GB"/>
+										</m:FlexBox>
+										<m:FlexBox alignItems="End" justifyContent="End">
+											<m:Button icon="sap-icon://clear-filter" tooltip="Clear all filter" type="Transparent" 
+												press=".tableSortFilter.onClear($event)"/>
+											<m:Button id="idFileUploader" text="{i18n>uploadBtnTxt}" type="Transparent" press="onUploadExcelBtnPress"/>
+											<m:Button id="createBtn" text="{i18n>createBtnTxt}" type="Transparent" press="onCreateBtnPress"/>
+											<m:Button id="deleteBtn" enabled="false" text="{i18n>deleteBtnTxt}" type="Transparent" press="onApproveDialogPress"/>
+											<m:Button icon="sap-icon://excel-attachment" tooltip="Download to Excel" press="onExportExcelBtnPress"/>
+										</m:FlexBox>
+									</items>
+								</m:HBox>
+							</items>
+						</m:VBox>
+					</m:OverflowToolbar>
+				</extension>
+				<columns>
+					<Column sortProperty="Region" filterProperty="Region">						
+						<m:Label text="{i18n>structRgLbl}" tooltip="{i18n>structRgLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Region}" tooltip="{StructModel>Region}" wrapping="true"/>
+						</template>
+					</Column>
+					<Column sortProperty="Ub" filterProperty="Ub">
+						<m:Label text="{i18n>structUbLbl}" tooltip="{i18n>structUbLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Ub}" tooltip="{StructModel>Ub}" wrapping="true"/>
+						</template>
+					</Column>
+					<Column sortProperty="Gb" filterProperty="Gb">
+						<m:Label text="{i18n>structGbLbl}" tooltip="{i18n>structGbLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Gb}" tooltip="{StructModel>Gb}" wrapping="false"/>
+						</template>
+					</Column>
+					<Column sortProperty="Country" filterProperty="Country">						
+						<m:Label text="{i18n>structCnLbl}" tooltip="{i18n>structCnLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Country}" tooltip="{StructModel>Country}" wrapping="true"/>
+						</template>
+					</Column>
+					<Column sortProperty="Legal" filterProperty="Legal">
+						<m:Label text="{i18n>legalEntityLbl}" tooltip="{i18n>legalEntityLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Legal}" tooltip="{StructModel>Legal}" wrapping="true"/>
+						</template>
+					</Column>
+					<!-- <Column sortProperty="R3cocode" filterProperty="R3cocode">
+						<m:Label text="{i18n>structR3CoCode}" tooltip="{i18n>structR3CoCode}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>R3cocode}" tooltip="{StructModel>R3cocode}" wrapping="false"/>
+						</template>
+					</Column> -->
+					<Column sortProperty="S4cocode" filterProperty="S4cocode">
+						<m:Label text="{i18n>structS4CoCode}" tooltip="{i18n>structS4CoCode}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>S4cocode}" tooltip="{StructModel>S4cocode}" wrapping="false"/>
+						</template>
+					</Column>
+					<!-- <Column sortProperty="R3plant" filterProperty="R3plant">
+						<m:Label text="{i18n>structR3Plant}" tooltip="{i18n>structR3Plant}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>R3plant}" tooltip="{StructModel>R3plant}" wrapping="false"/>
+						</template>
+					</Column> -->
+					<Column sortProperty="S4plant" filterProperty="S4plant">
+						<m:Label text="{i18n>structS4Plant}" tooltip="{i18n>structS4Plant}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>S4plant}" tooltip="{StructModel>S4plant}" wrapping="false"/>
+						</template>
+					</Column>
+					<!-- <Column sortProperty="Link" filterProperty="Link">
+						<m:Label text="{i18n>structDocuLink}" tooltip="{i18n>structDocuLink}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Link}" tooltip="{StructModel>Link}" wrapping="false"/>
+						</template>
+					</Column>
+					<Column sortProperty="Comments" filterProperty="Comments">
+						<m:Label text="{i18n>structComment}" tooltip="{i18n>structComment}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Comments}" tooltip="{StructModel>Comments}" wrapping="false"/>
+						</template>
+					</Column> -->
+					<Column sortProperty="Assigned" filterProperty="Assigned">
+						<m:Label text="{i18n>structAssigned}" tooltip="{i18n>structAssigned}" design="Bold"/>
+						<template>
+							<m:Text text="{StructModel>Assigned}" wrapping="false"
+								tooltip="{= ${StructModel>Assigned} === 'Y' ? 'Yes' : ${StructModel>Assigned} === 'N' ? 'No' : ''}" 
+							/>
+						</template>
+					</Column>
+				</columns>
+			</Table>
+		</m:content>
+	</m:Page>
+</mvc:View>

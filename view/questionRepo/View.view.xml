@@ -1,0 +1,197 @@
+<mvc:View xmlns:vbm="sap.ui.vbm" controllerName="com.bosch.rbf0.cara.configcatalogue.controller.questionareRepo.View" height="100%" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:form="sap.ui.layout.form" xmlns:fb="sap.ui.comp.filterbar" xmlns:unified="sap.ui.unified"
+	xmlns="sap.m" xmlns:svm="sap.ui.comp.smartvariants" xmlns:u="sap.ui.unified" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:layout="sap.ui.layout">
+	<f:DynamicPage headerExpanded="{/headerExpanded}" stickySubheaderProvider="idIconTabBar">
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+					<HBox alignItems="Start" justifyContent="Center" class="sapUiSmallMarginBottom pgTitleFont" >
+						<Title text="Maintain Questionnaire"/>
+					</HBox>
+					<HBox alignItems="Center">
+						<Label class="sapUiSmallMarginBegin" required="true" text="Program Name" showColon="true"/>
+						<ComboBox id="BmsComboBox" class="sapUiSmallMarginBegin" name="Bms" items="{dataModel>/BmsList}"
+							selectedKey="{selectionModel>/selectedProgram}" selectionChange=".headerFilter.onTemplateChage">
+							<core:Item key="{dataModel>Template}" text="{dataModel>Template}"/>
+						</ComboBox>
+						<Label class="sapUiSmallMarginBegin" required="true" text="Process Table" showColon="true"/>
+						<ComboBox id="BmsprocessComboBox" class="sapUiSmallMarginBegin" name="Bmsprocess" selectedKey="{selectionModel>/selectedProcessTable}"
+							items="{dataModel>/BmsprocessList}" enabled="false" selectionChange=".headerFilter.onProcessTableChange">
+							<core:Item key="{dataModel>Processtable}" text="{dataModel>Processtable}"/>
+						</ComboBox>
+						<Button class="sapUiSmallMarginBegin" press=".headerFilter.onSelectionChange" text="Go" type="Emphasized"></Button>
+					</HBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<IconTabBar id="idIconTabBar" class="sapUiNoContentPadding"
+					stretchContentHeight="true">
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+					<items>
+						<IconTabFilter key="detail" text="Maintain Scoping Questionnaire">
+							<layout:ResponsiveSplitter>
+								<layout:PaneContainer>
+									<layout:SplitPane>
+										<layout:FixFlex>
+											<layout:fixContent>
+												<Table showNoData="false" width="100%" sticky="HeaderToolbar,InfoToolbar,ColumnHeaders">
+													<headerToolbar>
+														<OverflowToolbar design="Solid">
+															<!--<Button text="Activate" type="Default" press=".questionTable.onActivateBtnPress" visible="{displayModel>/enableActiveBtn}"/>-->
+															<Input width="15rem" placeholder="Search" submit=".processTable.onFreeTextSearch"></Input>
+															<Button tooltip="Expand All" icon="sap-icon://expand-all" press=".processTable.onExandAllBtnPress"/>
+															<Button tooltip="Collapse All" icon="sap-icon://collapse-all" press=".processTable.onCollapseAllBtnPress"/>
+														</OverflowToolbar>
+													</headerToolbar>
+													<columns>
+														<Column width="5.5rem">
+															<Text text=""/>
+														</Column>
+														<Column width="3rem">
+															<HBox alignItems="Center">
+																	<ToolbarSeparator/>
+																		<Text class="sapUiTinyMarginBegin" text="L0"/>
+															</HBox>
+													
+														</Column>
+														<Column width="3rem">
+															<HBox alignItems="Center">
+																	<ToolbarSeparator/>
+																		<Text class="sapUiTinyMarginBegin" text="L1"/>
+															</HBox>
+														</Column>
+														<Column width="3rem">
+															<HBox alignItems="Center">
+																	<ToolbarSeparator/>
+																		<Text class="sapUiTinyMarginBegin" text="L2"/>
+															</HBox>
+														</Column>
+														<Column width="3rem">
+															<HBox alignItems="Center">
+																	<ToolbarSeparator/>
+																		<Text class="sapUiTinyMarginBegin" text="L3"/>
+															</HBox>
+														</Column>
+														<Column width="auto">
+															<HBox alignItems="Center">
+																	<ToolbarSeparator/>
+																		<Text class="sapUiTinyMarginBegin" text="L3V"/>
+															</HBox>
+														</Column>
+													</columns>
+												</Table>
+											</layout:fixContent>
+											<layout:flexContent>
+												<ScrollContainer height="100%" width="100%" vertical="true" horizontal="true" focusable="true">
+													<Tree class="responsiveTableClass" id="procesTable" width="100%" items="{path: 'dataModel>/processTableTreeData', factory: '.processTable.processTableFatory'}"
+														mode="SingleSelectLeft" selectionChange=".processTable.onTableSelectionChange" updateFinished=".processTable.onUpdateFinished"
+														updateStarted=".processTable.updateStarted">
+													</Tree>
+												</ScrollContainer>
+											</layout:flexContent>
+										</layout:FixFlex>
+									</layout:SplitPane>
+									<layout:SplitPane>
+										<layout:FixFlex vertical="false">
+											<layout:fixContent>
+												<!-- <List class="customList">
+													<ActionListItem  class="customActionListItem" text="Ques." highlight="Success" selected="true"/>
+													<ActionListItem  class="customActionListItem" text="Exp." />
+												</List> -->
+												<VBox height="100%" width="2rem" backgroundDesign="Solid">
+													<core:Icon
+															height="100%"
+															width="100%"
+															src="sap-icon://incident"
+															class="element"
+															hoverBackgroundColor="Positive"
+															backgroundColor="{= ${displayModel>/processDetailMode} === 'Question'? 'Default' : '#D3D3D3'}"
+															useIconTooltip="true"
+															tooltip="Questions"
+															press=".processTable.onQuestionBtnPress">
+															<core:layoutData>
+																<FlexItemData baseSize="50%" />
+															</core:layoutData>
+													</core:Icon>
+													<core:Icon
+														height="100%"
+														width="100%"
+														src="sap-icon://information"
+														class="element"
+														hoverBackgroundColor="Positive"
+														backgroundColor="{= ${displayModel>/processDetailMode} !== 'Question'? 'Default' : '#D3D3D3'}"
+														useIconTooltip="true"
+														tooltip="Explanation"
+														press=".processTable.onExplanationBtnPress">
+														
+														<core:layoutData>
+															<FlexItemData baseSize="50%" />
+														</core:layoutData>
+													</core:Icon>
+												
+												</VBox>
+												<!-- <VBox height="100%">
+														<core:Icon
+														src="sap-icon://pharmacy"
+														class="size2"
+														color="#64E4CE" >
+														<core:layoutData>
+															<FlexItemData growFactor="1" />
+														</core:layoutData>
+													</core:Icon>
+													<Button>
+														<layoutData>
+															<FlexItemData baseSize="50%"></FlexItemData>
+														</layoutData>
+													</Button>
+												</VBox> -->
+											</layout:fixContent>
+											<layout:flexContent>
+												<!-- <ScrollContainer id="questionTableScroller" height="100%" width="100%" vertical="true" horizontal="true" focusable="true"> -->
+													<NavContainer id="idQuestionDetailContainer">
+														
+														<Page id="idQuestionPage" showHeader="false"><core:Fragment fragmentName="com.bosch.rbf0.cara.configcatalogue.view.questionRepo.QuestionTable" type="XML"/>	</Page>
+														<Page id="idExplantionPage" showHeader="false"> <core:Fragment id="idProcessExplanationEdit" fragmentName="com.bosch.rbf0.cara.configcatalogue.view.questionRepo.ProcessExplanation" type="XML"/>	</Page>
+													
+													</NavContainer>
+												<!-- </ScrollContainer> -->
+											</layout:flexContent>
+										</layout:FixFlex>
+									
+										<layout:layoutData>
+											<layout:SplitterLayoutData size="{displayModel>/detailScreenRatio}"></layout:SplitterLayoutData>
+										</layout:layoutData>
+									</layout:SplitPane>
+								</layout:PaneContainer>
+							</layout:ResponsiveSplitter>
+						</IconTabFilter>
+						<IconTabFilter key="people" text="Summary">
+							<viz:VizFrame id="idVizFrame" uiConfig="{applicationSet:'fiori'}" height='100%' width="100%" vizType='stacked_column'>
+								<viz:dataset>
+									<viz.data:FlattenedDataset data="{chartModel>/chartData}">
+										<viz.data:dimensions>
+											<viz.data:DimensionDefinition name="processId" value="{chartModel>processId}"/>
+										</viz.data:dimensions>
+										<viz.data:measures>
+											<viz.data:MeasureDefinition name="totalQuestion" value="{chartModel>totalQuestion}"/>
+											<viz.data:MeasureDefinition name="l3QuestionNotProvided" value="{chartModel>l3QuestionNotProvided}"/>
+											<viz.data:MeasureDefinition name="l3QuestionProvided" value="{chartModel>l3QuestionProvided}"/>
+										</viz.data:measures>
+									</viz.data:FlattenedDataset>
+								</viz:dataset>
+								<viz:feeds>
+									<viz.feeds:FeedItem uid="valueAxis" type="Measure" values="totalQuestion,l3QuestionNotProvided,l3QuestionProvided"/>
+									<viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="processId"/>
+								</viz:feeds>
+								<viz:dependents>
+									<viz:Popover id="idPopOver"></viz:Popover>
+								</viz:dependents>
+							</viz:VizFrame>
+						</IconTabFilter>
+					</items>
+				</IconTabBar>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

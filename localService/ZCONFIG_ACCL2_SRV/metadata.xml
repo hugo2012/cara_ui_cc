@@ -1,0 +1,43 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ImgMaster" xml:lang="en" sap:schema-version="1"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.SchemaVersion" String="1.0.0"/>
+			<EntityType Name="zmapprocess" sap:content-version="1">
+				<Key><PropertyRef Name="Projid"/><PropertyRef Name="Bms"/><PropertyRef Name="Country"/><PropertyRef Name="Team"/><PropertyRef Name="Name"/></Key><Property Name="Projid" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Project Id" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Bms" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="GB Template" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Country" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Team" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Team" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Serno" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Serial No" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Bmsprocess" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="GB Process Structure"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Solmanid" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Process Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="E2edesc" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="E2E Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Variant" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Process Variant"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Project name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Docustatus" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Documentation Status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Rollout" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Relevant for Rollout"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="zrelease" sap:content-version="1">
+				<Key><PropertyRef Name="Client"/><PropertyRef Name="SerNo"/><PropertyRef Name="Component"/><PropertyRef Name="SubComponent"/><PropertyRef Name="Template"/><PropertyRef Name="Solmanid"/></Key><Property Name="Client" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:sortable="false"
+					sap:filterable="false"/><Property Name="SerNo" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false"
+					sap:label="Undefined range (can be used for patch levels)" sap:sortable="false" sap:filterable="false"/><Property Name="Component" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="char8" sap:sortable="false"
+					sap:filterable="false"/><Property Name="SubComponent" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:sortable="false"
+					sap:filterable="false"/><Property Name="ConfigAct" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Char255" sap:sortable="false"
+					sap:filterable="false"/><Property Name="ImgPath" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Char255" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Sapsystem" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10"
+					sap:sortable="false" sap:filterable="false"/><Property Name="Proresp" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Action" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Config" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Rules" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Char255" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Teamresp" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Keyparam" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Char255" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Char255" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10"
+					sap:sortable="false" sap:filterable="false"/><Property Name="Template" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Solmanid" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:sortable="false"
+					sap:filterable="false"/><Property Name="Operation" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10"
+					sap:sortable="false" sap:filterable="false"/><Property Name="Linenum" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10"
+					sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityContainer Name="ImgMaster_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="zmapprocessSet" EntityType="ImgMaster.zmapprocess" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="zreleaseSet" EntityType="ImgMaster.zrelease" sap:pageable="false" sap:content-version="1"/></EntityContainer><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="./sap/ImgMaster/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="./sap/ImgMaster/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

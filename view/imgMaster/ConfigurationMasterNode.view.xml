@@ -1,0 +1,45 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.imgMaster.ConfigurationMasterNode"
+	xmlns="sap.ui.table" xmlns:mvc="sap.ui.core.mvc" xmlns:unified="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:m="sap.m"
+	xmlns:smartFilterBar="sap.ui.comp.smartfilterbar" xmlns:smartTable="sap.ui.comp.smarttable" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	height="100%">
+	<f:DynamicPage headerExpanded="true" class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader">
+		<f:header>
+			<f:DynamicPageHeader>
+				<f:content>
+					<m:Title text="{i18n>configMasterMasterNodeTitle}"/>
+					<fb:FilterBar id="filterBar" persistencyKey="myPersKey" useToolbar="false" search=".onFilterBarFilterChange"
+						filterChange=".onFilterBarFilterChange" showFilterConfiguration="false" showGoOnFB="false">
+						<fb:filterItems>
+							<fb:FilterItem name="rootComponent" label="Module filter">
+								<fb:control>
+									<m:MultiComboBox id="filterComboBox" selectionChange=".onComboBoxSelectionChange">
+										<m:dependents>
+											<core:Item id="itemTemplate" key="{Parent}" text="{Parent}"/>
+										</m:dependents>
+									</m:MultiComboBox>
+								</fb:control>
+							</fb:FilterItem>
+							<fb:FilterItem name="searchComponent" label="Generic text search">
+								<fb:control>
+									<m:SearchField id="searchField" search=".onSearch"/>
+								</fb:control>
+							</fb:FilterItem>
+						</fb:filterItems>
+					</fb:FilterBar>
+				</f:content>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<TreeTable id="TreeTable" selectionMode="MultiToggle" enableSelectAll="false" ariaLabelledBy="title" rowSelectionChange="onTableItemChange"
+				visibleRowCountMode="Auto" toggleOpenState="onTableToggleOpenState">
+				<columns>
+					<Column label="IMG (Replicated from SPRO)" filterProperty="Parent" showFilterMenuEntry="true" defaultFilterOperator="EQ">
+						<template>
+							<m:Text text="{Parent}" wrapping="false"/>
+						</template>
+					</Column>
+				</columns>
+			</TreeTable>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

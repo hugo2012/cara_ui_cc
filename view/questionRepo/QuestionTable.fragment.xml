@@ -1,0 +1,175 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:unified="sap.ui.unified"
+    xmlns="sap.m"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:u="sap.ui.unified"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:layout="sap.ui.layout"
+>
+    <ScrollContainer
+        id="questionTableScroller"
+        height="100%"
+        width="100%"
+        vertical="true"
+        horizontal="true"
+        focusable="true"
+    >
+        <Table
+            id="questionTable"
+            class="responsiveTableClass"
+            inset="false"
+            items="{ path: 'dataModel>/selectedProcessQuestionData', factory: '.questionTable.itemRenderer'}"
+            mode="SingleSelectLeft"
+            selectionChange=".questionTable.onTableSelectionChange"
+            noDataText="Select the process id in the left pane to display the questions against the process"
+            sticky="HeaderToolbar,InfoToolbar,ColumnHeaders"
+        >
+            <headerToolbar>
+                <OverflowToolbar design="Solid">
+                    <Input
+                        id="treeTextInput"
+                        width="10rem"
+                        placeholder="Search"
+                        submit=".questionTable.onFreeTextSearch"
+                    />
+                    <ToolbarSpacer />
+                    <Label
+                        text="Hide deactived"
+                        showColon="true"
+                    />
+                    <Switch
+                        id="idShowHideDeactivated"
+                        state="{displayModel>/enableHideDeactivated}"
+                        change=".questionTable.onShowHideDeactivated"
+                        enabled="true"
+                    />
+                    <Button
+                        tooltip="Upload"
+                        text="Upload"
+                        type="Default"
+                        icon="sap-icon://upload"
+                        press=".questionTable.onUploadBtnPress"
+                        visible="{displayModel>/enableUploadBtn}"
+                    />
+                    <Button
+                        tooltip="Copy"
+                        text="Copy"
+                        type="Default"
+                        icon="sap-icon://copy"
+                        press=".questionTable.onCopyBtnPress"
+                        enabled="{displayModel>/hasSelectedQuestion}"
+                        visible="{= ${displayModel>/enableCopyBtn} &amp;&amp; ${displayModel>/questionTableMode} === 'default'}"
+                    />
+                    <Button
+                        tooltip="Paste"
+                        text="Paste ({selectionModel>/copiedQuestions/length} questions)"
+                        type="Attention"
+                        icon="sap-icon://paste"
+                        press=".questionTable.onPasteBtnPress"
+                        visible="{= ${displayModel>/enablePasteBtn} &amp;&amp; ${displayModel>/questionTableMode} === 'default'}"
+                    />
+                    <Button
+                        tooltip="Deactivate"
+                        text="Deactivate"
+                        type="Default"
+                        icon="sap-icon://sys-minus"
+                        press=".questionTable.onDeactivateBtnPress"
+                        enabled="{= ${displayModel>/hasSelectedQuestion} &amp;&amp; ${selectionModel>/selectedQuestion/Deactivated} !== 'X'}"
+                        visible="{displayModel>/enableActiveBtn}"
+                    />
+                    <Button
+                        tooltip="Release"
+                        text="Release"
+                        type="Default"
+                        icon="sap-icon://activate"
+                        press=".questionTable.onReleaseBtnPress"
+                        enabled="{=${displayModel>/hasSelectedQuestion} &amp;&amp; ${selectionModel>/selectedQuestion/Deactivated} !== 'X' &amp;&amp; ${selectionModel>/selectedQuestion/Status} !== 'Released' }"
+                        visible="{displayModel>/enableReleaseBtn}"
+                    />
+                    <Button
+                        tooltip="Add"
+                        text="Add"
+                        type="Default"
+                        icon="sap-icon://add"
+                        press=".questionTable.onAddBtnPress"
+                        visible="{displayModel>/enableAddBtn}"
+                    />
+                    <Button
+                        tooltip="Edit"
+                        text="Edit"
+                        type="Default"
+                        icon="sap-icon://edit"
+                        press=".questionTable.onEditBtnPress"
+                        enabled="{= ${displayModel>/hasSelectedQuestion} &amp;&amp; ${selectionModel>/selectedQuestion/Deactivated} !== 'X'}"
+                        visible="{displayModel>/enableEditBtn}"
+                    />
+                    <Button
+                        tooltip="Save"
+                        text="Save"
+                        type="Default"
+                        icon="sap-icon://save"
+                        press=".questionTable.onSaveBtnPress"
+                        visible="{displayModel>/enableSaveBtn}"
+                    />
+                    <Button
+                        tooltip="Cancel"
+                        text="Cancel"
+                        type="Default"
+                        icon="sap-icon://decline"
+                        press=".questionTable.onCancelBtnPress"
+                        visible="{displayModel>/enableCancelBtn}"
+                    />
+                    <!--<Button text="Copy" type="Default" press="onZoomOut" visible="{displayModel>/enableCopyBtn}"/>-->
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column width="5rem">
+                    <Text text="ID" />
+                </Column>
+                <Column
+                    minScreenWidth="Tablet"
+                    demandPopin="true"
+                >
+                    <VBox width="100%">
+                        <!-- <ObjectStatus text="Question" state="Information"/> -->
+                        <Text text="Question" />
+                        <HBox>
+                            <ObjectStatus
+                                text="Workstream"
+                                state="Information"
+                            >
+                                <layoutData>
+                                    <FlexItemData baseSize="33%" />
+                                </layoutData>
+                            </ObjectStatus>
+                            <ObjectStatus
+                                text="Category"
+                                state="Information"
+                            >
+                                <layoutData>
+                                    <FlexItemData baseSize="33%" />
+                                </layoutData>
+                            </ObjectStatus>
+                            <ObjectStatus
+                                text="Subteam"
+                                state="Information"
+                            >
+                                <layoutData>
+                                    <FlexItemData baseSize="33%" />
+                                </layoutData>
+                            </ObjectStatus>
+                        </HBox>
+                    </VBox>
+                </Column>
+            
+            </columns>
+        </Table>
+    </ScrollContainer>
+</core:FragmentDefinition>

@@ -1,0 +1,643 @@
+{
+    "_version": "1.12.0",
+    "sap.app": {
+        "id": "com.bosch.rbf0.cara.configcatalogue",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "dataSources": {
+            "USER_MATRIX_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_USERMATRIX_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "SCOPE_UPLOAD_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_CELONIS_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "QUES_RES_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_QUES_RESPONSE_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "QUES_RES_FREEZE_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_QUES_RESP_FREEZE_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "QUES_MASTER_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_QUES_MASTER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "IMG_MASTER_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_IMG_MASTER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "PROJECT_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_PROJECT_MASTER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "localUri": "localService/ProjectMaster/metadata.xml"
+                }
+            },
+            "BUSINESS_PROCESS_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_BUSINESSPROCESS_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/BusinessProcessMaster/metadata.xml"
+                }
+            },
+            "PROCESS_TO_ACTIVITY_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_PROCESS_TO_ACTVTY_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/PROCESS_TO_ACTVTY_SRV/metadata.xml"
+                }
+            },
+            "PROCESS_TO_PLANT_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_MAP_PRO_PLNT_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/PROCESS_TO_ACTVTY_SRV/metadata.xml"
+                }
+            },
+            "CRMT_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_CRMT_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/PROCESS_TO_ACTVTY_SRV/metadata.xml"
+                }
+            },
+            "REPORT_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_REPORT_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/PROCESS_TO_ACTVTY_SRV/metadata.xml"
+                }
+            },
+            "EXPLANATION_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_QUES_EXPLANATION_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/PROCESS_TO_ACTVTY_SRV/metadata.xml"
+                }
+            },
+            "STRUCT_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_SB_STRUM/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/PROCESS_TO_ACTVTY_SRV/metadata.xml"
+                }
+            },
+            "REFFIELD_SRV": {
+                "uri": "/sap/opu/odata/RB4R/CARA_U_REFFIELD_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/PROCESS_TO_ACTVTY_SRV/metadata.xml"
+                }
+            }
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "ui5template.basicSAPUI5ApplicationProject",
+            "version": "1.40.12",
+            "toolsId": "d7e670a5-0e67-4eba-9914-8255a2e918d2"
+        },
+        "crossNavigation": {
+            "inbounds": {}
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "config": {
+            "sapFiori2Adaptation": true
+        },
+        "flexEnabled": false,
+        "rootView": {
+            "viewName": "com.bosch.rbf0.cara.configcatalogue.view.Home",
+            "type": "XML",
+            "async": true,
+            "id": "Home"
+        },
+        "dependencies": {
+            "minUI5Version": "1.65.6",
+            "libs": {
+                "sap.f": {},
+                "sap.m": {},
+                "sap.ui.core": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": false
+        },
+        "models": {
+            "screenModel": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": true,
+                "uri": "model/screenModel.json"
+            },
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.bosch.rbf0.cara.configcatalogue.i18n.i18n"
+                },
+                "preload": true
+            },
+            "UserMatrix": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "USER_MATRIX_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT"
+                }
+            },
+            "ScopeUpload": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "SCOPE_UPLOAD_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT"
+                }
+            },
+            "BusinessProcessMaster": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "BUSINESS_PROCESS_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT",
+                    "defaultOperationMode": "Client"
+                }
+            },
+            "ImgMaster": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "IMG_MASTER_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT"
+                }
+            },
+            "ProjectMaster": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "PROJECT_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT"
+                }
+            },
+            "QuestionMaster": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "QUES_MASTER_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay",
+                    "defaultUpdateMethod": "PUT",
+                    "refreshAfterChange": false,
+                    "useBatch": true
+                }
+            },
+            "QuestionResponse": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "QUES_RES_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": false
+                }
+            },
+            "QuestionResponseFreeze": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "QUES_RES_FREEZE_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": false
+                }
+            },
+            "ProcessToActivity": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "PROCESS_TO_ACTIVITY_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay",
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": true
+                }
+            },
+            "MapProcessToPlant": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "PROCESS_TO_PLANT_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": false
+                }
+            },
+            "Report": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "REPORT_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": false
+                }
+            },
+            "Crmt": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "CRMT_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": true
+                }
+            },
+            "Explanation": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "EXPLANATION_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay",
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": true
+                }
+            },
+            "Structure": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "STRUCT_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay",
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": true
+                }
+            },
+            "RefConfiguration": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "dataSource": "REFFIELD_SRV",
+                "preload": true,
+                "settings": {
+                    "defaultBindingMode": "TwoWay",
+                    "defaultUpdateMethod": "PUT",
+                    "useBatch": true
+                }
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                },
+                {
+                    "uri": "css/homeContent.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "com.bosch.rbf0.cara.configcatalogue.view",
+                "controlAggregation": "content",
+                "controlId": "pageContainer",
+                "clearControlAggregation": true,
+                "transition": "slide"
+            },
+            "routes": [
+                {
+                    "name": "QuestionRepo-view",
+                    "pattern": "QuestionRepo:?query:",
+                    "target": [
+                        "Question-view"
+                    ]
+                },
+                {
+                    "name": "QuestionRes-view",
+                    "pattern": "QuestionResView:?query:",
+                    "target": [
+                        "QuestionRes-view"
+                    ]
+                },
+                {
+                    "name": "QuestionRes-selection",
+                    "pattern": "QuestionResSelection:?query:",
+                    "target": [
+                        "QuestionRes-selection"
+                    ]
+                },
+                {
+                    "name": "CaptureScope-view",
+                    "pattern": "CaptureScopeView:?query:",
+                    "target": [
+                        "CaptureScope-view"
+                    ]
+                },
+                {
+                    "name": "CaptureScope-detail",
+                    "pattern": "CaptureScopeDetail:?query:",
+                    "target": [
+                        "CaptureScope-detail"
+                    ]
+                },
+                {
+                    "name": "ProcessMaster-view",
+                    "pattern": "ProcessMasterView:?query:",
+                    "target": [
+                        "ProcessMaster-view"
+                    ]
+                },
+                {
+                    "name": "ProcessMaster-edit",
+                    "pattern": "ProcessMasterEdit:?query:",
+                    "target": [
+                        "ProcessMaster-edit"
+                    ]
+                },
+                {
+                    "name": "ProjectMaster-view",
+                    "pattern": "ProjectMasterView:?query:",
+                    "target": [
+                        "ProjectMaster-view"
+                    ]
+                },
+                {
+                    "name": "ProjectMaster-edit",
+                    "pattern": "ProjectMasterEdit:?query:",
+                    "target": [
+                        "ProjectMaster-edit"
+                    ]
+                },
+                {
+                    "name": "ProjectMaster-furth",
+                    "pattern": "ProjectMasterFurth:?query:",
+                    "target": [
+                        "ProjectMaster-furth"
+                    ]
+                },
+                {
+                    "name": "ImgMaster-view",
+                    "pattern": "ImgMasterView:?query:",
+                    "target": [
+                        "ImgMaster-view"
+                    ]
+                },
+                {
+                    "name": "ImgMaster-create",
+                    "pattern": "ImgMasterCreate:?query:",
+                    "target": [
+                        "ImgMaster-create"
+                    ]
+                },
+                {
+                    "name": "ImgMaster-edit",
+                    "pattern": "ImgMasterEdit:?query:",
+                    "target": [
+                        "ImgMaster-edit"
+                    ]
+                },
+                {
+                    "name": "AssignConfig-view",
+                    "pattern": "AssignConfigView:?query:",
+                    "target": [
+                        "AssignConfig-view"
+                    ]
+                },
+                {
+                    "name": "AssignConfig-edit",
+                    "pattern": "AssignConfigEdit:?query:",
+                    "target": [
+                        "AssignConfig-edit"
+                    ]
+                },
+                {
+                    "name": "Home-view",
+                    "pattern": "",
+                    "target": [
+                        "HomeContent"
+                    ]
+                },
+                {
+                    "name": "ConfiGuide-view",
+                    "pattern": "ConfigurationGuideTable:?query:",
+                    "target": [
+                        "ConfigurationGuideTable"
+                    ]
+                },
+                {
+                    "name": "ConfigGuide-edit",
+                    "pattern": "ConfigurationGuideDetail:?query:",
+                    "target": [
+                        "ConfigGuide-edit"
+                    ]
+                },
+                {
+                    "name": "ConfigGuide-selection",
+                    "pattern": "ConfigGuideSelection:?query:",
+                    "target": [
+                        "ConfigGuide-selection"
+                    ]
+                },
+                {
+                    "name": "FreezeRes-selection",
+                    "pattern": "FreezeResSelection:?query:",
+                    "target": [
+                        "FreezeRes-selection"
+                    ]
+                },
+                {
+                    "name": "FreezeRes-view",
+                    "pattern": "FreezeResView:?query:",
+                    "target": [
+                        "FreezeRes-view"
+                    ]
+                },
+                {
+                    "name": "StructModl-selection",
+                    "pattern": "StructModlSelection:?query:",
+                    "target": [
+                        "StructModl-selection"
+                    ]
+                },
+                {
+                    "name": "StructModl-edit",
+                    "pattern": "StructModlEdit:?query:",
+                    "target": [
+                        "StructModl-edit"
+                    ]
+                },
+                {
+                    "name": "AssignProj-selection",
+                    "pattern": "AssignProjSelection:?query:",
+                    "target": [
+                        "AssignProj-selection"
+                    ]
+                },
+                {
+                    "name": "AssignProj-edit",
+                    "pattern": "AssignProjEdit:?query:",
+                    "target": [
+                        "AssignProj-edit"
+                    ]
+                }
+            ],
+            "targets": {
+                "ProcessMaster-view": {
+                    "viewType": "XML",
+                    "viewName": "processMaster.View"
+                },
+                "ProcessMaster-edit": {
+                    "viewType": "XML",
+                    "viewName": "processMaster.Edit"
+                },
+                "ProjectMaster-view": {
+                    "viewType": "XML",
+                    "viewName": "projectMaster.View"
+                },
+                "ProjectMaster-edit": {
+                    "viewType": "XML",
+                    "viewName": "projectMaster.Edit"
+                },
+                "ProjectMaster-furth": {
+                    "viewType": "XML",
+                    "viewName": "projectMaster.Furth"
+                },
+                "ImgMaster-view": {
+                    "viewType": "XML",
+                    "viewName": "imgMaster.View"
+                },
+                "ImgMaster-create": {
+                    "viewType": "XML",
+                    "viewName": "imgMaster.Create"
+                },
+                "ImgMaster-edit": {
+                    "viewType": "XML",
+                    "viewName": "imgMaster.Edit"
+                },
+                "AssignConfig-view": {
+                    "viewType": "XML",
+                    "viewName": "assignConfig.SolmanSelection"
+                },
+                "AssignConfig-edit": {
+                    "viewType": "XML",
+                    "viewName": "assignConfig.Edit"
+                },
+                "Question-view": {
+                    "viewType": "XML",
+                    "viewName": "questionRepo.View"
+                },
+                "QuestionRes-view": {
+                    "viewType": "XML",
+                    "viewName": "questionRes.View"
+                },
+                "QuestionRes-selection": {
+                    "viewType": "XML",
+                    "viewName": "questionRes.Selection"
+                },
+                "CaptureScope-view": {
+                    "viewType": "XML",
+                    "viewName": "captureScope.View"
+                },
+                "CaptureScope-detail": {
+                    "viewType": "XML",
+                    "viewName": "captureScope.Detail"
+                },
+                "HomeContent": {
+                    "viewType": "XML",
+                    "viewName": "HomeContent"
+                },
+                "ConfigurationGuideTable": {
+                    "viewType": "XML",
+                    "viewName": "configurationGuide.ConfigurationTable"
+                },
+                "ConfigGuide-edit": {
+                    "viewType": "XML",
+                    "viewName": "configurationGuide.ConfigurationDetailPage"
+                },
+                "ConfigGuide-selection": {
+                    "viewType": "XML",
+                    "viewName": "configurationGuide.Selection"
+                },
+                "FreezeRes-selection": {
+                    "viewType": "XML",
+                    "viewName": "freezeRes.Selection"
+                },
+                "FreezeRes-view": {
+                    "viewType": "XML",
+                    "viewName": "freezeRes.View"
+                },
+                "StructModl-selection": {
+                    "viewType": "XML",
+                    "viewName": "structModl.View"
+                },
+                "StructModl-edit": {
+                    "viewType": "XML",
+                    "viewName": "structModl.Edit"
+                },
+                "AssignProj-selection": {
+                    "viewType": "XML",
+                    "viewName": "assignProj.View"
+                },
+                "AssignProj-edit": {
+                    "viewType": "XML",
+                    "viewName": "assignProj.Edit"
+                }
+            }
+        }
+    },
+    "sap.platform.abap": {
+        "uri": "/sap/bc/ui5_ui5/rbf0/cara_ui_cc/webapp",
+        "_version": "1.1.0"
+    },
+    "sap.platform.hcp": {
+        "uri": "webapp",
+        "_version": "1.1.0"
+    }
+}

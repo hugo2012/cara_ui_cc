@@ -1,0 +1,120 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	controllerName="com.bosch.rbf0.cara.configcatalogue.controller.imgMaster.Edit" xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form" xmlns:grid="sap.ui.layout.cssgrid" xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Page class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader" title="Edit IMG Node">
+		<content>
+			<f:SimpleForm editable="true" layout="ResponsiveGridLayout" singleContainerFullSize="false">
+				<f:content>
+					<core:Title text="IMG Node Selection"/>
+					<grid:CSSGrid id="grid1" gridTemplateColumns="3fr 4fr" gridTemplateRows="repeat(8, 2.5rem)" gridGap="0.5rem">
+						<grid:items>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="IMG Path:"/>
+							</VBox>
+							<Input tooltip="{editDetailsModel>/ImgPath}" value="{editDetailsModel>/ImgPath}" id="ImgPath" valueHelpOnly="true" showValueHelp="true"
+								enabled="false"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Component:"/>
+							</VBox>
+							<Text id="component" class="displayText" text="{= ${editDetailsModel>/Mod} ? ${editDetailsModel>/Mod} : '-' }"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Sub Component (L1):"/>
+							</VBox>
+							<Text id="l1" class="displayText" text="{= ${editDetailsModel>/Submodule} ? ${editDetailsModel>/Submodule} : '-' }"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Sub Component (L2):"/>
+							</VBox>
+							<Text id="l2" class="displayText" text="{= ${editDetailsModel>/Submodule2} ? ${editDetailsModel>/Submodule2} : '-' }"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Sub Component (L3):"/>
+							</VBox>
+							<Text id="l3" class="displayText" text="{= ${editDetailsModel>/Submodule3} ? ${editDetailsModel>/Submodule3} : '-' }"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Sub Component (L4):"/>
+							</VBox>
+							<Text id="l4" class="displayText" text="{= ${editDetailsModel>/Submodule4} ? ${editDetailsModel>/Submodule4} : '-' }"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Sub Component (L5):"/>
+							</VBox>
+							<Text id="l5" class="displayText" text="{= ${editDetailsModel>/Submodule5} ? ${editDetailsModel>/Submodule5} : '-' }"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Component Item No.:"/>
+							</VBox>
+							<Text id="SerNo" class="displayText" text="{= ${editDetailsModel>/SerNo} ? ${editDetailsModel>/SerNo} : '-' }"/>
+						</grid:items>
+					</grid:CSSGrid>
+					<core:Title text="IMG Node Details"/>
+					<grid:CSSGrid id="grid2" gridTemplateColumns="3fr 4fr" gridTemplateRows="repeat(8, 2.5rem)" gridGap="0.5rem">
+						<grid:items>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Categorization Of IMG:" required="true"/>
+							</VBox>
+							<ComboBox id="Category" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'filterModel>/categoryList' }"
+								selectedKey="{editDetailsModel>/Category}">
+								<core:Item key="{filterModel>Category}" text="{filterModel>Category}"/>
+							</ComboBox>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Leading SAP System:" required="true"/>
+							</VBox>
+							<ComboBox id="Sapsystem" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'filterModel>/sapsystemList' }"
+								selectedKey="{editDetailsModel>/Sapsystem}">
+								<core:Item key="{filterModel>Sapsys}" text="{filterModel>Sapsys}"/>
+							</ComboBox>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Process Table Responsible:" required="true"/>
+							</VBox>
+							<ComboBox id="Proresp" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'filterModel>/prorespList' }"
+								selectedKey="{editDetailsModel>/Proresp}" selectionChange="onProrespCbSelectionChange">
+								<core:Item key="{filterModel>Proresp}" text="{filterModel>Proresp}"/>
+							</ComboBox>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Sub Process:"/>
+							</VBox>
+							<ComboBox id="SubProcess" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'filterModel>/subProcessList' }"
+								selectedKey="{editDetailsModel>/Subprocess}">
+								<core:Item key="{filterModel>}" text="{filterModel>}"/>
+							</ComboBox>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Action During Rollouts:" required="true"/>
+							</VBox>
+							<ComboBox id="Action" change="onInputEnter" items="{ path: 'filterModel>/ActionList' }" selectedKey="{editDetailsModel>/Action}"
+								selectionChange="onActionCbChange">
+								<core:Item key="{filterModel>Action}" text="{filterModel>Action}"/>
+							</ComboBox>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Specify Rules/Instructions For Creation:"/>
+							</VBox>
+							<Input id="Rules" value="{editDetailsModel>/Rules}" liveChange="onInputEnter"/>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Configuration Approach:" required="true"/>
+							</VBox>
+							<ComboBox id="Config" change="onInputEnter" items="{ path: 'filterModel>/configModeList'}" selectedKey="{editDetailsModel>/Config}">
+								<core:Item key="{filterModel>}" text="{filterModel>}"/>
+							</ComboBox>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Team Responsible For Configuration:" required="true"/>
+							</VBox>
+							<ComboBox id="Teamresp" change="onInputEnter" items="{ path: 'filterModel>/teamrespList'}" selectedKey="{editDetailsModel>/Teamresp}">
+								<core:Item key="{filterModel>}" text="{filterModel>}"/>
+							</ComboBox>
+							<VBox justifyContent="Center" alignItems="Start">
+								<Label class="sapUiSmallMarginEnd" text="Configuration Frequency:"/>
+							</VBox>
+							<ComboBox id="freqId" change="onInputEnter" items="{ path: 'filterModel>/configFreqList'}" selectedKey="{editDetailsModel>/ConfigFreq}">
+								<core:Item key="{filterModel>configfrq}" text="{filterModel>configfrq}"/>
+							</ComboBox>
+							<!--<Input id="freqId" value="{editDetailsModel>/ConfigFreq}"/>-->
+						</grid:items>
+					</grid:CSSGrid>
+				</f:content>
+			</f:SimpleForm>
+		</content>
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<Button type="Emphasized" enabled="true" text="Save" press=".onSaveBtnPress"/>
+				<Button text="Cancel" press="onCancelBtnPress"/>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>

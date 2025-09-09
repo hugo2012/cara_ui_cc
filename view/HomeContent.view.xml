@@ -1,0 +1,264 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.HomeContent" height="100%" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.uxap"
+	xmlns:layout="sap.ui.layout" xmlns:m="sap.m" xmlns:f="sap.f">
+	 <!-- <ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" showEditHeaderButton="true"
+		editHeaderButtonPress="handleEditBtnPress" upperCaseAnchorBar="false">
+		<headerTitle>
+			<ObjectPageDynamicHeaderTitle></ObjectPageDynamicHeaderTitle>
+		</headerTitle>
+		<sections>
+			<ObjectPageSection titleUppercase="false" id="masterData" title="Discovery data preparation a">
+				<subSections>
+					<ObjectPageSubSection id="masterDataSubSection" title="Initial Setup" titleUppercase="false">
+						<blocks> -->
+				<!-- Master Data tiles section -->
+				<m:Panel width="100%" class="sapUiResponsiveMargin">
+					<m:headerToolbar>
+						<m:OverflowToolbar>
+							<m:ToolbarSpacer/>
+								<m:Title text="Master Data Setup" titleStyle="H4"/>
+							<m:ToolbarSpacer/>
+						</m:OverflowToolbar>
+					</m:headerToolbar>
+					<m:content>
+						<layout:HorizontalLayout class="sapUiContentPadding">
+							<!-- Process Master Tile -->
+							<m:GenericTile id="processMaster" press="onTilePress" header="Maintain Business Process Portfolio" 
+								backgroundImage="./img/tile/processMaster.png" class="sapUiMediumMarginBeginEnd" 
+								additionalTooltip="Import S/4 Business Process Portfolio (modular process) into DPIR">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/Solman.png"/>
+								</m:TileContent>
+							</m:GenericTile>							
+							<!-- Maintain Structure Tile -->
+							<m:GenericTile id="structModel" press="onTilePress" header="Maintain Structure Model"
+								backgroundImage="./img/tile/projectMaster.png" class="sapUiMediumMarginEnd">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/RolloutProjects.png"/>
+								</m:TileContent>
+							</m:GenericTile>														
+							<!-- Project Master Tile -->
+							<m:GenericTile id="assignProj"  press="onTilePress" header="Maintain Projects" 
+								backgroundImage="./img/tile/assignConfig.png" class="sapUiMediumMarginEnd">
+								<m:TileContent>
+									<m:ImageContent src="./img/icons/tileIcons/assignConfigDetailsToEachProcess.png"/>
+								</m:TileContent>
+							</m:GenericTile>
+							<!-- Hide before transport to Q8R -->
+							<!-- <m:GenericTile id="projectMaster" press="onTilePress" header="Maintain Projects (Will be deleted)"
+								backgroundImage="./img/tile/projectMaster.png" class="sapUiMediumMarginEnd" 
+								additionalTooltip="Maintenance of Rollout Projects with Structural Model Details">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/RolloutProjects.png"/>
+								</m:TileContent>
+							</m:GenericTile> -->														
+							<!-- Question Master Tile -->
+							<m:GenericTile id="questionnaireMaster" press="onTilePress" header="Maintain Questionnaire"
+								backgroundImage="./img/tile/questionMaster.png" class="sapUiMediumMarginEnd" 
+								additionalTooltip="Maintain Questionnaire at L2 or L3 to Support Localization Workshops and Finalize Deployment Scope">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/ScopingQuesnr.png"/>
+									<!-- 										<m:ImageContent src="./img/icons/tileIcons/assignConfigDetailsToEachProcess.png"/> -->
+								</m:TileContent>
+							</m:GenericTile>														
+							<!-- IMG Master Tile -->
+							<m:GenericTile id="imgMaster" press="onTilePress" header="Maintain SAP IMG Classification"
+								backgroundImage="./img/tile/imgMaster.png" class="sapUiMediumMarginEnd" 
+								additionalTooltip="Classification of SAP IMG into Process Dependent vs Process Independent with Relevant Attributes">
+								<m:TileContent>
+									<m:ImageContent src="./img/icons/tileIcons/imgConfigDetailsAbodeIcon.png"/>
+								</m:TileContent>
+							</m:GenericTile>														
+							<!-- Assign Configuration Tile -->
+							<m:GenericTile id="assignConfig" press="onTilePress" header="Maintain Configuration To Business Process"
+								backgroundImage="./img/tile/assignConfig.png" class="sapUiMediumMarginEnd" 
+								additionalTooltip="Master Data to Map Relevant SAP IMG Configuration Nodes to Applicable L3v">
+								<m:TileContent>
+									<m:ImageContent src="./img/icons/tileIcons/assignConfigDetailsToEachProcess.png"/>
+								</m:TileContent>
+							</m:GenericTile>
+							<!-- <m:GenericTile id="assignProj"  press="onTilePress" header="Maintain Projects" 
+								backgroundImage="./img/tile/assignConfig.png">
+								<m:TileContent>
+									<m:ImageContent src="./img/icons/tileIcons/assignConfigDetailsToEachProcess.png"/>
+								</m:TileContent>
+							</m:GenericTile> -->
+						</layout:HorizontalLayout>
+					</m:content>
+				</m:Panel>				
+				<!-- Scope Capture tiles section -->
+				<m:Panel width="100%" class="sapUiResponsiveMargin">
+					<m:headerToolbar>
+						<m:OverflowToolbar>
+							<m:ToolbarSpacer/>
+								<m:Title text="Exploration / Discovery" titleStyle="H4"/>
+							<m:ToolbarSpacer/>
+						</m:OverflowToolbar>
+					</m:headerToolbar>
+					<m:content>
+						<layout:HorizontalLayout class="sapUiContentPadding">														
+							<!-- Capture Scope Tile -->
+							<m:GenericTile id="celonisUpload" press="onTilePress" header="Preliminary Scope" 
+								backgroundImage="./img/tile/processMaster.png" class="sapUiMediumMarginBeginEnd" 
+								additionalTooltip="Import Scope from Celonis">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/Celonis1.png"/>
+								</m:TileContent>
+							</m:GenericTile>														
+							<!-- Repots Tile -->
+							<m:GenericTile id="repDashExplrDiscvr" press="" header="Reports / Dashboards" subheader="(Under Development)"
+								backgroundImage="./img/tile/assignConfig.png">
+								<m:TileContent>
+									<m:ImageContent src=""/>
+								</m:TileContent>
+							</m:GenericTile>
+						</layout:HorizontalLayout>
+					</m:content>
+				</m:Panel>				
+				<!-- Scope Finalize tiles section -->
+				<m:Panel width="100%" class="sapUiResponsiveMargin">
+					<m:headerToolbar>
+						<m:OverflowToolbar>
+							<m:ToolbarSpacer/>
+								<m:Title text="Finalization of Deployment Scope" titleStyle="H4"/>
+							<m:ToolbarSpacer/>
+						</m:OverflowToolbar>
+					</m:headerToolbar>
+					<m:content>
+						<layout:HorizontalLayout class="sapUiContentPadding">														
+							<!-- Localization Workshop Tile -->
+							<m:GenericTile id="questionResponse" press="onTilePress" header="Perform Localization Workshop"
+								backgroundImage="./img/tile/processMaster.png" class="sapUiMediumMarginBeginEnd" 
+								additionalTooltip="Review &amp; Update Deployment Scope Including the Localization Values">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/Localization2.png"/>
+										<m:ImageContent src="./img/icons/tileIcons/maintainBpIconAdobe.png"/>
+									<m:ImageContent src="sap-icon://response"/>
+								</m:TileContent>
+							</m:GenericTile>													
+							<!-- Scope Finalize Tile -->
+							<m:GenericTile id="freezeResponse"  press="onTilePress" header="Finalize Deployment Scope" 
+								backgroundImage="./img/tile/projectMaster.png" class="sapUiMediumMarginEnd" 
+								additionalTooltip="Review, Finalise and Release Deployment Scope Including the Localization Values">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/ReviewResponses3.png"/>
+								</m:TileContent>
+							</m:GenericTile>													
+							<!-- Dashboard Tile -->
+							<m:GenericTile id="repDashFinlDeplmntScope" press="" header="Reports / Dashboards" subheader="(Under Development)" 
+								backgroundImage="./img/tile/assignConfig.png">
+								<m:TileContent>
+									<m:ImageContent src=""/>
+								</m:TileContent>
+							</m:GenericTile>
+						</layout:HorizontalLayout>
+					</m:content>
+				</m:Panel>				
+				<!-- Reports tiles section -->
+				<m:Panel width="100%" class="sapUiResponsiveMargin">
+					<m:headerToolbar>
+						<m:OverflowToolbar>
+							<m:ToolbarSpacer/>
+								<m:Title text="System Set-up (Including S/4 Configuration Automation)" titleStyle="H4"/>
+							<m:ToolbarSpacer/>
+						</m:OverflowToolbar>
+					</m:headerToolbar>
+					<m:content>
+						<layout:HorizontalLayout class="sapUiContentPadding">													
+							<!-- Configuration Guide Tile -->
+							<m:GenericTile id="configGuide" press="onTilePress" header="Configuration Guide" 
+								backgroundImage="./img/tile/processMaster.png" class="sapUiMediumMarginBeginEnd" 
+								additionalTooltip="Localization Configuration Values for SAP S/4 System Set-up">
+								<m:TileContent>
+									<m:ImageContent src="./img/icons/tileIcons/tileIconConfigurationGuide.png"/>
+								</m:TileContent>
+							</m:GenericTile>													
+							<!-- System Configuration Tile -->
+							<m:GenericTile press="pressOnTile" header="Automate System Configuration" subheader="(Under Development)" 
+								backgroundImage="./img/tile/projectMaster.png" class="sapUiMediumMarginEnd" 
+								additionalTooltip="Configuration Automated Based on Configuration Guide and Provide Log">
+								<m:TileContent>
+									<m:ImageContent src="./img/tile/AutoSysConfig.png"/>
+								</m:TileContent>
+							</m:GenericTile>													
+							<!-- Automation Dashboard Tile -->
+							<m:GenericTile id="repDashSysSetup" press="" header="Reports / Dashboards" subheader="(Under Development)" 
+								backgroundImage="./img/tile/assignConfig.png">
+								<m:TileContent>
+									<m:ImageContent src=""/>
+								</m:TileContent>
+							</m:GenericTile>
+							<!-- <m:GenericTile press="pressOnTile" header="Automation log" backgroundImage="./img/tile/questionMaster.png">
+								<m:TileContent>
+									<m:ImageContent src="./img/icons/tileIcons/maintainBpIconAdobe.png"/>
+								</m:TileContent>
+							</m:GenericTile> -->
+						</layout:HorizontalLayout>
+					</m:content>
+				</m:Panel>
+						<!-- </blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection titleUppercase="false" id="scoping" title="Discovery - Scoping">
+				<subSections>
+					<ObjectPageSubSection id="scopingSubSection" title="Discovery - Scoping" titleUppercase="false">
+						<blocks>
+							<layout:HorizontalLayout class="sapUiContentPadding">
+								<m:GenericTile id="celonisUpload" press="onTilePress" header="Map L3V to Plant / Warehouse" subheader="As per Celonis"
+									backgroundImage="./img/tile/processMaster.png">
+									<m:TileContent>
+										<m:ImageContent src="./img/tile/Celonis1.png"/>
+									</m:TileContent>
+								</m:GenericTile>
+								<m:GenericTile id="questionResponse" press="onTilePress" header="Update Responses and Localization Values"
+									backgroundImage="./img/tile/projectMaster.png">
+									<m:TileContent>
+										<m:ImageContent src="./img/tile/Localization2.png"/>
+																				<m:ImageContent src="./img/icons/tileIcons/maintainBpIconAdobe.png"/>
+										<m:ImageContent src="sap-icon://response"/>
+									</m:TileContent>
+								</m:GenericTile>
+								<m:GenericTile id="freezeResponse"  press="onTilePress" header="Review Responses and Finalize L3V Scope" backgroundImage="./img/tile/assignConfig.png">
+									<m:TileContent>
+										<m:ImageContent src="./img/tile/ReviewResponses3.png"/>
+									</m:TileContent>
+								</m:GenericTile>
+								<m:GenericTile press="pressOnTile" header="Questionnaire Selection" backgroundImage="./img/tile/tileBgR64_G224_B208.png">
+									<m:TileContent>
+										<m:ImageContent src="sap-icon://question-mark"/>
+									</m:TileContent>
+								</m:GenericTile>
+							</layout:HorizontalLayout>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection titleUppercase="false" id="configuration" title="Configuration and Automation">
+				<subSections>
+					<ObjectPageSubSection id="configurationSubSection" title="Configuration and Automation" titleUppercase="false">
+						<blocks>
+							<layout:HorizontalLayout class="sapUiContentPadding">
+								<m:GenericTile id="configGuide" press="onTilePress" header="Localization Values (Configuration Guide)" 
+									backgroundImage="./img/tile/processMaster.png">
+									<m:TileContent>
+										<m:ImageContent src="./img/icons/tileIcons/tileIconConfigurationGuide.png"/>
+									</m:TileContent>
+								</m:GenericTile>
+								<m:GenericTile press="pressOnTile" header="Automate system configuration" backgroundImage="./img/tile/projectMaster.png">
+									<m:TileContent>
+										<m:ImageContent src="./img/tile/AutoSysConfig.png"/>
+									</m:TileContent>
+								</m:GenericTile>
+								<m:GenericTile press="pressOnTile" header="Automation log" backgroundImage="./img/tile/questionMaster.png">
+									<m:TileContent>
+										<m:ImageContent src="./img/icons/tileIcons/maintainBpIconAdobe.png"/>
+									</m:TileContent>
+								</m:GenericTile>
+							</layout:HorizontalLayout>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+		</sections>
+	</ObjectPageLayout>-->
+</mvc:View>

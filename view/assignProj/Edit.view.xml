@@ -1,0 +1,242 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f"
+	controllerName="com.bosch.rbf0.cara.configcatalogue.controller.assignProj.Edit" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form"
+	xmlns:table="sap.ui.table"
+	xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Page class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader" title="{i18n>projectMasterEditTitle}" floatingFooter="true"
+		id="pgRollOutDetails">
+		<content>
+			<VBox backgroundDesign="Transparent">
+				<form:SimpleForm id="projectInfoForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+					labelSpanS="4" adjustLabelSpan="true" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="1" columnsXL="2" columnsL="2" columnsM="2"
+					singleContainerFullSize="false">
+					<form:content>
+						<core:Title text="Rollout Project Detail"/>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label text="{i18n>projectIdLbl}:" required="true"/>
+						</HBox>
+						<Input id="ProjidInput" value="{editRolloutModel>/Projid}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<!-- <HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label text="{i18n>structRgLbl}:" required="true"/>
+						</HBox>
+						<Input id="RegidInput" value="{editRolloutModel>/Region}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input> -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="GbId" text="{i18n>verticalLbl}:" required="true"/>
+						</HBox>
+						<ComboBox id="VerticalCb" class="solmanHelperBox" width="100%" items="{ProjectMaster>/zverticalSet}"
+							selectedKey="{editRolloutModel>/Vertical}" value="{editRolloutModel>/Vertical}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{ProjectMaster>vertical}" text="{ProjectMaster>vertical}"/>
+						</ComboBox>
+						<!--<Input id="GbIdInput" value="{editRolloutModel>/Vertical}" enabled="{= ${selectionModel>/pageMode} === 'create'}" required="true"/>-->
+						<!-- 						<Label id="Template" text="{i18n>rolloutProgramLbl}"/> -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Template" text="{i18n>rolloutProgramLbl}:" required="true"/>
+						</HBox>
+						<ComboBox id="TemplateInput" class="solmanHelperBox" width="100%" items="{ProjectMaster>/ztemplateSet}"
+							selectedKey="{editRolloutModel>/Template}" value="{editRolloutModel>/Template}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{ProjectMaster>Template}" text="{ProjectMaster>Template}"/>
+						</ComboBox>
+		
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Wave" text="{i18n>waveNameLbl}: " required="true"/>
+						</HBox>
+						<Input id="WaveInput" value="{editRolloutModel>/Wave}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<!-- <HBox visible="{= ${selectionModel>/pageMode} === 'edit'}">
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Region" text="Region" required="true"/>
+						</HBox>
+						<ComboBox id="RegionInput" width="100%" items="{createEditModel>/regions}"
+							selectionChange="onRegionSelectionChange">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{createEditModel>}" text="{createEditModel>}"/>
+						</ComboBox> -->
+						<core:Title text=""/>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="scopeVersion" text="Scope Version:"/>
+						</HBox>
+						<ComboBox id="ShirtsizeInput" class="solmanHelperBox" width="100%" items="{ProjectMaster>/zshirtsizeSet}"
+							selectedKey="{editRolloutModel>/Shirtsize}" enabled="true">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{ProjectMaster>Shirtsize}" text="{ProjectMaster>Shirtsize}"/>
+						</ComboBox>
+						<!-- <HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Workstream" text="{i18n>workstreamLbl}:"/>
+						</HBox>
+						<Input id="WorkstreamInput" value="{editRolloutModel>/Workstream}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Shirtsize" text="{i18n>tShirtSizeLbl}:"/>
+						</HBox>
+						<ComboBox id="ShirtsizeInput" class="solmanHelperBox" width="100%" items="{ProjectMaster>/zshirtsizeSet}"
+							selectedKey="{editRolloutModel>/Shirtsize}" enabled="true">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{ProjectMaster>Shirtsize}" text="{ProjectMaster>Shirtsize}"/>
+						</ComboBox> -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Startdates" text="{i18n>planProjStartDateLbl}:"/>
+						</HBox>
+						<DatePicker id="StartdateInput"
+							value="{ 'path':'editRolloutModel>/Startdate', 'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' } }"
+							dateValue="{editRolloutModel>/Startdate}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</DatePicker>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Enddate" text="{i18n>planProjEndDateLbl}:"/>
+						</HBox>
+						<DatePicker id="EnddateInput"
+							value="{ 'path':'editRolloutModel>/Enddate', 'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' } }"
+							dateValue="{editRolloutModel>/Enddate}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</DatePicker>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Projstatus" text="{i18n>projStatusLbl}:"/>
+						</HBox>
+						<Input id="ProjstatusInput" value="{editRolloutModel>/Projstatus}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+					</form:content>
+				</form:SimpleForm>
+				<table:Table id="assignTable" selectionMode="None" rows="{createEditModel>/assignedStrucModels}" filter=".structModelTable.onFilter">
+					<table:toolbar>
+						<OverflowToolbar>
+							<Title text="Assign Structure Model" level="H2"/>
+							<ToolbarSpacer/>
+							<SegmentedButton selectionChange=".structModelTable.onModeChange" selectedKey="{selectionModel>/structModelTableMode}" class="sapUiSmallMarginEnd">
+								<items>
+									<SegmentedButtonItem text="View assigned structures" key="view"/>
+									<SegmentedButtonItem text="Assign new structures" key="edit" />
+								</items>
+							</SegmentedButton>
+							<!-- <Button id="editButton" text="{i18n>editBtnTxt}" type="Transparent" press=".structModelTable.onEditBtnPress" visible="{= ${selectionModel>/structModelTableMode} === 'view'}"/>
+							<Button id="cancelButton" text="{i18n>cancelBtnTxt}" type="Transparent" press=".structModelTable.onCancelBtnPress" visible="{= ['create', 'edit'].includes(${selectionModel>/structModelTableMode})}"/> -->
+						</OverflowToolbar>
+					</table:toolbar>
+					<table:columns>
+						<table:Column width="8rem">
+							<Label text=""/>
+							<table:template>
+								<HBox>
+									<Button visible="{= ${selectionModel>/structModelTableMode} === 'edit' &amp;&amp; ${path: 'createEditModel>projectRecord', formatter: '.structModelTable.isAssigned'} === true}" text="Unassinged" press='.structModelTable.onUnassignedBtnPress'/>
+									<Button visible="{= ${selectionModel>/structModelTableMode} === 'edit' &amp;&amp; ${path: 'createEditModel>projectRecord', formatter: '.structModelTable.isAssigned'} === false}" text="Assign" press='.structModelTable.onAssignBtnPress'/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column width="12rem">
+							<Label text="Status"/>	
+							<table:template>
+								<HBox>
+									<ObjectStatus visible="{= ${path: 'createEditModel>projectRecord', formatter: '.structModelTable.isAssigned'} === true}" text="Assigned" state="Success" icon="sap-icon://sys-enter-2" inverted="true"/>
+									<ObjectStatus visible="{= ${path: 'createEditModel>projectRecord', formatter: '.structModelTable.isAssigned'} === false}"  text="Not yet assigned" state="None" icon="sap-icon://unlocked" inverted="true"/>
+								</HBox>
+							</table:template>
+						</table:Column>
+						<table:Column filterProperty="R3cocode">
+							<Label text="R3 Cocode"/>	
+							<table:template>
+								<Text text="{createEditModel>R3cocode}"/>
+							</table:template>
+						</table:Column>
+						<table:Column filterProperty="S4cocode">
+							<Label text="S/4 Cocode"/>	
+							<table:template>
+								<Text text="{createEditModel>S4cocode}"/>
+							</table:template>
+						</table:Column>
+						<table:Column filterProperty="R3plant">
+							<Label text="R3 Plant"/>	
+							<table:template>
+								<Text text="{createEditModel>R3plant}"/>
+							</table:template>
+						</table:Column>
+						<table:Column filterProperty="S4plant">
+							<Label text="S/4 Plant"/>	
+							<table:template>
+								<Text text="{createEditModel>S4plant}"/>
+							</table:template>
+						</table:Column>
+						<table:Column filterProperty="Legal">
+							<Label text="Legal"/>	
+							<table:template>
+								<Text text="{createEditModel>Legal}"/>
+							</table:template>
+						</table:Column>
+					</table:columns>
+				</table:Table>
+			</VBox>
+		</content>
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<Button type="Accept" text="Save" press="onSaveBtnPress"/>
+				<Button type="Reject" text="Reject" press="onRejectBtnPress" visible="{= ${selectionModel>/pageMode} === 'edit'}"/>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>

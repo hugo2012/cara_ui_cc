@@ -1,0 +1,21 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.assignConfig.Edit"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:unified="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:m="sap.m" xmlns:layout="sap.ui.layout"
+	height="100%">
+	<m:Page showHeader="false" enableScrolling="true" class="sapUiContentPadding" showNavButton="true" navButtonPress=".onNavBack">
+		<m:content>
+			<layout:ResponsiveSplitter>
+				<layout:PaneContainer>
+					<layout:SplitPane>
+						<mvc:XMLView id="leftView" viewName="com.bosch.rbf0.cara.configcatalogue.view.assignConfig.ConfigurationNodeTable"/>
+					</layout:SplitPane>
+					<layout:SplitPane>
+						<mvc:XMLView id="rightView" viewName="com.bosch.rbf0.cara.configcatalogue.view.assignConfig.ConfigurationDetail"/>
+						<layout:layoutData>
+							<layout:SplitterLayoutData size="{comparisonProcessbasedConfigurationModel>/detailScreenRatio}"></layout:SplitterLayoutData>
+						</layout:layoutData>
+					</layout:SplitPane>
+				</layout:PaneContainer>
+			</layout:ResponsiveSplitter>
+		</m:content>
+	</m:Page>
+</mvc:View>

@@ -1,0 +1,359 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f"
+	controllerName="com.bosch.rbf0.cara.configcatalogue.controller.projectMaster.Edit" xmlns:l="sap.ui.layout" xmlns:form="sap.ui.layout.form"
+	xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Page class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader" title="{i18n>projectMasterEditTitle}" floatingFooter="true"
+		id="pgRollOutDetails">
+		<content>
+			<VBox backgroundDesign="Transparent">
+				<form:SimpleForm id="projectInfoForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+					labelSpanS="4" adjustLabelSpan="true" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="1" columnsXL="2" columnsL="2" columnsM="2"
+					singleContainerFullSize="false">
+					<form:toolbar>
+						<Toolbar id="TB1">
+							<ToolbarSpacer/>
+							<Button text="Save" press=".projectInfoForm.onSaveBtnPress" visible="{= ${selectionModel>/pageMode} === 'edit'}"/>
+						</Toolbar>
+					</form:toolbar>
+					<form:content>
+						<core:Title text="Rollout Project Detail"/>
+						<!-- 						<Label text="{i18n>projectIdLbl}"/> -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label text="{i18n>projectIdLbl}:" required="true"/>
+						</HBox>
+						<Input id="ProjidInput" value="{editRolloutModel>/Projid}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<!-- 						<Label id="GbId" text="{i18n>verticalLbl}"/> -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="GbId" text="{i18n>verticalLbl}:" required="true"/>
+						</HBox>
+						<ComboBox id="VerticalCb" class="solmanHelperBox" width="100%" items="{filterModel>/VerticalList}"
+							selectedKey="{editRolloutModel>/Vertical}" value="{editRolloutModel>/Vertical}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{filterModel>vertical}" text="{filterModel>vertical}"/>
+						</ComboBox>
+						<!--<Input id="GbIdInput" value="{editRolloutModel>/Vertical}" enabled="{= ${selectionModel>/pageMode} === 'create'}" required="true"/>-->
+						<!-- 						<Label id="Template" text="{i18n>rolloutProgramLbl}"/> -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Template" text="{i18n>rolloutProgramLbl}:" required="true"/>
+						</HBox>
+						<ComboBox id="TemplateInput" class="solmanHelperBox" width="100%" items="{filterModel>/TemplateList}"
+							selectedKey="{editRolloutModel>/Template}" value="{editRolloutModel>/Template}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{filterModel>Template}" text="{filterModel>Template}"/>
+						</ComboBox>
+						<!-- 						<Label id="Wave" text="{i18n>waveNameLbl}"/> -->
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Wave" text="{i18n>waveNameLbl}: " required="true"/>
+						</HBox>
+						<Input id="WaveInput" value="{editRolloutModel>/Wave}" editable="{= ${selectionModel>/pageMode} === 'create'}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<core:Title text=""/>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Workstream" text="{i18n>workstreamLbl}:"/>
+						</HBox>
+						<Input id="WorkstreamInput" value="{editRolloutModel>/Workstream}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Shirtsize" text="{i18n>tShirtSizeLbl}:"/>
+						</HBox>
+						<ComboBox id="ShirtsizeInput" class="solmanHelperBox" width="100%" items="{filterModel>/ShirtsizeList}"
+							selectedKey="{editRolloutModel>/Shirtsize}" enabled="true">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+							<core:Item key="{filterModel>Shirtsize}" text="{filterModel>Shirtsize}"/>
+						</ComboBox>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Startdates" text="{i18n>planProjStartDateLbl}:"/>
+						</HBox>
+						<DatePicker id="StartdateInput"
+							value="{ 'path':'editRolloutModel>/Startdate', 'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' } }"
+							dateValue="{editRolloutModel>/Startdate}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</DatePicker>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Enddate" text="{i18n>planProjEndDateLbl}:"/>
+						</HBox>
+						<DatePicker id="EnddateInput"
+							value="{ 'path':'editRolloutModel>/Enddate', 'type':'sap.ui.model.type.Date', 'formatOptions': { 'pattern': 'dd/MM/yyyy' } }"
+							dateValue="{editRolloutModel>/Enddate}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</DatePicker>
+						<HBox>
+							<layoutData>
+								<l:GridData span="XL4 L4 M4 S4"/>
+							</layoutData>
+							<Label id="Projstatus" text="{i18n>projStatusLbl}:"/>
+						</HBox>
+						<Input id="ProjstatusInput" value="{editRolloutModel>/Projstatus}">
+							<layoutData>
+								<l:GridData span="XL8 L8 M8 S8"/>
+							</layoutData>
+						</Input>
+					</form:content>
+				</form:SimpleForm>
+				<Table id="r3Table" class="sapUiMediumMarginTop" backgroundDesign="Solid" growing="true" growingThreshold="10" paste="onPaste"
+					mode="SingleSelectLeft" items="{ path: 'createEditModel>/r3tableData'}" selectionChange=".r3Table.onSelectChange">
+					<headerToolbar>
+						<OverflowToolbar id="otbSubheader">
+							<Title text="Entity details for the project" level="H2"/>
+							<ToolbarSpacer/>
+							<Button id="editButton" text="{i18n>editBtnTxt}" type="Transparent" press=".r3Table.onEditBtnPress"/>
+							<Button id="addButton" text="{i18n>addBtnTxt}" type="Transparent" press=".r3Table.onAddBtnPress"/>
+							<Button id="deleteButton" text="{i18n>deleteBtnTxt}" type="Transparent" press=".r3Table.onDeleteBtnPress"/>
+							<Button id="saveButton" text="{i18n>saveBtnTxt}" type="Transparent" press=".r3Table.onSaveBtnPress" visible="false"/>
+							<Button id="cancelButton" text="{i18n>cancelBtnTxt}" type="Transparent" press=".r3Table.onCancelBtnPress" visible="false"/>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column width="3em" mergeDuplicates="true" mergeFunctionName="data#mergeKey">
+							<Label text="Country"/>
+						</Column>
+						<Column width="2rem" mergeDuplicates="true" mergeFunctionName="data#mergeKey">
+							<Label text="GB" required="true"/>
+						</Column>
+						<Column width="3em" mergeDuplicates="true" mergeFunctionName="data#mergeKey">
+							<Label text="Legal Entity" required="true"/>
+						</Column>
+						<Column width="3rem" mergeDuplicates="true" mergeFunctionName="data#mergeKey">
+							<Label text="Company Code" required="true"/>
+						</Column>
+						<Column width="4rem" mergeDuplicates="true" mergeFunctionName="data#mergeKey">
+							<Label text="S/4 Company Code" required="true"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="R3 Plant" required="true"/>
+						</Column>
+						<!--<Column width="4rem">-->
+						<!--	<Text text="R3 Desc"/>-->
+						<!--</Column>-->
+						<Column width="4rem">
+							<Label text="S/4 Plant" required="true"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="S/4 Plant Description"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="Plant Type"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="R3 System"/>
+						</Column>
+						<Column width="4rem">
+							<Label text="S/4 System"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem vAlign="Middle" type="Navigation"  press=".onR3TableItemPress">
+							<cells>
+								<Text text="{createEditModel>Country}">
+									<customData>
+										<core:CustomData key="mergeKey" value="{createEditModel>Country}"/>
+									</customData>
+								</Text>
+								<Text text="{createEditModel>GbId}">
+									<customData>
+										<core:CustomData key="mergeKey" value="{createEditModel>Country}-{createEditModel>GbId}"/>
+									</customData>
+								</Text>
+								<Text text="{createEditModel>Legal}">
+									<customData>
+										<core:CustomData key="mergeKey" value="{createEditModel>Country}-{createEditModel>GbId}-{createEditModel>Legal}"/>
+									</customData>
+								</Text>
+								<Text text="{createEditModel>R3cocode}">
+									<customData>
+										<core:CustomData key="mergeKey" value="{createEditModel>Country}-{createEditModel>GbId}-{createEditModel>Legal}-{createEditModel>R3cocode}"/>
+									</customData>
+								</Text>
+								<Text text="{createEditModel>Cocode}">
+									<customData>
+										<core:CustomData key="mergeKey"
+											value="{createEditModel>Country}-{createEditModel>GbId}-{createEditModel>Legal}-{createEditModel>R3cocode}-{createEditModel>Cocode}"/>
+									</customData>
+								</Text>
+								<Text text="{createEditModel>R3plant}"/>
+								<Text text="{createEditModel>Plant}"/>
+								<Text text="{createEditModel>Plantdesc}"/>
+								<Text text="{createEditModel>PlantType}"/>
+								<!--<Text text=""/>-->
+								<Text text="{createEditModel>Srcsys}"/>
+								<Text text="{createEditModel>Dessys}"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+<!-- 				<Panel id="furtherDetailPanel" expandable="true" headerText="Further Details..." width="auto" class="sapUiResponsiveMargin">
+					<content>
+						<form:SimpleForm id="projectDetailsForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+						labelSpanS="4" adjustLabelSpan="true" emptySpanXL="1" emptySpanL="1" emptySpanM="1" emptySpanS="1" columnsXL="2" columnsL="2" columnsM="2"
+						singleContainerFullSize="false">
+							<form:content>
+								<core:Title text=""/>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idSorgR3" text="Sales Org.(R/3)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/SalesorgR3}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idDivR3" text="Division(R/3)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/DivisionR3}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idDistChR3" text="Distribution Channel(R/3)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/DistriChR3}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idPurOrgR3" text="Purchase Org.(R/3)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/PurOrgR3}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idWhR3" text="Warehouse(R/3)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/WarehouseR3}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<core:Title text=""/>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idSorgS4" text="Sales Org.(S/4)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/SalesorgS4}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idDivS4" text="Division(S/4)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/DivisionS4}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idDistChS4" text="Distribution Channel(S/4)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/DistriChS4}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idPurOrgS4" text="Purchase Org.(S/4)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/PurOrgS4}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData>
+								</TextArea>
+								<HBox>
+									<layoutData>
+										<l:GridData span="XL4 L4 M4 S4"/>
+									</layoutData>
+									<Label id="idWhS4" text="Warehouse(S/4)"/>
+								</HBox>
+								<TextArea value="{editRolloutModel>/WarehouseS4}" growing="true" width="100%" growingMaxLines="2">
+									<layoutData>
+										<l:GridData span="XL8 L8 M8 S8"/>
+									</layoutData> 
+								</TextArea>
+							</form:content>
+						</form:SimpleForm>
+					</content>
+				</Panel> -->
+			</VBox>
+		</content>
+		<!--<footer>-->
+		<!--	<OverflowToolbar>-->
+		<!--		<ToolbarSpacer/>-->
+		<!--		<Button type="Emphasized" id="createAction" enabled="true" text="Save" press=".onCreateBtnPress"/>-->
+		<!--		<Button text="Cancel" id="createCancel" press="onCancelBtnPress" class="sapUiLargeMarginEnd"/>-->
+		<!--	</OverflowToolbar>-->
+		<!--</footer>-->
+	</Page>
+</mvc:View>

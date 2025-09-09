@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		noDataText="No value is found"
+		title="Select field value"
+		search=".onSearch"
+		searchPlaceholder="Search field value"
+		confirm=".configValueDialog.onFieldValueSelectionDialogConfirm"
+		showClearButton="true"
+		items="{valueCaptureSearchModel>/fieldValueList}">
+		<StandardListItem
+			title="{valueCaptureSearchModel>}"
+			type="Active" />
+	</SelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,79 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:grid="sap.ui.layout.cssgrid"
+	xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml">
+	<Dialog>
+		<VBox class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
+			<OverflowToolbar height="3rem">
+				<Title class="sapUiSmallMarginBegin" text="IMG Node Details"></Title>
+				<ToolbarSpacer/>
+				<MessageStrip text="* indicates a mandatory field" type="Error" showIcon="false" showCloseButton="true"></MessageStrip>
+			</OverflowToolbar>
+			<grid:CSSGrid id="grid1" class="sapUiSmallMarginTop" gridTemplateColumns="1fr 1fr" gridTemplateRows="auto" gridGap="1rem">
+				<grid:items>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Categorization Of IMG" required="true"/>
+					</VBox>
+					<ComboBox id="Category" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'comboBoxModel>/categoryList' }"
+						selectedKey="{editDetailsModel>/Category}" enabled="true">
+						<core:Item key="{comboBoxModel>Category}" text="{comboBoxModel>Category}"/>
+					</ComboBox>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Leading SAP System" required="true"/>
+					</VBox>
+					<ComboBox id="Sapsystem" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'comboBoxModel>/sapsystemList' }"
+						selectedKey="{editDetailsModel>/Sapsystem}" enabled="true">
+						<core:Item key="{comboBoxModel>Sapsys}" text="{comboBoxModel>Sapsys}"/>
+					</ComboBox>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Process Table Responsible" required="true"/>
+					</VBox>
+					<ComboBox id="Proresp" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'comboBoxModel>/prorespList' }"
+						selectedKey="{editDetailsModel>/Proresp}" enabled="true" selectionChange=".oDetailInputFragController.onProrespCbSelectionChange">
+						<core:Item key="{comboBoxModel>Proresp}" text="{comboBoxModel>Proresp}"/>
+					</ComboBox>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Sub Process"/>
+					</VBox>
+					<ComboBox id="SubProcess" change="onInputEnter" tooltip="{filterModel>/storageKey}" items="{ path: 'detailModel>/subProcessList' }"
+						selectedKey="{editDetailsModel>/Subprocess}" enabled="true">
+						<core:Item key="{detailModel>}" text="{detailModel>}"/>
+					</ComboBox>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Action During Rollouts" required="true"/>
+					</VBox>
+					<ComboBox id="Action" enabled="true" selectionChange=".oDetailInputFragController.onActionColumnChange"
+						items="{ path: 'comboBoxModel>/actionSetList' }" selectedKey="{editDetailsModel>/Action}">
+						<core:Item key="{comboBoxModel>Action}" text="{comboBoxModel>Action}"/>
+					</ComboBox>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Configuration Mode" required="true"/>
+					</VBox>
+					<ComboBox id="configComboBox" change="onInputEnter" items="{ path: 'detailModel>/configModeList' }" selectedKey="{editDetailsModel>/Config}">
+						<core:Item key="{detailModel>}" text="{detailModel>}"/>
+					</ComboBox>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Specify Rules/Instructions For Creation"/>
+					</VBox>
+					<Input id="Rules" width="100%" value="{editDetailsModel>/Rules}" liveChange="onInputEnter"/>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Team Responsible For Configuration" required="true"/>
+					</VBox>
+					<ComboBox id="teamComboBox" width="100%" change="onInputEnter" items="{ path: 'detailModel>/teamrespList' }"
+						selectedKey="{editDetailsModel>/Teamresp}">
+						<core:Item key="{detailModel>}" text="{detailModel>}"/>
+					</ComboBox>
+					<VBox justifyContent="Center" alignItems="End" class="negativeLabel">
+						<Label class="sapUiSmallMarginEnd" text="Configuration Frequency" required="false"/>
+					</VBox>
+					<ComboBox id="configFreqComboBox" width="100%" change="onInputEnter" items="{ path: 'comboBoxModel>/configFreqList' }"
+						selectedKey="{editDetailsModel>/ConfigFreq}">
+						<core:Item key="{comboBoxModel>configfrq}" text="{comboBoxModel>configfrq}"/>
+					</ComboBox>
+				</grid:items>
+			</grid:CSSGrid>
+		</VBox>
+		<buttons>
+			<Button text="Continue" type="Accept" press="onInputSave"/>
+			<Button text="Cancel" type="Accept" press="onCancel"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,53 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:upload="sap.m.upload"
+	xmlns:mvc="sap.ui.core.mvc">
+	<Dialog id="scopeUploadFileUploadDialog" title="Attachment">
+		<content>
+			<VBox width="35rem" class="sapUiSmallMarginTop sapUiSmallMarginBeginEnd">
+				<ObjectStatus
+					class="sapUiSmallMarginBottom"
+					text="Upto three attachments can be uploaded.
+						Each attachment can be upto 2 MB"
+					icon="sap-icon://information"
+					state="Information">
+					<layoutData>
+						<FlexItemData alignSelf="Center"></FlexItemData>
+					</layoutData>
+				</ObjectStatus>
+				<HBox>
+					<mvc:XMLView id="idFileUploaderView" viewName="com.bosch.rbf0.cara.configcatalogue.view.fragment.BasicFileUploader"/>
+					<Button class="sapUiSmallMarginBegin" width="100%" text="Add attachment" type="Accept" press=".fileUploader.onAddAttachmentButtonPress">
+						<layoutData>
+							<FlexItemData growFactor="0.8"></FlexItemData>
+						</layoutData>
+					</Button>
+				</HBox>
+				<List id="uploadedFileList" mode="Delete"
+					items="{path: 'selectionModel>/uploadedAttachment', filters : [ { path : 'Status', operator : 'NE', value1 : 'Removed'} ] }"
+					delete=".fileUploader.onDeleteUploadedFile"
+					showNoData="false">
+					<CustomListItem>
+						<HBox>
+							<core:Icon size="2rem" src="sap-icon://attachment-photo" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom"/>
+							<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+							<core:HTML content="{
+									parts: [
+										'selectionModel>fileBlob/dataUrl',
+										'selectionModel>Filename',
+										'selectionModel>Mimetype',
+										'selectionModel>Value'
+									],
+									formatter: '.htmlLinkFormatter'
+								}"/>
+								<Label text="{selectionModel>Mimetype}" wrapping="true"/>
+								<Label text="{selectionModel>Status}"/>
+							</VBox>
+						</HBox>
+					</CustomListItem>
+				</List>
+			</VBox>
+		</content>
+		<endButton>
+			<Button text="Close" press=".fileUploader.onCloseBtnPress.call($controller)"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

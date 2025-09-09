@@ -1,0 +1,75 @@
+<mvc:View xmlns="sap.m" controllerName="com.bosch.rbf0.cara.configcatalogue.controller.Home" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:tnt="sap.tnt" height="100%" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout" xmlns:f="sap.f" xmlns:core="sap.ui.core"
+	xmlns:w="sap.ui.integration.widgets">
+	<ScrollContainer id="root1" horizontal="false" vertical="true" height="100%">
+		<Carousel class="sapUiContentPadding" loop="true" id="cvaCrslId" pageChanged=".onNextSlide" beforePageChanged=".introSlideRider">
+			<Image src="./img/slider/SliderImage0.png" alt="Example picture of Image 0"/>
+			<Image src="./img/slider/SliderImage1.png" alt="Example picture of Image 1"/>
+			<Image src="./img/slider/SliderImage2.png" alt="Example picture of Image 2"/>
+			<Image src="./img/slider/SliderImage3.png" alt="Example picture of Image 3"/>
+			<Image src="./img/slider/SliderImage4.png" alt="Example picture of Image 4"/>
+			<Image src="./img/slider/SliderImage5.png" alt="Example picture of Image 5"/>
+			<Image src="./img/slider/SliderImage6_5.png" alt="Example picture of Image 6"/>
+			<Image src="./img/slider/SliderImage7.png" alt="Example picture of Image 7"/>
+		</Carousel>
+		<f:GridContainer id="grid1" class="sapUiSmallMargin" snapToRow="true">
+			<f:layout>
+				<f:GridContainerSettings rowSize="84px" columnSize="84px" gap="8px"/>
+			</f:layout>
+			<f:layoutXS>
+				<f:GridContainerSettings rowSize="70px" columnSize="70px" gap="8px"/>
+			</f:layoutXS>
+			<GenericTile header="1.Maintain Configuration Details" frameType="OneByOne" press="pressOnTile" backgroundImage="./img/tile/tileBgBlue.png">
+				<layoutData>
+					<f:GridContainerItemLayoutData minRows="1" columns="2"/>
+				</layoutData>
+				<TileContent>
+					<!--<ImageContent src="./img/icons/tileIcons/big-data.png"/>-->
+					<ImageContent src="./img/icons/tileIcons/imgConfigDetailsAbodeIcon.png"/>
+				</TileContent>
+			</GenericTile>
+			<GenericTile header="2.Maintain Business Processes" frameType="OneByOne" press="pressOnTile"
+				backgroundImage="./img/tile/tileBgR133_G203_B138.png">
+				<layoutData>
+					<f:GridContainerItemLayoutData minRows="1" columns="2"/>
+				</layoutData>
+				<TileContent>
+					<!--<ImageContent src="./img/icons/tileIcons/cloud-foundry-runtime_circle.svg"/>-->
+					<ImageContent src="./img/icons/tileIcons/maintainBpIconAdobe.png"/>
+				</TileContent>
+			</GenericTile>
+			<GenericTile header="3.Maintain Rollout Projects" frameType="OneByOne" press="pressOnTile" backgroundImage="./img/tile/tileBgSkyBlue.png">
+				<layoutData>
+					<f:GridContainerItemLayoutData minRows="1" columns="2"/>
+				</layoutData>
+				<TileContent>
+					<!--<ImageContent src="./img/icons/tileIcons/rapid-application-development-by-mendix.png"/>-->
+					<ImageContent src="./img/icons/tileIcons/maintainRollOutIconAdobe.png"/>
+				</TileContent>
+				<!--<TileContent unit="Unit" footer="Footer Text">
+									<NumericContent value="12"/>
+								</TileContent>-->
+			</GenericTile>
+			<GenericTile header="4.Assign Configuration Details To Each Process" frameType="OneByOne" press="pressOnTile"
+				backgroundImage="./img/tile/tileBgR162_G140_B125.png">
+				<layoutData>
+					<f:GridContainerItemLayoutData minRows="1" columns="2"/>
+				</layoutData>
+				<TileContent>
+					<!--<ImageContent src="./img/icons/tileIcons/rapid-application-development-by-mendix.png"/>-->
+					<ImageContent src="./img/icons/tileIcons/assignConfigDetailsToEachProcess.png"/>
+				</TileContent>
+			</GenericTile>
+			<GenericTile header="5.Map Processes To Legal Entity/Plant" backgroundImage="./img/tile/tileBgR64_G224_B208.png" frameType="OneByOne"
+				press="pressOnTile">
+				<layoutData>
+					<f:GridContainerItemLayoutData minRows="1" columns="2"/>
+				</layoutData>
+				<TileContent>
+					<!--<ImageContent src="./img/icons/tileIcons/rapid-application-development-by-mendix.png"/>-->
+					<ImageContent src="./img/icons/tileIcons/mapProcessToLegalEntity5.png"/>
+				</TileContent>
+			</GenericTile>
+		</f:GridContainer>
+	</ScrollContainer>
+</mvc:View>

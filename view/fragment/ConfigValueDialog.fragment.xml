@@ -1,0 +1,68 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:table="sap.ui.table" xmlns:tnt="sap.tnt">
+	<Dialog id="configValueDialog" contentHeight="100%" contentWidth="100%">
+		<customHeader>
+			<OverflowToolbar>
+				<Button text="New Entries" type="Transparent" icon="sap-icon://add" press=".configValueDialog.onCreateNewEntry"/>
+				<ToolbarSpacer/>
+				<!-- Start of POC Code added by Nivedita -->
+				<!-- <Button text="Show Data from Excel" type="Transparent" icon="sap-icon://paste" press=".configValue.onExcelUpdate"/> -->
+				<!-- End of POC Code added by Nivedita -->
+				<Button text="Show Data From R/3" type="Transparent" icon="sap-icon://pull-down" press=".configValueDialog.onR3Update"/>
+			</OverflowToolbar>
+		</customHeader>
+		<content>
+			<IconTabBar id="idIconTabBar" items="{ path: 'valueCaptureSearchModel>/viewNameColumnConfigList', factory: '.configValueDialog.configValueDialogContentRenderer'}"
+				headerMode="Inline"
+				select=".configValueDialog.onIconTabBarSelect" stretchContentHeight="true"
+				expandable="false">
+			</IconTabBar>
+			<!-- Start of POC Code added by Nivedita -->
+			<!-- <IconTabBar id="IconTabBarPOC" headerMode="Inline" stretchContentHeight="true" expandable="false">
+				<items>
+					<IconTabFilter text="Person Responsible for Work Center" key="PerRespWC">
+						<HBox>
+						<tnt:SideNavigation id="ExcelPOCSideNav" expanded="false" class="sapUiMediumMarginEnd">
+							<tnt:NavigationList>
+								<tnt:NavigationListItem text="File 1" icon="sap-icon://excel-attachment" select="handleSideNavItemSelect" />
+								<tnt:NavigationListItem text="File 2" icon="sap-icon://excel-attachment" select="handleSideNavItemSelect" />
+							</tnt:NavigationList>
+						</tnt:SideNavigation>
+						<Table id="persRespForWCDataTbl" 
+								items="{ExcelPOCJSONModel>/PersRespForWCData}">
+							<columns>
+								<Column width="10%">
+									<Label text="" />
+								</Column>
+								<Column width="30%">
+									<Label text="Plant" required="true"/>
+								</Column>
+								<Column width="30%">
+									<Label text="Person Responsible" required="true"/>
+								</Column>
+								<Column width="30%"> 
+									<Label text="Name" />
+								</Column>
+							</columns>
+							<items>
+								<ColumnListItem vAlign="">
+									<cells>
+										<Button icon="sap-icon://delete" press=""/>
+										<Input value="{ExcelPOCJSONModel>Plant}"/>
+										<Input value="{ExcelPOCJSONModel>PersRespnsbl}"/>
+										<Input value="{ExcelPOCJSONModel>Name}"/>
+									</cells>
+								</ColumnListItem>
+							</items>
+						</Table>
+						</HBox>
+					</IconTabFilter>
+				</items>
+			</IconTabBar> -->
+			<!-- End of POC Code added by Nivedita -->
+		</content>
+		<buttons>
+			<Button text="Save" type="Emphasized" press=".configValueDialog.onSaveBtnPress" id="idSaveBtn" icon="sap-icon://save"/>
+			<Button class="sapUiSmallMarginBegin" text="Return" press=".configValueDialog.onReturnBtnPress" id="idRetBtn" icon="sap-icon://undo"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

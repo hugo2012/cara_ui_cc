@@ -1,0 +1,54 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:upload="sap.m.upload"
+	xmlns:mvc="sap.ui.core.mvc">
+	<Dialog id="MaintQuesFileUploadDialogId" title="Attachment">
+		<content>
+			<VBox width="35rem" class="sapUiSmallMarginTop sapUiSmallMarginBeginEnd">
+				<ObjectStatus
+					class="sapUiSmallMarginBottom"
+					text="Upto three attachments can be uploaded.
+						Each attachment can be upto 2 MB"
+					icon="sap-icon://information"
+					state="Information">
+					<layoutData>
+						<FlexItemData alignSelf="Center"></FlexItemData>
+					</layoutData>
+				</ObjectStatus>
+				<HBox>
+					<mvc:XMLView id="idFileUploaderViewMaintQues" viewName="com.bosch.rbf0.cara.configcatalogue.view.fragment.BasicFileUploader"/>
+					<Button class="sapUiSmallMarginBegin" width="100%" text="Add attachment" type="Accept" press=".questionAttachment.onAddAttachmentButtonPress">
+						<layoutData>
+							<FlexItemData growFactor="0.8"></FlexItemData>
+						</layoutData>
+					</Button>
+				</HBox>
+				<List id="uploadedFileListMaintQues" mode="Delete"
+					items="{path: 'displayModel>/attachments'}"
+					delete=".questionAttachment.onDeleteAttachmentBtnPress"
+					busy="{displayModel>/isBusy}"
+					showNoData="false">
+					<CustomListItem>
+						<HBox>
+							<core:Icon size="2rem" src="sap-icon://attachment-photo" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom"/>
+							<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+							<core:HTML content="{
+									parts: [
+										'displayModel>fileBlob/dataUrl',
+										'displayModel>Filename',
+										'displayModel>Mimetype',
+										'displayModel>Value'
+									],
+									formatter: '.htmlLinkFormatter'
+								}"/>
+								<Label text="{displayModel>Mimetype}" wrapping="true"/>
+								<Label text="{displayModel>Status}"/>
+							</VBox>
+						</HBox>
+					</CustomListItem>
+				</List>
+			</VBox>
+		</content>
+		<endButton>
+			<Button text="Close" press=".questionAttachment.onCloseBtnPress"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,88 @@
+{
+	"selectedKey": "Home",
+	"navigation": [{
+		"title": "Home",
+		"icon": "sap-icon://home",
+		"expanded": true,
+		"key": "Home",
+		"selectable": true,
+		"items": []
+	}, {
+		"title": "Configuration Catalogue",
+		"icon": "sap-icon://settings",
+		"expanded": false,
+		"selectable": false,
+		"items": [{
+			"title": "Maintain Configuration Details",
+			"key": "MaintainConfigDetail",
+			"icon": "sap-icon://settings"
+		}, {
+			"title": "Maintain Business Processes",
+			"key": "MaintainBussinessProcess",
+			"icon": "sap-icon://lightbulb"
+		}, {
+			"title": "Maintain Rollout Projects",
+			"key": "MaintainProject",
+			"icon": "sap-icon://suitcase"
+		}, {
+			"title": "Assign Configuration Details To Each Process",
+			"key": "AssignConfiguration",
+			"icon": "sap-icon://building"
+		}, {
+			"title": "Map Processes to Legal entity/Plant",
+			"key": "MapProcessToRolloutEntity",
+			"icon": "sap-icon://cart-3"
+		}]
+	}, {
+		"title": "Reports",
+		"icon": "sap-icon://manager-insight",
+		"expanded": false,
+		"key": "Report",
+		"selectable": false,
+		"items": [{
+			"title": "Configuration details for Rollout program/Legal entity/Plant",
+			"key": "Report",
+			"icon": "sap-icon://cart-full"
+		}]
+	}, {
+		"title": "Dashboards",
+		"icon": "sap-icon://bbyd-dashboard",
+		"expanded": false,
+		"key": "root4",
+		"items": []
+	}, {
+		"title": "AI Insights",
+		"icon": "sap-icon://machine",
+		"expanded": false,
+		"key": "root3",
+		"items": []
+	}, {
+		"title": "Related Apps",
+		"icon": "sap-icon://connected",
+		"expanded": false,
+		"selectable": false,
+		"key": "root5",
+		"items": [{
+			"title": "Value Capture",
+			"key": "page9",
+			"icon": "sap-icon://accounting-document-verification"
+		}]
+	}],
+	"fixedNavigation": [{
+		"title": "Configuration Support Center",
+		"icon": "sap-icon://employee",
+		"key": "page10"
+	}],
+	"HTML": "<h3>Maintain configuration details from IMG</h3>",
+	"headerItems": [{
+		"text": "File"
+	}, {
+		"text": "Edit"
+	}, {
+		"text": "View"
+	}, {
+		"text": "Settings"
+	}, {
+		"text": "Help"
+	}]
+}

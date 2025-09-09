@@ -1,0 +1,130 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:m="sap.m" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:unified="sap.ui.unified" xmlns="sap.ui.table" xmlns:svm="sap.ui.comp.smartvariants" xmlns:u="sap.ui.unified"
+	controllerName="com.bosch.rbf0.cara.configcatalogue.controller.imgMaster.View" height="100%">
+	<m:Page class="sapUiContentPadding sapUiResponsivePadding--header sapUiResponsivePadding--subHeader pgTitleMargin pgTitleFont" 
+		title="{i18n>configMasterViewTitle}">
+		<m:subHeader>
+			<m:OverflowToolbar>
+				<fb:FilterBar class="filterComponent sapUiSmallMarginBottom sapUiSizeCompact" id="filterbar" showGoOnFB="true" useToolbar="false"
+					search=".onFilterBarFilterChange" filterChange=".onFilterBarFilterChange" showFilterConfiguration="false">
+					<fb:filterItems>
+						<fb:FilterItem name="Mod" label="{i18n>componentLbl}" class="sapUiSmallMarginEnd">
+							<fb:control>
+								<m:ComboBox id="filterComboBox" name="Mod" items="{detailModel>/componentList}" tooltip="Enter The Component For Node Selection">
+									<core:Item key="{detailModel>Comp}" text="{detailModel>Comp}"/>
+								</m:ComboBox>
+							</fb:control>
+						</fb:FilterItem>
+						<fb:FilterItem name="Proresp" label="{i18n>processTableLbl}" class="sapUiSmallMarginEnd">
+							<fb:control>
+								<m:ComboBox id="filterProcessTableComboBox" name="ProcessTable" items="{detailModel>/BmsprocessList}"
+									tooltip="Enter Process Table For Node Selection">
+									<core:Item key="{detailModel>}" text="{detailModel>}"/>
+								</m:ComboBox>
+							</fb:control>
+						</fb:FilterItem>
+					</fb:filterItems>
+				</fb:FilterBar>
+			</m:OverflowToolbar>
+		</m:subHeader>
+		<m:content>
+			<Table class="sapUiSizeCompact" id="imgMenuTable" width="auto" rows="{detailModel>/results}" selectionMode="MultiToggle"
+				selectionBehavior="Row"
+				rowSelectionChange="onRowSelectionChange" ariaLabelledBy="title" cellClick="onTableItemPressed" visibleRowCountMode="Auto"
+				rowHeight="33">
+				<extension>
+					<m:OverflowToolbar style="Clear" heigh="5rem">
+						<m:VBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" width="100%" displayInline="false" direction="Row"
+							fitContainer="false" renderType="Div" justifyContent="Start" alignItems="Stretch" class="rolloutTable">
+							<tooltip/>
+							<dependents/>
+							<items>
+								<m:HBox xmlns="sap.m" busy="false" busyIndicatorDelay="1000" visible="true" height="" width="100%" displayInline="false" direction="Row"
+									fitContainer="false" renderType="Div" justifyContent="SpaceBetween" alignItems="Start">
+									<tooltip/>
+									<dependents/>
+									<items>
+										<m:FlexBox alignItems="Start" justifyContent="Center">
+											<m:Button text="-" type="Transparent" press="onZoomOut" tooltip="Zoom Out"/>
+											<m:Slider value="100" progress="false" liveChange="onLiveZoom" tooltip="Zoom In/Out" min="50" max="150" id="idImgSlider"/>
+											<m:Button text="+" type="Transparent" press="onZoomIn" tooltip="Zoom In"/>
+											<m:SearchField id="searchField" liveChange=".onSearch" tooltip="Search The Parameters From Dashboard"/>
+											<m:HBox class="sapUiTinyMarginBegin cvaGroupBorder" alignItems="Center">
+												<m:Label labelFor="rbgDecativate" text="Display Options:-"/>
+												<m:RadioButtonGroup id="rbgDecativate" columns="5" selectedIndex="0" select="onDeActRdBtn">
+													<m:RadioButton id="RBN-1" text="{i18n>allNodeRadioBtnTxt}"/>
+													<m:RadioButton id="RBN-2" text="{i18n>activeNodeRadioBtnText}"/>
+													<m:RadioButton id="RBN-3" text="{i18n>deactivedNodeRadioBtnText}"/>
+												</m:RadioButtonGroup>
+											</m:HBox>
+										</m:FlexBox>
+										<m:FlexBox alignItems="End" justifyContent="End">
+											<m:Button icon="sap-icon://clear-filter" tooltip="Clear all filter" type="Transparent" press=".tableSortFilter.onClear($event)"/>
+											<m:Button id="createBtn" text="{i18n>createBtnTxt}" type="Transparent" press="onCreateBtnPressed"/>
+											<m:Button id="deleteBtn" enabled="false" text="{i18n>deactiveBtnTxt}" type="Transparent" press="onApproveDialogPress"/>
+											<m:Button id="reactBtn" enabled="false" text="{i18n>reactiveBtnTxt}" type="Transparent" press="onReactBtnPressed"/>
+											<m:Button icon="sap-icon://excel-attachment" tooltip="Download to Excel" press="onExportToExcel"/>
+										</m:FlexBox>
+									</items>
+								</m:HBox>
+							</items>
+						</m:VBox>
+					</m:OverflowToolbar>
+				</extension>
+				<rowSettingsTemplate>
+					<RowSettings tooltip="The record has been deleted" highlight="{=${detailModel>Flag}===true ? 'Error' : 'None'}"/>
+				</rowSettingsTemplate>
+				<columns>
+					<Column filterProperty="ImgPath" sortProperty="ImgPath" columnMenuOpen=".tableSortFilter.openPopup($event, 'ImgPath')" >
+						<m:Label text="{i18n>imgLbl}" tooltip="{i18n>imgLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{detailModel>ImgPath}" tooltip="{detailModel>ImgPath}"/>
+						</template>
+					</Column>
+					<Column columnMenuOpen=".tableSortFilter.openPopup($event, 'Category')" filterProperty="Category" sortProperty="ImgPath">
+						<m:Label text="{i18n>imgCategoryLbl}" tooltip="{i18n>imgCategoryLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{detailModel>Category}" tooltip="{detailModel>Category}"/>
+						</template>
+					</Column>
+					<Column columnMenuOpen=".tableSortFilter.openPopup($event, 'Sapsystem')" filterProperty="Sapsystem" sortProperty="Sapsystem">
+						<m:Label text="{i18n>sapSystemLbl}" tooltip="{i18n>sapSystemLbl}" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{detailModel>Sapsystem}" tooltip="{detailModel>Sapsystem}"/>
+						</template>
+					</Column>
+					<Column columnMenuOpen=".tableSortFilter.openPopup($event, 'Proresp')" filterProperty="Proresp" sortProperty="Proresp">
+						<m:Label text="{i18n>processTableLbl}" tooltip="{i18n>processTableLbl}" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{detailModel>Proresp}" tooltip="{detailModel>Proresp}"/>
+						</template>
+					</Column>
+					<Column columnMenuOpen=".tableSortFilter.openPopup($event, 'Action')" filterProperty="Action" sortProperty="Action">
+						<m:Label text="{i18n>actionDurRolloutLbl}" tooltip="{i18n>actionDurRolloutLbl}" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{detailModel>Action}" tooltip="{detailModel>Action}"/>
+						</template>
+					</Column>
+					<Column columnMenuOpen=".tableSortFilter.openPopup($event, 'Config')" filterProperty="Config" sortProperty="Config">
+						<m:Label text="{i18n>configApproachLbl}" tooltip="{i18n>configApproachLbl}" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{detailModel>Config}" tooltip="{detailModel>Config}"/>
+						</template>
+					</Column>
+					<Column columnMenuOpen=".tableSortFilter.openPopup($event, 'Rules')" filterProperty="Rules" sortProperty="Rules">
+						<m:Label text="{i18n>ruleLbl}" tooltip="{i18n>ruleLbl}" design="Bold"/>
+						<template>
+							<m:Text text="{detailModel>Rules}" tooltip="{detailModel>Rules}"/>
+						</template>
+					</Column>
+					<Column columnMenuOpen=".tableSortFilter.openPopup($event, 'Teamresp')" filterProperty="Teamresp" sortProperty="Teamresp">
+						<m:Label text="{i18n>teamResLbl}" tooltip="{i18n>teamResLbl}" design="Bold" wrapping="true"/>
+						<template>
+							<m:Text text="{detailModel>Teamresp}" tooltip="{detailModel>Teamresp}"/>
+						</template>
+					</Column>
+				</columns>
+			</Table>
+		</m:content>
+	</m:Page>
+</mvc:View>

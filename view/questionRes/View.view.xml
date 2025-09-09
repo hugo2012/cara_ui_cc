@@ -1,0 +1,332 @@
+<mvc:View controllerName="com.bosch.rbf0.cara.configcatalogue.controller.questionRes.View" height="100%" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:form="sap.ui.layout.form" xmlns:fb="sap.ui.comp.filterbar" xmlns:unified="sap.ui.unified"
+	xmlns="sap.m" xmlns:svm="sap.ui.comp.smartvariants" xmlns:u="sap.ui.unified" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:l="sap.ui.layout"
+	xmlns:grid="sap.ui.layout.cssgrid">
+	<f:DynamicPage headerExpanded="{/headerExpanded}" showFooter="{displayModel>/enableFooter}" class="sapUiSizeCompact" stickySubheaderProvider="idIconTabBarMain">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title class="titleMediumFontSize" text="Perform Localization Workshop" level="H6" titleStyle="H6"/>
+				</f:heading>
+				<f:expandedContent>
+
+					<HBox >
+						<VBox>
+							<HBox>
+								<Label text="Plant" design="Bold" showColon="true"/>
+								<Label class="sapUiTinyMarginBegin" text="{selectionModel>/urlParam/Plant}"/>
+							</HBox>
+							<HBox>
+								<Label text="Project" design="Bold" showColon="true"/>
+								<Label class="sapUiTinyMarginBegin" text="{selectionModel>/urlParam/Projid}"/>
+							</HBox>
+						</VBox>
+						<VBox class="sapUiLargeMarginBegin">
+							<HBox>
+								<Label text="Legal Entity" design="Bold" showColon="true"/>
+								<Label class="sapUiTinyMarginBegin" text="{selectionModel>/urlParam/Legal}"/>
+							</HBox>
+							<HBox>
+								<Label text="Company Code" design="Bold" showColon="true"/>
+								<Label class="sapUiTinyMarginBegin" text="{selectionModel>/urlParam/Cocode}"/>
+							</HBox>
+						</VBox>
+						<VBox class="sapUiLargeMarginBegin">
+							<HBox>
+								<Label text="Process Table" design="Bold" showColon="true"/>
+								<Label class="sapUiTinyMarginBegin" text="{selectionModel>/urlParam/Processtable}"/>
+							</HBox>
+						</VBox>
+					</HBox>
+				</f:expandedContent>
+				<f:actions>
+					<Button visible="false" text="Reviewed  &amp; Signed-off"  icon="sap-icon://customer-order-entry" type="Emphasized" press=".responseTab.onSignoffBtnPress"/>		
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+				<IconTabBar id="idIconTabBarMain" expandable="false" stretchContentHeight="true" 
+					select="onIconTabBarSelect">
+					<layoutData>
+						<FlexItemData growFactor="1"/>
+					</layoutData>
+					<items>
+						<IconTabFilter key="questionResponse" text="Question Response">
+							<f:FlexibleColumnLayout  id="fcl" stateChange="onStateChanged"
+								layout="{displayModel>/questionResponseLayout}">
+								<f:layoutData>
+									<FlexItemData growFactor="1"/>
+								</f:layoutData>
+								<f:beginColumnPages>
+									<TreeTable id="processTable" 
+									xmlns="sap.ui.table" xmlns:m="sap.m" 
+									class="customUiTableStyle"
+									rows="{ path: 'dataModel>/processList',
+										parameters: {arrayNames:['nodes']},
+											sorter: {
+												path: 'processKey'
+									}}" selectionMode="Single"
+									selectionBehavior="RowOnly"
+									rowSelectionChange=".responseTab.onProcessTableSelectionChange"
+									rowHeight="50" ariaLabelledBy="title" visibleRowCountMode="Auto" rowActionCount="1">
+										<columns>
+											<Column width="auto" filterProperty="processKey" sortProperty="processKey" sorted="true" sortOrder="Ascending">
+												<m:Label text="Process" tooltip="Process" wrapping="true"/>
+												<template>
+													<m:VBox>
+														<m:Label text="{= ${dataModel>solmanid} || ${dataModel>L3Id} || ${dataModel>l2_id}}" design="Bold"/>
+														<m:Label text="{= ${dataModel>l2_id} !== '' ? ${dataModel>l1_name} : ${dataModel>variant}}" tooltip="{= ${dataModel>l2_id} ? ${dataModel>l1_name} : ${dataModel>variant}}"/>
+													</m:VBox>
+												</template>
+											</Column>
+											<Column width="5rem">
+												<m:Label text="In Scope" tooltip="In Scope" wrapping="true"/>
+												<template>
+													<m:Switch state="{dataModel>inscope}" customTextOn="Yes" customTextOff="No" change=".responseTab.onInscopeSelectChange"
+														visible="{= ${dataModel>solmanid} !== '' }"/>
+												</template>
+											</Column>
+										</columns>
+										<rowActionTemplate>
+											<RowAction>
+													<RowActionItem type="Navigation" icon="sap-icon://slim-arrow-right" press=".responseTab.onRowActionPress"/>
+											</RowAction>
+										</rowActionTemplate>
+									</TreeTable>
+
+								</f:beginColumnPages>
+								<f:midColumnPages>
+									<ScrollContainer width="100%" height="100%" horizontal="true" vertical="true" focusable="true">
+										<Table id="responseTable" class="responsiveGridTable"  items="{dataModel>/currentProcessQuestionList}" mode="SingleSelectMaster" selectionChange=".responseTab.onTableSelectionChange"
+											sticky="HeaderToolbar,InfoToolbar,ColumnHeaders">
+											<columns>
+												<Column hAlign="Center" width="2rem">
+													<header>
+														<Text text="ID"/>
+													</header>
+												</Column>
+												<Column hAlign="Begin" width="20rem">
+													<header>
+														<Text text="Questions"/>
+													</header>
+												</Column>
+												<Column hAlign="Begin" width="20rem">
+													<header>
+														<Text text="Response"/>
+													</header>
+												</Column>
+												<Column hAlign="Center" width="10rem">
+													<header>
+														<Text text="Status"/>
+													</header>
+												</Column>
+												<Column hAlign="Center" width="7rem">
+													<header>
+														<Text text="Workstream"/>
+													</header>
+												</Column>
+												<Column hAlign="Center" width="7rem">
+													<header>
+														<Text text="Subteam"/>
+													</header>
+												</Column>
+												<!-- <Column hAlign="Begin" width="10rem">
+													<header>
+														<Text text="Status"/>
+													</header>
+												</Column> -->
+												<!--<Column hAlign="Begin" width="3rem">-->
+												<!--	<header>-->
+												<!--		<Text text=""/>-->
+												<!--	</header>-->
+												<!--</Column>-->
+											</columns>
+											<ColumnListItem vAlign="Middle" type="Navigation">
+												<Label text="{dataModel>Quescounter}" design="Bold"/>
+												<!-- <VBox>
+													<Label text="{dataModel>Quescounter}" design="Bold">
+														<layoutData>
+															<FlexItemData alignSelf="Center"></FlexItemData>
+														</layoutData>
+													</Label>
+													<ObjectStatus inverted="true" state="Information" text="{dataModel>Status}">
+														<layoutData>
+															<FlexItemData alignSelf="Center"></FlexItemData>
+														</layoutData>
+													</ObjectStatus>
+												</VBox> -->
+												<Text text="{dataModel>question}"></Text>
+												<Text text="{dataModel>Response}"></Text>
+												<ObjectStatus inverted="true" state="Information" text="{dataModel>Status}"/>
+												<Text text="{dataModel>workstream}" wrapping="false"></Text>
+												<Text text="{dataModel>subteam}" wrapping="false"></Text>
+											</ColumnListItem>
+										</Table>
+									</ScrollContainer>
+								</f:midColumnPages>
+								<f:endColumnPages>
+									<ScrollContainer width="100%" height="100%" horizontal="true" vertical="true" focusable="true">
+										<form:SimpleForm id="SimpleFormDisplay354" editable="false" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="12"
+										labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+										singleContainerFullSize="false">
+										<form:content>
+											<Label text="Question" design="Bold"/>
+											<Text text="{formModel>/question}" maxLines="5"/>
+											<Label text="Response" design="Bold" required="true"/>
+											<TextArea value="{formModel>/Response}" 
+											valueLiveUpdate="true" 
+											rows="5" showExceededText="true" maxLength="40" liveChange=".responseTab.onTextAreaLiveChange"
+											enabled="{ 
+												path: 'displayModel>/selectedQuestionIndex',
+												formatter: '.formTab.formTextAreaFormatter'
+											}"
+											valueState="{
+												parts: [
+													{ path: 'formModel>/Response' },
+													{ path: 'displayModel>/selectedQuestionIndex' }
+												],
+												formatter: '.formTab.responseTextAreaFormatter'
+											}"/>
+											<Label text="Status" design="Bold" required="true"/>
+											<Select
+													forceSelection="false"
+													selectedKey="{formModel>/Status}"
+													change=".responseTab.onResponseStatusSelectChange"
+													visible="{= ${formModel>/Status} !== 'Reviewed'}"
+													items="{
+														path: 'dataModel>/responseStatusList',
+														filters : [
+												            { path : 'Status', operator : 'NE', value1 : 'Reviewed'}
+												        ]
+													}">
+													<core:Item key="{dataModel>Status}" text="{dataModel>Status}"/>
+												</Select>
+												<Select
+													forceSelection="false"
+													selectedKey="{formModel>/Status}"
+													change=".responseTab.onResponseStatusSelectChange"
+													enabled="false"
+													visible="{= ${formModel>/Status} === 'Reviewed'}">
+													<core:Item key="Reviewed" text="Reviewed"/>
+												</Select>
+											<Button icon="sap-icon://sys-find-next" text="Capture Configuration Values" press=".processDependentTab.onOpenConfigValueBtnPress"
+											visible="{ 
+												path: 'displayModel>/selectedQuestionIndex',
+												formatter: '.formTab.openConfigValueVisibleFormatter'
+											}"
+											enabled="{ 
+												path: 'displayModel>/selectedQuestionIndex',
+												formatter: '.formTab.openConfigValueEnableFormatter'
+											}"/>
+											<Button icon="sap-icon://attachment" text="Attachment" press=".formTab.onAttachmentBtnPress"></Button>
+										</form:content>
+									</form:SimpleForm>
+									</ScrollContainer>
+								</f:endColumnPages>
+							</f:FlexibleColumnLayout>
+						</IconTabFilter>
+						<IconTabFilter key="maintainConfigValue" text="Configuration mapped to L3V" enabled="false">
+							<ScrollContainer height="100%" width="100%" vertical="true" horizontal="true" focusable="true">
+								<Table id="configValueTable" inset="false" items="{ path: 'dataModel>/configValueList', filters:[
+								{
+									path : 'Action', operator : 'EQ', value1 : 'Localized Settings (Plant Input Required)'
+								}
+								]}" sticky="HeaderToolbar,InfoToolbar,ColumnHeaders" mode="SingleSelectLeft" selectionChange=".processDependentTab.onConfigValueTableSelectionChange">
+									<infoToolbar>
+										<OverflowToolbar height="100%" design="Solid">
+											<MessageStrip
+												id="idFilterMessage"
+												text="Filtering configuration value of {displayModel>/configValueInitialProcess}, close this message to see all configuration value"
+												type="Information"
+												showIcon="true"
+												customIcon="sap-icon://locked"
+												showCloseButton="true"
+												class="sapUiMediumTinyTopBottom"
+												visible="false"
+												close=".processDependentTab.onCloseMessageStrip">
+											</MessageStrip>
+											<ToolbarSpacer/>
+											<Button class="sapUiMediumTinyTopBottom" text="Maintain Config Value" type="Emphasized" press=".processDependentTab.onOpenConfigValue" enabled="{= ${selectionModel>/hasSelectedConfigValue} === true}" icon="sap-icon://action"></Button>
+										</OverflowToolbar>
+									</infoToolbar>
+									<columns>
+										<Column width="15rem">
+											<Text text="Process"/>
+										</Column>
+										<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Begin">
+											<Text text="IMG Path"/>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem vAlign="Middle">
+											<cells>
+												<ObjectIdentifier
+													title= "{dataModel>Solmanid}"
+													text="{dataModel>Variant}"/>
+												<Text text="{dataModel>ImgPath}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</ScrollContainer>
+						</IconTabFilter>
+						<IconTabFilter key="processIndepent" text="Configuration not linked to L3V">
+							<ScrollContainer height="100%" width="100%" vertical="true" horizontal="true" focusable="true">
+								<Table id="processIndepentTable" inset="false" items="{ path: 'dataModel>/processIndependentList'}" sticky="HeaderToolbar,InfoToolbar,ColumnHeaders" mode="SingleSelectLeft" selectionChange=".processIndependentTab.onTableSelectionChange">
+									<infoToolbar>
+										<OverflowToolbar height="100%" design="Solid">
+											<ToolbarSpacer/>
+											<Button class="sapUiMediumTinyTopBottom" text="Maintain Config Value" type="Emphasized" press=".processIndependentTab.onOpenConfigValue" enabled="{= ${selectionModel>/hasSelectedProcessIndependent} === true}" icon="sap-icon://action"></Button>
+										</OverflowToolbar>
+									</infoToolbar>
+									<columns>
+										<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Begin">
+											<Text text="IMG Path"/>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem vAlign="Middle">
+											<cells>
+												<VBox >
+													<Text text="{dataModel>ImgPath}"></Text>
+													<HBox>
+														<Text text="{dataModel>Category}">
+															<layoutData>
+																<FlexItemData baseSize="50%"/>
+															</layoutData>
+														</Text>
+														<Text text="{dataModel>Action}">
+															<layoutData>
+																<FlexItemData baseSize="50%"/>
+															</layoutData>
+														</Text>
+													</HBox>
+												</VBox>
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</ScrollContainer>
+						</IconTabFilter>
+						<!--<IconTabFilter text="Trigger WF" key="notes"></IconTabFilter>-->
+					</items>
+				</IconTabBar>
+	
+	</f:content>
+		<f:footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+					<MessageStrip
+						text="Some data is invalid"
+						type="Error"
+						showIcon="true"
+						showCloseButton="true"
+						visible="{= ${displayModel>/countQuesError} > 0}">
+					</MessageStrip>
+					<Button text="Save ( {displayModel>/countQuesChanged} changes)" icon="sap-icon://save"  press=".responseTab.onSaveBtnPress" visible="{displayModel>/enableSaveBtn}" enabled="{= ${displayModel>/countQuesError} === 0}"/>
+					<Button text="Cancel" visible="{displayModel>/enableCancelBtn}" icon="sap-icon://decline" press=".responseTab.onCancelBtnPress"/>
+			</OverflowToolbar>
+		</f:footer>
+</f:DynamicPage>
+</mvc:View>

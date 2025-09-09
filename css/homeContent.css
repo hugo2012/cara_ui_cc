@@ -1,0 +1,17 @@
+/*.sapMGT {*/
+/*    box-shadow: none;*/
+/*    background: transparent;*/
+/*}*/
+
+.sapMScrollContScroll {
+    padding: 0rem !important;
+}
+
+.carousel {
+    background: #908e93;
+}
+
+
+.menuTileSection {
+    background-image: linear-gradient(#ffffff, #e0e2e5);
+}

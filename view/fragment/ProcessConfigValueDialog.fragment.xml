@@ -1,0 +1,100 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.f"
+>
+    <Dialog
+        id="configValueDialog"
+        contentHeight="100%"
+        contentWidth="100%"
+        showHeader="false"
+        verticalScrolling="false"
+        busy="{filterModel>/dialogBusy}"
+    >
+        <customHeader>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+				<Button text="New Entries" type="Transparent" icon="sap-icon://add" press=".configValueDialog.onCreateNewEntry"/>
+			</OverflowToolbar>
+        </customHeader>
+        <content>
+            <NavContainer id="idConfigurationNavContainer">
+                <Page id="idCopyConfigurationPage">
+                 <customHeader>
+                 <OverflowToolbar>
+                                    <Label
+                                        text="Plant"
+                                        showColon="true"
+                                    />
+                                    <ComboBox items="{RefConfiguration>/Refplant}" selectedKey="{dialogModel>/selectedRefPlant}">    
+                                        <items>
+                                            <core:Item key="{RefConfiguration>Werks}" text="{RefConfiguration>Werks}"/>
+                                        </items>
+                                    </ComboBox>
+                                    <Label
+                                        text="Warehouse"
+                                        showColon="true"
+                                    />
+                                   <ComboBox items="{RefConfiguration>/Refwarehouse}" selectedKey="{dialogModel>/selectedRefWarehouse}">    
+                                        <items>
+                                            <core:Item key="{RefConfiguration>Lgnum}" text="{RefConfiguration>Lgnum}"/>
+                                        </items>
+                                    </ComboBox>
+                                    <Button text="Filter" press=".configValueDialog.refreshCopyScreen"/>
+                                    <Button text="Clear filter" press=".configValueDialog.onClearFilterBtnPressed"/>
+                                </OverflowToolbar>
+                 </customHeader>
+                           
+                                
+                            <IconTabBar
+                       id="idIconTabBarCopy"
+                        items="{path: 'dialogModel>/copyViews', factory: '.configValueDialog.copyViewConfigListRenderer'}"
+                        headerMode="Inline"
+                        select=".configValueDialog.onIconTabBarSelect"
+                        stretchContentHeight="true"
+                        expandable="false"
+                    /> 
+                
+                </Page>
+                <Page id="idReviewConfigurationPage" showHeader="false">
+                  <IconTabBar
+                        id="idIconTabBarReview"
+                        items="{path: 'dialogModel>/views', factory: '.configValueDialog.tableBarRenderer'}"
+                        headerMode="Inline"
+                        select=".configValueDialog.onIconTabBarSelect"
+                        stretchContentHeight="true"
+                        expandable="false"
+                    />
+                </Page>
+            </NavContainer>
+        </content>
+
+        <buttons>
+            <Button
+                class="sapUiSmallMarginBegin"
+                text="Copy and Save"
+                press=".configValueDialog.onCopyAndSaveBtnPressed"
+                id="idCopyAndSaveBtn"
+                icon="sap-icon://save"
+                visible="{= ${filterModel>/currentDialogPage} === 'idCopyConfigurationPage'}"
+            />
+            <Button
+                class="sapUiSmallMarginBegin"
+                text="Save"
+                press=".configValueDialog.onSaveBtnPressed"
+                id="idSaveBtn"
+                icon="sap-icon://save"
+                visible="{= ${filterModel>/currentDialogPage} === 'idReviewConfigurationPage' &amp;&amp; ${filterModel>/dialogPageMode} === 'edit'}"
+            />
+            <Button
+                class="sapUiSmallMarginBegin"
+                text="Return"
+                press=".configValueDialog.onReturnBtnPress"
+                id="idRetBtn"
+                icon="sap-icon://undo"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

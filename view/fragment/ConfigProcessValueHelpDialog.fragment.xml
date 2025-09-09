@@ -1,0 +1,45 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:table="sap.ui.table" >
+	<Dialog>
+		<content>
+			<table:TreeTable
+					id="ConfigTreeTable"
+					selectionMode="Single"
+					enableSelectAll="false"
+					ariaLabelledBy="title"
+					cellClick="onDiaglogTableCellClick"
+					visibleRowCountMode="Auto">
+				<table:extension>
+                    <OverflowToolbar style="Clear">
+                    	<HBox width="100%" justifyContent="End" alignItems="Center">
+                    		<Label class="sapUiSmallMarginEnd" text="Search:"></Label>
+                    		<Input id="idSearchInput" width="20rem" liveChange="onDialogSearchInputLiveChange"></Input>
+                    	</HBox>
+                    </OverflowToolbar>
+                </table:extension>
+				<table:columns>
+					   <table:Column label="" showFilterMenuEntry="true">
+		                <table:template>
+		                    <Text text="{treeModelList>path}" wrapping="false" />
+		                </table:template>
+		            </table:Column>
+		             <table:Column label="Variant" filterProperty="Variant" showFilterMenuEntry="true" defaultFilterOperator="Contains">
+		                <table:template>
+		                    <Text text="{treeModelList>Variant}" wrapping="false" />
+		                </table:template>
+		            </table:Column>
+		              <table:Column label="SolmanId" filterProperty="Solmanid" showFilterMenuEntry="true" defaultFilterOperator="Contains">
+		                <table:template>
+		                    <Text text="{treeModelList>Solmanid}" wrapping="false" />
+		                </table:template>
+		            </table:Column>
+				</table:columns>
+			</table:TreeTable>
+		</content>
+		<buttons>
+			<Button text="Cancel" type="Accept" press="onDialogCancelBtnPressed"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

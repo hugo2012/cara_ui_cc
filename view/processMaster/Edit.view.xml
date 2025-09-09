@@ -1,0 +1,269 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	controllerName="com.bosch.rbf0.cara.configcatalogue.controller.processMaster.Edit" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+	xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Page title="Business Process details">
+		<content>
+			<f:SimpleForm id="processForm" editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+				adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+				singleContainerFullSize="false" >
+			<f:content>
+				<!-- Define Process Group -->
+				<core:Title text="Process" />
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="Processtype" text="{i18n>processTypeLbl}" labelFor="ProcesstypeInput" showColon="true"/>
+				</HBox>						
+				<Text id="ProcesstypeInput" text="{editBusinessModel>/Processtype}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="Bms" text="{i18n>rolloutProgramLbl}" labelFor="BmsInput" showColon="true"/>
+				</HBox>						
+				<Text id="BmsInput" text="{editBusinessModel>/Bms}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label text="{i18n>processTableLbl}" labelFor="BmsprocessInput" showColon="true"/>
+				</HBox>						
+				<Text id="BmsprocessInput" text="{editBusinessModel>/Bmsprocess}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<!-- Define Levels Group -->
+				<core:Title text="Levels"/>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="l1Id" text="L1" labelFor="l1IdTxt" showColon="true"/>
+				</HBox>						
+				<Text id="l1IdTxt" text="{editBusinessModel>/Scenario_id}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="Scenario" text="{i18n>scenarioLbl}" labelFor="ScenarioInput" showColon="true"/>
+				</HBox>						
+				<Text id="ScenarioInput" text="{editBusinessModel>/Scenario}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="l2Id" text="L2" labelFor="l2IdTxt" showColon="true"/>
+				</HBox>						
+				<Text id="l2IdTxt" text="{editBusinessModel>/Subscenario_id}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="l2Desc" text="L2 Description" labelFor="l2DescTxt" showColon="true"/>
+				</HBox>						
+				<Text id="l2DescTxt" text="{editBusinessModel>/Subscenario}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="l3Id" text="L3" labelFor="l3IdTxt" showColon="true"/>
+				</HBox>						
+				<Text id="l3IdTxt" text="{editBusinessModel>/E2edesc_id}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="E2edesc" text="{i18n>processNameLbl}" labelFor="E2edescInput" showColon="true"/>
+				</HBox>						
+				<Text id="E2edescInput" text="{editBusinessModel>/E2edesc}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label text="{i18n>solmanIdLbl}" labelFor="SolmanidInput" textAlign="Left" showColon="true"/>
+				</HBox>						
+				<Text id="SolmanidInput" text="{editBusinessModel>/Solmanid}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="Variant" text="{i18n>processVariantNameLbl}" labelFor="VariantInput" showColon="true"/>
+				</HBox>						
+				<Text id="VariantInput" text="{editBusinessModel>/Variant}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<!-- <HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="l4Id" text="L4" labelFor="l4IdTxt" showColon="true"/>
+				</HBox>						
+				<Text id="l4IdTxt" emptyIndicatorMode="On" text="{editBusinessModel>/L4id}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="l4Name" text="L4 Description" labelFor="l4DescTxt" showColon="true"/>
+				</HBox>						
+				<Text id="l4DescTxt" emptyIndicatorMode="On" text="{editBusinessModel>/L4name}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text> -->
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="impById" text="Imported By" labelFor="impByTxt" showColon="true"/>
+				</HBox>						
+				<Text id="impByTxt" emptyIndicatorMode="On"
+					text="{editBusinessModel>/FirstImportBy}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="archId" text="Archived" labelFor="archTxt" showColon="true"/>
+				</HBox>						
+				<Text id="archTxt" emptyIndicatorMode="On"
+					text="{editBusinessModel>/Archived}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="chgById" text="Changed By" labelFor="chgByTxt" showColon="true"/>
+				</HBox>						
+				<Text id="chgByTxt" emptyIndicatorMode="On"
+					text="{editBusinessModel>/ChangedBy}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="cnfId" text="Confirmed &amp; Released" labelFor="cnfTxt" showColon="true"/>
+				</HBox>						
+				<Text id="cnfTxt" emptyIndicatorMode="On"
+					text="{editBusinessModel>/ConfirmedReleased}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="discId" text="Process Discovery" labelFor="discTxt" showColon="true"/>
+				</HBox>						
+				<Text id="discTxt" emptyIndicatorMode="On"
+					text="{editBusinessModel>/ProcessDiscovery}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<!-- Define DateTime Group -->
+				<core:Title text="DateTime"/>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label text="{i18n>lastChangeDateLbl}" labelFor="LastChangedAtInput" showColon="true"/>
+				</HBox>						
+				<Text id="LastChangedAtInput" emptyIndicatorMode="On" text="{path: 'editBusinessModel>/Last_Changed_At', type:'sap.ui.model.type.Date', formatOptions: { 'pattern': 'dd/MM/yyyy' }}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label text="{i18n>lastChangeTimeLbl}" labelFor="LastChangedTimeInput" showColon="true"/>
+				</HBox>						
+				<Text id="LastChangedTimeInput" emptyIndicatorMode="On" text="{ path: 'editBusinessModel>/Last_Changed_Time', formatter: '.formatter.localeTimeString'}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="fidId" text="First Import Date" labelFor="fidTxt" showColon="true"/>
+				</HBox>						
+				<Text id="fidTxt" emptyIndicatorMode="On"
+					text="{path: 'editBusinessModel>/FirstImportAt',type: 'sap.ui.model.type.Date', formatOptions: { 'pattern': 'dd/MM/yyyy' }}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+				<HBox>
+					<layoutData>
+						<l:GridData span="XL4 L4 M4 S4"/>
+					</layoutData>
+					<Label id="fitId" text="First Import Time" labelFor="fitTxt" showColon="true"/>
+				</HBox>						
+				<Text id="fitTxt" emptyIndicatorMode="On"
+					text="{path: 'editBusinessModel>/FirstImportTime', formatter: '.formatter.localeTimeString'}">
+					<layoutData>
+						<l:GridData span="XL8 L8 M8 S8"/>
+					</layoutData>
+				</Text>
+			</f:content>
+			</f:SimpleForm>
+		</content>
+	</Page>
+</mvc:View>

@@ -1,0 +1,115 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:form="sap.ui.layout.form" xmlns:fb="sap.ui.comp.filterbar" xmlns:unified="sap.ui.unified"
+	xmlns="sap.m" xmlns:svm="sap.ui.comp.smartvariants" xmlns:u="sap.ui.unified" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:layout="sap.ui.layout">
+	<form:SimpleForm id="idExplanationForm"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			labelSpanXL="2"
+			labelSpanL="2"
+			labelSpanM="2"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="2"
+			emptySpanL="2"
+			emptySpanM="2"
+			emptySpanS="1"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="true" >
+			<form:toolbar>
+				<Toolbar visible="{= ${displayModel>/mode} === 'Edit'}">
+					<ToolbarSpacer />
+					<Button text="Save" press=".processExplanation.onSaveBtnPress.call($controller.processExplanation, $event)"/>
+				</Toolbar>
+			</form:toolbar>
+			<form:content>
+			
+				<Label text="Explanation" />
+				<TextArea id="name" rows="4" value="{Explanation}" valueLiveUpdate="true"
+				enabled="{= ${displayModel>/mode} === 'Edit'}"
+				busy="{displayModel>/explanationBusy}"/>
+				<Label text="Link" /> 
+				<VBox width="100%">
+					<HBox width="100%">
+						<TextArea value="{displayModel>/linkDescrDefaultVal}" width="100%" 
+							visible="{= ${displayModel>/mode} === 'Edit'}" placeholder="Enter Description" />
+						<TextArea id="explLinkInp" rows="2" valueLiveUpdate="true" value="{displayModel>/linkInpDefaultVal}" 
+							enabled="{= ${displayModel>/mode} === 'Edit'}" visible="{= ${displayModel>/mode} === 'Edit'}" 
+							liveChange=".processExplanation.onLinkInpChange.call($controller.processExplanation, $event)" 
+							busy="{displayModel>/linkBusy}" editable="{displayModel>/linkInpEditEnblFlag}" cols="41" 
+							class="sapUiTinyMarginBegin" width="98%" placeholder="Enter Link">
+						</TextArea>
+					</HBox>
+					<HBox width="100%">
+						<Button text="Add Link" type="Accept" visible="{= ${displayModel>/mode} === 'Edit'}"  
+							press=".processExplanation.handleExplLinkAddBtnPress.call($controller.processExplanation, $event)" 
+							enabled="{displayModel>/linkAddBtnEnblFlag}" />
+						<Button text="Remove Link" type="Reject" visible="{= ${displayModel>/mode} === 'Edit'}" 
+							press=".processExplanation.handleExplLinkRemoveBtnPress.call($controller.processExplanation, $event)" 
+							enabled="{displayModel>/linkRemoveBtnEnblFlag}" class="sapUiTinyMarginBegin" />
+					</HBox>
+					<List items="{DisplayLinksModel>/DisplayLinksList}" busy="{displayModel>/linkBusy}" 
+						mode="{= ${displayModel>/mode} === 'Edit' ? 'Delete' : 'None'}" class="sapUiSmallMargin" 
+						delete=".processExplanation.handleDispLinksDelete.call($controller.processExplanation, $event)">
+						<CustomListItem>
+							<Link text="{DisplayLinksModel>Description}" href="{DisplayLinksModel>Link}" target="_blank" />
+						</CustomListItem>
+					</List>
+					<!-- <List mode="None" items="{ListOfLinksModel>/LinksList}" busy="{displayModel>/linkBusy}" 
+						visible="{= ${displayModel>/mode} !== 'Edit'}">
+						<CustomListItem>
+							<Link text="{ListOfLinksModel>Link}" href="{ListOfLinksModel>Link}" target="_blank" />
+						</CustomListItem>
+					</List> -->
+				</VBox>
+				<Label text="Attachment"></Label>
+				<VBox >
+						<HBox visible="{= ${displayModel>/mode} === 'Edit'}">
+							<mvc:XMLView id="idFileUploaderView" viewName="com.bosch.rbf0.cara.configcatalogue.view.fragment.BasicFileUploader"/>
+							<Button width="90%" class="sapUiSmallMarginBegin" text="Add attachment" type="Accept" press=".processExplanation.onAddAttachmentButtonPress.call($controller.processExplanation, $event)">
+								<layoutData>
+									<FlexItemData growFactor="0.8"></FlexItemData>
+								</layoutData>
+							</Button>
+						</HBox>
+						<ObjectStatus
+							visible="{= ${displayModel>/mode} === 'Edit'}"
+							class="sapUiSmallMarginBottom"
+							text="Upto three attachments can be uploaded.
+								Each attachment can be upto 2 MB"
+							icon="sap-icon://information"
+							state="Information">
+							<layoutData>
+								<FlexItemData alignSelf="Center"></FlexItemData>
+							</layoutData>
+						</ObjectStatus>
+						<List id="idUploadedFileList" mode="{= ${displayModel>/mode} === 'Edit' ? 'Delete' : 'None'}"
+						items="{path: 'displayModel>/attachments' }"
+						delete=".processExplanation.onDeleteAttachmentBtnPress.call($controller.processExplanation, $event)"
+						showNoData="true"
+						busy="{displayModel>/attachmentBusy}">
+						<CustomListItem>
+							<HBox>
+								<core:Icon size="2rem" src="sap-icon://attachment-photo" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom"/>
+								<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+								<core:HTML content="{
+										parts: [
+											'displayModel>fileBlob/dataUrl',
+											'displayModel>Filename',
+											'displayModel>Mimetype',
+											'displayModel>Value'
+										],
+										formatter: '.htmlLinkFormatter'
+									}"/>
+									<Label text="{displayModel>Mimetype}" wrapping="true"/>
+								</VBox>
+							</HBox>
+						</CustomListItem>
+					</List>
+				</VBox>
+				<!-- <Button text="Delete" press=".processExplanation.onDeleteBtnPress"/> -->
+			</form:content>
+		</form:SimpleForm>
+</core:FragmentDefinition>
